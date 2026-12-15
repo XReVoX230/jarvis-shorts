@@ -75,6 +75,11 @@ if (cmd === 'plan') {
   console.log(r.stdout.trim().split('\n').pop());
   r = spawnSync(process.env.PYTHON_BIN || 'python3', [path.join(ROOT, 'server/tools/mix3d.py'), path.join(dir, 'spec.json'), wav], { encoding: 'utf8' });
   if (r.status !== 0) throw new Error('3D ses: ' + (r.stderr || '').trim().split('\n').slice(-2).join(' | '));
+  // kapak adayı: altyazısız ham görüntüden, en hareketli sahnenin ortası
+  const BIG = ['chase', 'flee', 'animals', 'flood', 'release', 'money', 'crowd', 'breed'];
+  let ti = beats.findIndex((b) => BIG.includes(b.action) && b.kind !== 'reveal' && b.kind !== 'intro'); if (ti < 0) ti = Math.floor(beats.length / 2);
+  const at = beats.slice(0, ti).reduce((a, b) => a + b.dur, 0) + beats[ti].dur * 0.5;
+  spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', at.toFixed(2), '-i', rawV, '-frames:v', '1', path.join(OUT, `seg_${i}.png`)]);
   await finishVideo({ video: rawV, audio: wav, lines, dir, out: path.join(OUT, `seg_${i}.mp4`), language: 'en', vertical: false, bar: false });
   fs.writeFileSync(path.join(OUT, `seg_${i}.json`), JSON.stringify({ i, duration: t, introEnd, answer: seg.answer }));
   fs.rmSync(dir, { recursive: true, force: true });
@@ -99,22 +104,26 @@ if (cmd === 'plan') {
     t += d;
   }
   const total = await probe(file);
-  // kapak: 1. bölümün ortasından kare + büyük yazı
+  // kapak: altyazısız kare (en hareketli sahne) + büyük yazı üstte
   const thumb = path.join(OUT, `${name}.jpg`), fr = path.join(OUT, 'frame.png');
-  await run(['-y', '-ss', String(Math.max(1, (await probe(files[Math.min(1, files.length - 1)])) * 0.45)), '-i', path.resolve(files[Math.min(1, files.length - 1)]), '-frames:v', '1', fr]);
+  const cand = [1, 3, 0, 2, 4].map((k) => path.join(OUT, `seg_${k}.png`)).find((f) => fs.existsSync(f));
+  if (cand) await run(['-y', '-i', cand, '-vf', 'scale=1920:1080', fr]);
+  else await run(['-y', '-ss', '30', '-i', path.resolve(files[0]), '-frames:v', '1', fr]);
   const tt = String(wrap.thumb || 'IT BACKFIRED').toUpperCase().replace(/[\\{}]/g, '');
   fs.copyFileSync(path.join(ROOT, 'server', 'assets', 'Anton-Regular.ttf'), path.join(OUT, 'Anton-Regular.ttf'));
-  fs.writeFileSync(path.join(OUT, 'thumb.ass'), `[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: T,Anton,190,&H004DE1FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,2,0,1,12,6,1,80,80,90,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:00.00,0:00:05.00,T,,0,0,0,,${tt}\n`);
+  fs.writeFileSync(path.join(OUT, 'thumb.ass'), `[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: T,Anton,200,&H004DE1FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,2,0,1,14,8,8,80,80,60,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:00.00,0:00:05.00,T,,0,0,0,,${tt}\n`);
   await run(['-y', '-i', 'frame.png', '-vf', 'eq=contrast=1.12:saturation=1.3,ass=thumb.ass:fontsdir=.', '-frames:v', '1', '-q:v', '2', path.basename(thumb)], { cwd: OUT });
   const desc = `${wrap.description}\n\nChapters:\n${chap.join('\n')}\n\nWhich one was the craziest? Tell me in the comments.`;
   fs.writeFileSync(path.join(OUT, `${name}.txt`), `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${ep.title}\n\nAÇIKLAMA:\n${desc}\n\nETİKETLER:\n${(wrap.tags || []).join(', ')}\n\nBİLGİLER:\n${segments.map((s) => `#${s.answer} (${s.year}${s.place ? ', ' + s.place : ''}): ${(s.facts || []).join(' / ')}`).join('\n')}\n\nSÜRE: ${ts(total)} (${Math.round(total)} sn)\n\nYÜKLERKEN: yatay uzun video; kapak ${path.basename(thumb)}; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR (kodla yapılmış low-poly 3D animasyon).\n`);
   for (const f of ['list.txt', 'frame.png', 'thumb.ass', 'Anton-Regular.ttf']) fs.rmSync(path.join(OUT, f), { force: true });
-  // plan: bu bölüm üretildi
+  fs.writeFileSync(path.join(OUT, 'name.txt'), name);
+  console.log(`Uzun video hazır: ${file} (${ts(total)})`);
+} else if (cmd === 'done') {
+  // en güncel plan dosyasına "üretildi" işareti (git pull'dan SONRA çalışır, çakışma olmaz)
+  const { episode: ep, segments } = JSON.parse(fs.readFileSync(SCRIPT, 'utf8'));
   const plan = JSON.parse(fs.readFileSync(PLAN, 'utf8'));
   const e = plan.episodes.find((x) => x.id === ep.id); if (e) { e.done = new Date().toISOString().slice(0, 10); e.answers = segments.map((s) => s.answer); }
   fs.writeFileSync(PLAN, JSON.stringify(plan, null, 2) + '\n');
-  fs.writeFileSync(path.join(OUT, 'name.txt'), name);
-  console.log(`Uzun video hazır: ${file} (${ts(total)})`);
 } else {
-  console.error('Kullanım: long-produce.js plan [id] | seg <i> | join'); process.exit(2);
+  console.error('Kullanım: long-produce.js plan [id] | seg <i> | join | done'); process.exit(2);
 }

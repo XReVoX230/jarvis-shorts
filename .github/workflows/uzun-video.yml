@@ -113,9 +113,12 @@ jobs:
           gh release create "uzun-$NAME" out/long/$NAME.mp4 out/long/$NAME.jpg out/long/$NAME.txt \
             --title "Uzun video: $NAME" --notes-file out/long/$NAME.txt --latest=false
       - name: Planı kaydet
+        continue-on-error: true
         run: |
           git config user.name "JARVIS"
           git config user.email "jarvis@users.noreply.github.com"
+          git pull -q --rebase origin main
+          node tools/long-produce.js done
           git add ci/long_plan.json
           git diff --cached --quiet || (git commit -m "Uzun video üretildi [skip ci]" && (git push || (git pull --rebase origin main && git push)))
       - name: Telefona haber ver
