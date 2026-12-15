@@ -1,0 +1,8 @@
+{
+  "lb-long-01": [
+    { "seg": 3, "find": "Major G\\.? ?Wynne led", "replace": "An army major led" },
+    { "seg": 3, "find": "^Major G\\.?$", "replace": "The army stepped in." },
+    { "seg": 3, "find": "Major Wynne", "replace": "The major" },
+    { "seg": 3, "find": "\\bWynne\\b", "replace": "the major" }
+  ]
+}

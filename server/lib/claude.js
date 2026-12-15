@@ -565,7 +565,7 @@ export async function longSegment(ch, { topic, rank, total, series = 'TRUE STORI
 OLAY (değiştirme, başka olaydan bahsetme): ${topic}
 BİÇİM: her satıra TEK cümle, 9-16 kelime. Başlık, numara, açıklama, tırnak YOK; sadece anlatım satırları.
 TON: arkadaşına inanılmaz bir gerçek hikâye anlatır gibi; merak uyandıran, eğlenceli. '...' ile merak duraklamaları kullanabilirsin.
-DOĞRULUK: sadece iyi belgelenmiş bilgiler. Kesin bilmediğin sayıyı ASLA yazma, yerine "thousands", "a lot" gibi kelime kullan. Abartma yok. Şiddet/kan ayrıntısı yok.`;
+DOĞRULUK: sadece iyi belgelenmiş bilgiler. Kesin bilmediğin sayıyı ASLA yazma, yerine "thousands", "a lot" gibi kelime kullan. Abartma yok ("every single day" gibi genellemeler yok). Şiddet/kan/ölüm ayrıntısı yok. Gerçek kişi ADI VERME ("a photographer", "an army major" de). Geçmiş zamanla anlat.`;
   const PH = [
     `BU BÖLÜM = 1/3, GİRİŞ VE SORUN (8-10 satır, 100-120 kelime): İlk satır tam olarak "Number ${rank}." olsun. Sonra yeri ve zamanı ver, sorunu ve insanların hayatını nasıl etkilediğini anlat. Çözümden HENÜZ bahsetme.`,
     `BU BÖLÜM = 2/3, PLAN (8-10 satır, 100-120 kelime): Yetkililerin/insanların bulduğu çözümü, nasıl uygulandığını, ilk başta işe yarar gibi görünmesini ve insanların tepkisini anlat. Sorunu yeniden ANLATMA, "Number" deme. Dönüşü HENÜZ söyleme; son satır merak bıraksın ("But then...").`,

@@ -9,6 +9,14 @@ on:
         description: 'ci/long_plan.json içindeki bölüm id (boş = sıradaki)'
         required: false
         default: ''
+      duzelt_run:
+        description: 'DÜZELTME: önceki çalışmanın run id si (boş = yeni video). ci/long_fix.json kuralları uygulanır, sadece değişen bölümler yeniden işlenir'
+        required: false
+        default: ''
+      duzelt_bolum:
+        description: 'DÜZELTME: ayrıca baştan işlenecek bölüm numaraları (0 tabanlı, virgülle)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -32,6 +40,14 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci --omit=dev --no-audit --no-fund
+      - name: Önceki senaryoyu al (düzeltme)
+        if: inputs.duzelt_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: uzun-senaryo
+          path: out/long
+          run-id: ${{ inputs.duzelt_run }}
+          github-token: ${{ github.token }}
       - name: Senaryo + bilgi kontrolü
         id: plan
         env:
@@ -39,10 +55,10 @@ jobs:
           JARVIS_MODEL: ${{ vars.JARVIS_MODEL }}
           SCRIPT_MODEL: ${{ vars.SCRIPT_MODEL }}
         run: |
-          node tools/long-produce.js plan "${{ inputs.bolum }}"
+          if [ -n "${{ inputs.duzelt_run }}" ]; then node tools/long-produce.js fix "${{ inputs.duzelt_bolum }}"; else node tools/long-produce.js plan "${{ inputs.bolum }}"; fi
           echo "matrix=$(cat out/long/matrix.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
-        with: { name: uzun-senaryo, path: out/long/script.json, retention-days: 7 }
+        with: { name: uzun-senaryo, path: out/long/script.json, retention-days: 10, overwrite: true }
 
   bolum:
     needs: senaryo
@@ -87,7 +103,7 @@ jobs:
         with:
           name: uzun-bolum-${{ matrix.i }}
           path: out/long/seg_${{ matrix.i }}.*
-          retention-days: 3
+          retention-days: 10
 
   birlestir:
     needs: bolum
@@ -98,6 +114,15 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && npm ci --omit=dev --no-audit --no-fund
+      - name: Önceki bölümleri al (düzeltme)
+        if: inputs.duzelt_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: 'uzun-bolum-*'
+          path: out/long
+          merge-multiple: true
+          run-id: ${{ inputs.duzelt_run }}
+          github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with: { pattern: 'uzun-*', path: out/long, merge-multiple: true }
       - name: Birleştir, kapak ve açıklama

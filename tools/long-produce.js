@@ -26,7 +26,21 @@ async function ntfy(title, message, priority = 3, click = process.env.RUN_URL) {
 }
 const ts = (s) => { s = Math.floor(s); const m = Math.floor(s / 60), r = s % 60; return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`; };
 
-if (cmd === 'plan') {
+if (cmd === 'fix') {
+  // DÜZELTME: önceki senaryoyu (out/long/script.json, önceki çalışmadan indirilmiş) ci/long_fix.json'daki
+  // bul-değiştir kurallarıyla düzelt; sadece değişen bölümler yeniden işlenir.
+  const sc = JSON.parse(fs.readFileSync(SCRIPT, 'utf8'));
+  const fixes = (JSON.parse(fs.readFileSync(path.join(ROOT, 'ci', 'long_fix.json'), 'utf8'))[sc.episode.id]) || [];
+  const touched = new Set((arg || '').split(',').map((x) => x.trim()).filter(Boolean).map(Number));
+  for (const f of fixes) {
+    const re = new RegExp(f.find, 'gi');
+    sc.segments.forEach((seg, i) => { if (f.seg != null && f.seg !== i) return; for (const b of seg.beats) for (const k of ['line', 'card']) if (b[k] && re.test(b[k])) { b[k] = b[k].replace(re, f.replace); touched.add(i); console.log(`  bölüm ${i}: ${b[k]}`); } });
+  }
+  if (!touched.size) throw new Error('Düzeltilecek bir şey bulunamadı (ci/long_fix.json)');
+  fs.writeFileSync(SCRIPT, JSON.stringify(sc, null, 1));
+  fs.writeFileSync(path.join(OUT, 'matrix.json'), JSON.stringify([...touched].sort()));
+  console.log('Yeniden işlenecek bölümler:', [...touched].join(', '));
+} else if (cmd === 'plan') {
   const claude = await import('../server/lib/claude.js');
   const plan = JSON.parse(fs.readFileSync(PLAN, 'utf8'));
   const ep = arg ? plan.episodes.find((e) => e.id === arg) : plan.episodes.find((e) => !e.done);
@@ -127,5 +141,5 @@ if (cmd === 'plan') {
   const e = plan.episodes.find((x) => x.id === ep.id); if (e) { e.done = new Date().toISOString().slice(0, 10); e.answers = segments.map((s) => s.answer); }
   fs.writeFileSync(PLAN, JSON.stringify(plan, null, 2) + '\n');
 } else {
-  console.error('Kullanım: long-produce.js plan [id] | seg <i> | join | done'); process.exit(2);
+  console.error('Kullanım: long-produce.js plan [id] | fix [bölümler] | seg <i> | join | done'); process.exit(2);
 }
