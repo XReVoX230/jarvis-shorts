@@ -13,7 +13,9 @@ jobs:
           K: ${{ secrets.NVIDIA_API_KEY }}
         run: |
           node -e '
-          const k = process.env.K || "";
+          const HG = { "а":"a","е":"e","о":"o","р":"p","с":"c","у":"y","х":"x","к":"k","і":"i","ј":"j","ѕ":"s","А":"A","В":"B","Е":"E","К":"K","М":"M","Н":"H","О":"O","Р":"P","С":"C","Т":"T","Х":"X","У":"Y","І":"I","Ј":"J","Ѕ":"S" };
+          const raw = process.env.K || ""; const k = [...raw.trim()].map((c) => HG[c] || c).join("");
+          console.log("düzeltilen benzer harf sayısı:", [...raw].filter((c) => HG[c]).length);
           console.log("uzunluk:", k.length, "| baş:", JSON.stringify(k.slice(0, 6)), "| boşluk/satır sonu var mı:", /\s/.test(k));
           [...k].forEach((c, i) => { const n = c.codePointAt(0); if (n > 126 || n < 33) console.log("geçersiz karakter:", (i + 1) + ". sıra, kod", n, "(U+" + n.toString(16).toUpperCase().padStart(4, "0") + ")"); });
           fetch("https://integrate.api.nvidia.com/v1/models", { headers: { Authorization: "Bearer " + k.trim() } })

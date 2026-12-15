@@ -20,7 +20,10 @@ let noKwargs = false; // API chat_template_kwargs'ı reddederse bir daha gönder
 
 // Anahtar kontrolü: elle yazılınca araya giren Kiril/Türkçe harf ya da boşluk anlaşılmaz hata verir, burada açıkça söyleriz
 function nvKey() {
-  const k = String(process.env.NVIDIA_API_KEY || '').trim();
+  // Bazı klavye/çeviri araçları Latin harfleri tıpatıp aynı görünen Kiril harflere çeviriyor (р→p, с→c, К→K...). Geri çevir.
+  const HG = { 'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'к': 'k', 'і': 'i', 'ј': 'j', 'ѕ': 's', 'һ': 'h', 'ԁ': 'd', 'ԛ': 'q', 'ԝ': 'w',
+    'А': 'A', 'В': 'B', 'Е': 'E', 'К': 'K', 'М': 'M', 'Н': 'H', 'О': 'O', 'Р': 'P', 'С': 'C', 'Т': 'T', 'Х': 'X', 'У': 'Y', 'І': 'I', 'Ј': 'J', 'Ѕ': 'S', 'Ζ': 'Z' };
+  const k = [...String(process.env.NVIDIA_API_KEY || '').trim()].map((c) => HG[c] || c).join('');
   const bad = [...k].findIndex((c) => c.charCodeAt(0) > 126 || c.charCodeAt(0) < 33);
   if (bad >= 0) { const e = new Error(`NVIDIA_API_KEY içinde geçersiz bir karakter var (${bad + 1}. karakter). Anahtarı elle yazma; build.nvidia.com'dan kopyalayıp GitHub Secrets'a yeniden yapıştır.`); e.status = 401; throw e; }
   return k;
