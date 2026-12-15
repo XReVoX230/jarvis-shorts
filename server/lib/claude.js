@@ -18,6 +18,13 @@ const NIM_MODEL = () => process.env.SCRIPT_MODEL || process.env.JARVIS_MODEL || 
 const NIM_FALLBACKS = () => (process.env.NIM_FALLBACK_MODELS || 'mistralai/mistral-large-4-1t-a52b,nvidia/nemotron-3-ultra-550b-a55b').split(',').map((x) => x.trim()).filter(Boolean);
 let noKwargs = false; // API chat_template_kwargs'ı reddederse bir daha gönderme
 
+// Anahtar kontrolü: elle yazılınca araya giren Kiril/Türkçe harf ya da boşluk anlaşılmaz hata verir, burada açıkça söyleriz
+function nvKey() {
+  const k = String(process.env.NVIDIA_API_KEY || '').trim();
+  const bad = [...k].findIndex((c) => c.charCodeAt(0) > 126 || c.charCodeAt(0) < 33);
+  if (bad >= 0) { const e = new Error(`NVIDIA_API_KEY içinde geçersiz bir karakter var (${bad + 1}. karakter). Anahtarı elle yazma; build.nvidia.com'dan kopyalayıp GitHub Secrets'a yeniden yapıştır.`); e.status = 401; throw e; }
+  return k;
+}
 async function nimCall(model, prompt, { maxTokens, temperature }) {
   const body = {
     model, temperature, max_tokens: Math.max(4000, maxTokens),
@@ -25,7 +32,7 @@ async function nimCall(model, prompt, { maxTokens, temperature }) {
   };
   if (!noKwargs) body.chat_template_kwargs = { enable_thinking: false, thinking: false };
   const r = await fetch(`${NIM_URL()}/chat/completions`, {
-    method: 'POST', headers: { Authorization: `Bearer ${process.env.NVIDIA_API_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    method: 'POST', headers: { Authorization: `Bearer ${nvKey()}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body)
   });
   if (!r.ok) {
     const t = (await r.text()).slice(0, 200);
