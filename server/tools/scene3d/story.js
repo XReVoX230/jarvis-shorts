@@ -231,13 +231,14 @@ window.renderStory = (t, ctx) => {
     ox.globalAlpha = k; ox.fillStyle = 'rgba(14,10,4,0.82)'; rr(ox, 0, x, y, tw, 112, 22); ox.fill();
     ox.strokeStyle = acc; ox.lineWidth = 5; ox.stroke(); ox.fillStyle = '#ffe14d'; ox.textAlign = 'center'; ox.fillText(b.card.toUpperCase(), W / 2, y + 86, W - 120); ox.globalAlpha = 1;
   }
-  if (b.kind === 'reveal') { // cevap kartı
-    const k = ease(Math.min(1, (t - b.start) / 0.5)), sc = 0.7 + 0.3 * k;
-    ox.globalAlpha = k; ox.fillStyle = 'rgba(8,6,2,0.8)'; ox.fillRect(0, H * 0.28, W, H * 0.4);
-    ox.textAlign = 'center'; ox.fillStyle = '#fff'; ox.font = '40px Anton'; ox.fillText("IT'S CALLED", W / 2, H * 0.28 + 80);
-    ox.save(); ox.translate(W / 2, H * 0.28 + 200); ox.scale(sc, sc); ox.fillStyle = acc; ox.font = '84px Anton';
+  if (b.kind === 'reveal') { // cevap kartı (yatayda kutu daha yüksek, yazılar sığsın)
+    const k = ease(Math.min(1, (t - b.start) / 0.5)), sc = 0.7 + 0.3 * k, land = W > H;
+    const y0 = land ? H * 0.2 : H * 0.28, bh = land ? H * 0.6 : H * 0.4, o = land ? [75, 215, 360] : [80, 200, 340];
+    ox.globalAlpha = k; ox.fillStyle = 'rgba(8,6,2,0.8)'; ox.fillRect(0, y0, W, bh);
+    ox.textAlign = 'center'; ox.fillStyle = '#fff'; ox.font = '40px Anton'; ox.fillText("IT'S CALLED", W / 2, y0 + o[0]);
+    ox.save(); ox.translate(W / 2, y0 + o[1]); ox.scale(sc, sc); ox.fillStyle = acc; ox.font = '84px Anton';
     const lines = wrapText(ox, b.card, W - 90).slice(0, 2); lines.forEach((l, i) => ox.fillText(l, 0, (i - (lines.length - 1) / 2) * 90)); ox.restore();
-    ox.fillStyle = '#ffe14d'; ox.font = '42px Anton'; ox.fillText('DID YOU KNOW THIS?  YES / NO', W / 2, H * 0.28 + 340, W - 60); ox.globalAlpha = 1;
+    ox.fillStyle = '#ffe14d'; ox.font = '42px Anton'; ox.fillText('DID YOU KNOW THIS?  YES / NO', W / 2, y0 + o[2], W - 60); ox.globalAlpha = 1;
   }
   if (b.kind === 'question') { // son kart: "Bu olayın adı ne?"
     const k = ease(p * 2.5); ox.globalAlpha = k; ox.fillStyle = 'rgba(8,6,2,0.78)'; ox.fillRect(0, H * 0.3, W, H * 0.34);

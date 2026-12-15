@@ -21,7 +21,7 @@ await page.goto(pathToFileURL(path.join(ROOT, 'server/tools/scene3d/index.html')
 const total = await page.evaluate((s) => window.setup(s), spec);
 const n = Math.ceil(total * FPS);
 const ff = spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-  '-vf', 'scale=1080:1920:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-r', String(FPS), outPath], { stdio: ['pipe', 'inherit', 'inherit'] });
+  '-vf', ((spec.w || 720) > (spec.h || 1280) ? 'scale=1920:1080' : 'scale=1080:1920') + ':flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-r', String(FPS), outPath], { stdio: ['pipe', 'inherit', 'inherit'] });
 const t0 = Date.now();
 for (let i = 0; i < n; i++) {
   const url = await page.evaluate((t) => window.renderFrame(t), i / FPS);

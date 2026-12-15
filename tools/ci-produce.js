@@ -320,7 +320,7 @@ async function h3dVoice(ch, dir, srcBeats) {
   return { beats, lines, t, voice };
 }
 
-async function h3dRender(dir, spec, lines, file) {
+async function h3dRender(dir, spec, lines, file, opt = {}) {
   fs.writeFileSync(path.join(dir, 'spec.json'), JSON.stringify(spec));
   const raw = path.join(dir, 'raw.mp4'), wav = path.join(dir, 'mix.wav');
   let r = spawnSync('node', [path.join(ROOT, 'tools/render3d.mjs'), path.join(dir, 'spec.json'), raw], { encoding: 'utf8', maxBuffer: 1e8 });
@@ -328,7 +328,7 @@ async function h3dRender(dir, spec, lines, file) {
   console.log(r.stdout.trim().split('\n').pop());
   r = spawnSync(process.env.PYTHON_BIN || 'python3', [path.join(ROOT, 'server/tools/mix3d.py'), path.join(dir, 'spec.json'), wav], { encoding: 'utf8' });
   if (r.status !== 0) throw new Error('3D ses: ' + (r.stderr || '').trim().split('\n').slice(-2).join(' | '));
-  await finishVideo({ video: raw, audio: wav, lines, dir, out: file, language: 'en' });
+  await finishVideo({ video: raw, audio: wav, lines, dir, out: file, language: 'en', vertical: (spec.h || 1280) >= (spec.w || 720), bar: opt.bar ?? true });
 }
 
 async function horrorOne(ch, n, opt = {}) {

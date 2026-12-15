@@ -198,6 +198,7 @@ def whoosh(): x = noise(0.4, 3, 0.2); t = np.arange(len(x)) / SR; return (x * np
 
 def story_main(spec, out):
     beats = spec['beats']; total = sum(b['dur'] for b in beats)
+    long = spec.get('w', 720) > spec.get('h', 1280)  # yatay uzun video: efektler daha seyrek, kulak yorulmasın
     mix = np.zeros(int(SR * (total + 1)), np.float32)
     def put(a, at, g=1.0):
         i = int(max(0, at) * SR); j = min(len(mix), i + len(a)); mix[i:j] += a[:j - i] * g
@@ -216,8 +217,8 @@ def story_main(spec, out):
         if s == 'harbor': put(noise(d, 60, 0.025), t)
         if a in ('crowd', 'announce', 'dance'): put(CR.crowd_bed(d, 0.05, seed=int(t * 10) + 3), t)
         # kesmeler: sahne başı ve iki açılı sahnenin ortası
-        if i > 0: put(swoosh(), t - 0.08)
-        if d >= 3.2 and not (i == 0): put(swoosh(0.22), t + d / 2 - 0.06, 0.8)
+        if i > 0: put(swoosh(), t - 0.08, 0.6 if long else 1.0)
+        if d >= 3.2 and not (i == 0) and not long: put(swoosh(0.22), t + d / 2 - 0.06, 0.8)
         # olaya göre çizgi film efektleri
         if a == 'announce': put(pop(), t + d * 0.15)
         if a == 'breed':
@@ -225,7 +226,7 @@ def story_main(spec, out):
         if a in ('money', 'reward'): put(kaching(), t + d * (0.5 if a == 'reward' else 0.1)); put(coins(d) * 0.6, t)
         if a in ('release', 'flood'): put(CR.ooh(1.8, 0.22, seed=17), t + d * 0.25)
         if a == 'flood': put(lowpass(noise(d, 1, 1.0), 60) * 2.0, t)
-        if a in ('dance', 'crowd'): put(boing(), t + 0.3, 0.8)
+        if a in ('dance', 'crowd') and not (long and b.get('kind') != 'reveal' and i % 3): put(boing(), t + 0.3, 0.8)
         if a == 'think': put(bell(1046.5, 0.25, 0.05), t + 0.2); put(bell(1318.5, 0.25, 0.04), t + 0.35)
         if a in ('chase', 'flee', 'animals') and b.get('creature') == 'bird': put(birds(d, 12), t, 1.2)
         if b.get('card') and b.get('kind') != 'reveal': put(pop(), t + 0.03, 0.7)

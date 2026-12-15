@@ -1,0 +1,120 @@
+// Uzun (yatay 16:9, 8-10 dk) TRUE STORIES derleme videoları. GitHub Actions'ta üç aşamada çalışır:
+//   node tools/long-produce.js plan [bölüm_id]   -> out/long/script.json (senaryo + bilgi kontrolü)
+//   node tools/long-produce.js seg <i>           -> out/long/seg_<i>.mp4 (bölümler paralel işlenir)
+//   node tools/long-produce.js join              -> out/long/<ad>.mp4 + kapak + açıklama (bölüm işaretleriyle)
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+
+process.env.TTS_ENGINE ||= 'edge';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.join(ROOT, 'out', 'long');
+fs.mkdirSync(OUT, { recursive: true });
+const SCRIPT = path.join(OUT, 'script.json');
+const PLAN = path.join(ROOT, 'ci', 'long_plan.json');
+const TS_SPEED = { mystery: 0.98, build: 1.04, hype: 1.08, calm: 1.02 };
+const [cmd, arg] = process.argv.slice(2);
+const channels = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'channels.json'), 'utf8'));
+
+async function ntfy(title, message, priority = 3, click = process.env.RUN_URL) {
+  const topic = process.env.NTFY_TOPIC; if (!topic) return;
+  try {
+    await fetch('https://ntfy.sh', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ topic, title: `JARVIS · ${title}`, message, priority, tags: ['clapper'], ...(click ? { click } : {}) }) });
+  } catch (e) { console.warn('ntfy:', e.message); }
+}
+const ts = (s) => { s = Math.floor(s); const m = Math.floor(s / 60), r = s % 60; return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`; };
+
+if (cmd === 'plan') {
+  const claude = await import('../server/lib/claude.js');
+  const plan = JSON.parse(fs.readFileSync(PLAN, 'utf8'));
+  const ep = arg ? plan.episodes.find((e) => e.id === arg) : plan.episodes.find((e) => !e.done);
+  if (!ep) throw new Error('Üretilecek uzun video kalmadı (ci/long_plan.json)');
+  const ch = channels.find((c) => c.id === ep.channel);
+  console.log(`Uzun video: ${ep.title} (${ep.topics.length} bölüm)`);
+  const segments = [];
+  for (let i = 0; i < ep.topics.length; i++) {
+    const rank = ep.topics.length - i;
+    const s = await claude.longSegment(ch, { topic: ep.topics[i], rank, total: ep.topics.length, series: ep.series });
+    console.log(`  #${rank} ${s.answer}: ${s.beats.length} sahne, ${s.beats.map((b) => b.line).join(' ').split(/\s+/).length} kelime`);
+    segments.push(s);
+  }
+  const wrap = await claude.longWrap(ch, { title: ep.title, answers: segments.map((s) => s.answer) });
+  const first = segments[0].beats[0];
+  segments[0].beats.unshift(...wrap.intro.map((line, k) => ({ kind: 'intro', set: 'city', action: k === wrap.intro.length - 1 ? 'think' : 'wide', role: 'villager', creature: first.creature, color: 'brown',
+    card: k === 0 ? String(wrap.thumb || '').slice(0, 18) : '', tone: k === 0 ? 'mystery' : 'build', line, year: '' })));
+  const last = segments[segments.length - 1];
+  last.beats.push(...wrap.outro.map((line) => ({ set: 'town', action: 'crowd', role: 'villager', creature: last.beats[0].creature, color: 'brown', card: '', tone: 'calm', line, year: '' })));
+  fs.writeFileSync(SCRIPT, JSON.stringify({ episode: ep, wrap, segments }, null, 1));
+  fs.writeFileSync(path.join(OUT, 'matrix.json'), JSON.stringify(segments.map((_, i) => i)));
+  console.log('Senaryo hazır:', SCRIPT);
+} else if (cmd === 'seg') {
+  const gemini = await import('../server/lib/gemini.js');
+  const { duration: probe, finishVideo } = await import('../server/lib/ffmpeg.js');
+  const { episode: ep, segments } = JSON.parse(fs.readFileSync(SCRIPT, 'utf8'));
+  const ch = channels.find((c) => c.id === ep.channel);
+  const i = Number(arg), seg = segments[i];
+  const dir = path.join(OUT, `tmp_${i}`); fs.mkdirSync(dir, { recursive: true });
+  const voice = ch.storyVoice || ch.horrorVoice || 'am_michael';
+  const beats = [], lines = []; let t = 0, introEnd = 0;
+  for (const b of seg.beats) {
+    const raw = path.join(dir, `b${beats.length}_raw.wav`), audio = path.join(dir, `b${beats.length}.wav`);
+    await gemini.tts(b.line, raw, { lang: 'en', edgeVoice: ch.edgeVoice, localVoice: voice, speed: TS_SPEED[b.tone] || 1.02 });
+    const fx = spawnSync(process.env.PYTHON_BIN || 'python3', [path.join(ROOT, 'server/tools/voicefx.py'), raw, audio, b.tone || 'calm'], { encoding: 'utf8' });
+    if (fx.status !== 0) fs.copyFileSync(raw, audio);
+    const dur = Math.max(2.8, (await probe(audio)) + 0.45) + (b.kind === 'reveal' ? 1.4 : 0);
+    beats.push({ ...b, audio, dur }); lines.push({ start: t, end: t + dur, text: b.line }); t += dur;
+    if (b.kind === 'intro') introEnd = t;
+  }
+  const spec = { mode: 'story', series: ep.series || 'TRUE STORIES', accent: ch.storyAccent || '#ffb02e', w: 1280, h: 720, fps: 30, ss: 1.25, beats };
+  fs.writeFileSync(path.join(dir, 'spec.json'), JSON.stringify(spec));
+  const rawV = path.join(dir, 'raw.mp4'), wav = path.join(dir, 'mix.wav');
+  let r = spawnSync('node', [path.join(ROOT, 'tools/render3d.mjs'), path.join(dir, 'spec.json'), rawV], { encoding: 'utf8', maxBuffer: 1e8 });
+  if (r.status !== 0) throw new Error('3D render: ' + (r.stderr || r.stdout || '').trim().split('\n').slice(-3).join(' | '));
+  console.log(r.stdout.trim().split('\n').pop());
+  r = spawnSync(process.env.PYTHON_BIN || 'python3', [path.join(ROOT, 'server/tools/mix3d.py'), path.join(dir, 'spec.json'), wav], { encoding: 'utf8' });
+  if (r.status !== 0) throw new Error('3D ses: ' + (r.stderr || '').trim().split('\n').slice(-2).join(' | '));
+  await finishVideo({ video: rawV, audio: wav, lines, dir, out: path.join(OUT, `seg_${i}.mp4`), language: 'en', vertical: false, bar: false });
+  fs.writeFileSync(path.join(OUT, `seg_${i}.json`), JSON.stringify({ i, duration: t, introEnd, answer: seg.answer }));
+  fs.rmSync(dir, { recursive: true, force: true });
+  console.log(`Bölüm ${i} hazır (${t.toFixed(1)} sn)`);
+} else if (cmd === 'join') {
+  const { run, duration: probe } = await import('../server/lib/ffmpeg.js');
+  const { episode: ep, wrap, segments } = JSON.parse(fs.readFileSync(SCRIPT, 'utf8'));
+  const ch = channels.find((c) => c.id === ep.channel);
+  const files = segments.map((_, i) => path.join(OUT, `seg_${i}.mp4`));
+  const missing = files.filter((f) => !fs.existsSync(f));
+  if (missing.length) throw new Error('Eksik bölümler: ' + missing.map((f) => path.basename(f)).join(', '));
+  fs.writeFileSync(path.join(OUT, 'list.txt'), files.map((f) => `file '${path.basename(f)}'`).join('\n'));
+  const name = `${ep.date}_${ep.id}`, file = path.join(OUT, `${name}.mp4`);
+  await run(['-y', '-f', 'concat', '-safe', '0', '-i', 'list.txt', '-c', 'copy', '-movflags', '+faststart', path.resolve(file)], { cwd: OUT });
+  // bölüm işaretleri: ilk bölüm açılışı içerir
+  let t = 0; const chap = [];
+  for (let i = 0; i < files.length; i++) {
+    const d = await probe(files[i]);
+    if (i === 0) chap.push('00:00 Intro');
+    const ie = i === 0 && fs.existsSync(path.join(OUT, 'seg_0.json')) ? JSON.parse(fs.readFileSync(path.join(OUT, 'seg_0.json'), 'utf8')).introEnd || 12 : 0;
+    chap.push(`${ts(i === 0 ? Math.max(10, ie) : t)} #${segments.length - i} ${segments[i].answer}`);
+    t += d;
+  }
+  const total = await probe(file);
+  // kapak: 1. bölümün ortasından kare + büyük yazı
+  const thumb = path.join(OUT, `${name}.jpg`), fr = path.join(OUT, 'frame.png');
+  await run(['-y', '-ss', String(Math.max(1, (await probe(files[Math.min(1, files.length - 1)])) * 0.45)), '-i', path.resolve(files[Math.min(1, files.length - 1)]), '-frames:v', '1', fr]);
+  const tt = String(wrap.thumb || 'IT BACKFIRED').toUpperCase().replace(/[\\{}]/g, '');
+  fs.copyFileSync(path.join(ROOT, 'server', 'assets', 'Anton-Regular.ttf'), path.join(OUT, 'Anton-Regular.ttf'));
+  fs.writeFileSync(path.join(OUT, 'thumb.ass'), `[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: T,Anton,190,&H004DE1FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,2,0,1,12,6,1,80,80,90,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:00.00,0:00:05.00,T,,0,0,0,,${tt}\n`);
+  await run(['-y', '-i', 'frame.png', '-vf', 'eq=contrast=1.12:saturation=1.3,ass=thumb.ass:fontsdir=.', '-frames:v', '1', '-q:v', '2', path.basename(thumb)], { cwd: OUT });
+  const desc = `${wrap.description}\n\nChapters:\n${chap.join('\n')}\n\nWhich one was the craziest? Tell me in the comments.`;
+  fs.writeFileSync(path.join(OUT, `${name}.txt`), `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${ep.title}\n\nAÇIKLAMA:\n${desc}\n\nETİKETLER:\n${(wrap.tags || []).join(', ')}\n\nBİLGİLER:\n${segments.map((s) => `#${s.answer} (${s.year}${s.place ? ', ' + s.place : ''}): ${(s.facts || []).join(' / ')}`).join('\n')}\n\nSÜRE: ${ts(total)} (${Math.round(total)} sn)\n\nYÜKLERKEN: yatay uzun video; kapak ${path.basename(thumb)}; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR (kodla yapılmış low-poly 3D animasyon).\n`);
+  for (const f of ['list.txt', 'frame.png', 'thumb.ass', 'Anton-Regular.ttf']) fs.rmSync(path.join(OUT, f), { force: true });
+  // plan: bu bölüm üretildi
+  const plan = JSON.parse(fs.readFileSync(PLAN, 'utf8'));
+  const e = plan.episodes.find((x) => x.id === ep.id); if (e) { e.done = new Date().toISOString().slice(0, 10); e.answers = segments.map((s) => s.answer); }
+  fs.writeFileSync(PLAN, JSON.stringify(plan, null, 2) + '\n');
+  fs.writeFileSync(path.join(OUT, 'name.txt'), name);
+  console.log(`Uzun video hazır: ${file} (${ts(total)})`);
+} else {
+  console.error('Kullanım: long-produce.js plan [id] | seg <i> | join'); process.exit(2);
+}

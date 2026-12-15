@@ -202,12 +202,12 @@ function ts(sec) {
 }
 
 // Hazır (sessiz) görüntü + ses + kelime kelime altyazı → son MP4 (3D bölümler için)
-export async function finishVideo({ video, audio, lines, dir, out, language = 'en', bar = true }) {
+export async function finishVideo({ video, audio, lines, dir, out, language = 'en', bar = true, vertical = true }) {
   const up = (t) => t.toLocaleUpperCase(language === 'tr' ? 'tr-TR' : 'en-US');
-  const W = 1080, H = 1920;
+  const W = vertical ? 1080 : 1920, H = vertical ? 1920 : 1080;
   const timeline = lines.map((l, i) => ({ start: l.start, end: l.end, scene: { narration: l.text }, i: i + 1 }));
   const total = lines.length ? lines[lines.length - 1].end : 0;
-  fs.writeFileSync(path.join(dir, 'subs.ass'), buildAss(timeline, { W, H, vertical: true, up, hook: null, total: bar ? total : 0 }));
+  fs.writeFileSync(path.join(dir, 'subs.ass'), buildAss(timeline, { W, H, vertical, up, hook: null, total: bar ? total : 0 }));
   for (const f of ['Anton-Regular.ttf']) fs.copyFileSync(path.join(ASSETS, f), path.join(dir, f));
   await run(['-i', path.resolve(video), '-i', path.resolve(audio), '-vf', 'ass=subs.ass:fontsdir=.', '-map', '0:v', '-map', '1:a',
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',

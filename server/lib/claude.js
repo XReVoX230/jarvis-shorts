@@ -553,6 +553,61 @@ Her maddeyi SIKI kontrol et: sayılar (kaç fotoğraf, kaç kişi, kaç para, ka
   return plan;
 }
 
+// ---------------- UZUN VİDEO (16:9, 8-10 dk) ----------------
+// Bir derleme videosunun tek bölümü: verilen GERÇEK olayı 14-20 sahnede anlatır, sonunda adını açıklar.
+export async function longSegment(ch, { topic, rank, total, series = 'TRUE STORIES' }) {
+  const schema = { type: 'object', properties: {
+    answer: { type: 'string', description: 'Olayın bilinen adı' },
+    creature: { type: 'string', enum: TS.creatures, description: 'Ana hayvan varsa; yoksa boş' },
+    year: { type: 'string' }, place: { type: 'string' },
+    facts: { type: 'array', items: { type: 'string' }, description: '4-6 kontrol edilebilir temel bilgi, İngilizce' },
+    beats: { type: 'array', items: { type: 'object', properties: {
+      set: { type: 'string', enum: TS.sets }, action: { type: 'string', enum: TS.actions },
+      role: { type: 'string', enum: TS.roles }, creature: { type: 'string', enum: TS.creatures }, color: { type: 'string', enum: TS.colors },
+      card: { type: 'string', description: 'Ekranda büyük yazı, en fazla 18 karakter; emin olmadığın sayı YOK' },
+      tone: { type: 'string', enum: ['mystery', 'build', 'hype', 'calm'] },
+      line: { type: 'string', description: 'Anlatıcının okuyacağı 10-20 kelime, İngilizce' } }, required: ['set', 'action', 'role', 'card', 'tone', 'line'] } } },
+    required: ['answer', 'year', 'facts', 'beats'] };
+  const prompt = `"${ch.name}" YouTube kanalının uzun (yatay) ${series} derleme videosu için ${total} hikâyeden ${rank}. sıradakini yaz. Dil: İngilizce.
+KONU (değiştirme): ${topic}
+YAPI: 14-20 sahne, toplam 200-260 kelime (yaklaşık 1,5-2 dk). 1. sahne "Number ${rank}." diye başlasın ve sorunla açsın. Sonra: sorun -> denenen çözüm -> işe yarıyor gibi görünmesi -> beklenmedik dönüş -> sonuç ve mekanizma. Her adımı sahnede GÖSTER. Arkadaşına anlatır gibi, merak uyandıran, eğlenceli. Son sahne olayın adını söylesin: "And that's why it's called ...".
+GÖRSEL: her sahnenin action'ı cümlede anlatılanı birebir göstersin (ödül=announce/reward, yetiştirme=breed, salma=release, para=money, kaçış=run, insanlar hayvanı kovalıyorsa=chase, hayvanlar insanları kaçırıyorsa=flee, kalabalık=crowd, karar/şaşkınlık=think). Hayvan geçen sahnede creature doldur. Setler: ${TS.sets.join(', ')}. Yetkili=official, ordu=soldier, araştırmacı=scientist.
+DOĞRULUK: sadece iyi belgelenmiş bilgiler. Kesin bilmediğin sayıyı ASLA yazma (kartlarda da), yerine kelime kullan. Abartma yok. Şiddet/kan ayrıntısı yok; 13+ uygun.`;
+  let plan, why = '';
+  for (let i = 0; i < 3; i++) {
+    plan = await nimJSON(prompt + (why ? `\n\nÖNCEKİ DENEME REDDEDİLDİ: ${why}` : ''), schema, { maxTokens: 6000 });
+    if (!plan?.beats?.length || plan.beats.length < 10 || !plan.answer) { why = 'eksik ya da çok kısa (en az 14 sahne)'; continue; }
+    const chk = await nimJSON(`Şu tarihî olay hakkında verilen bilgiler DOĞRU mu? Olay: "${plan.answer}" (${plan.year}, ${plan.place || ''}).
+${[...(plan.facts || []), ...plan.beats.map((b) => b.line), ...plan.beats.filter((b) => b.card).map((b) => `Ekranda büyük yazı: "${b.card}"`)].map((f, k) => `${k + 1}. ${f}`).join('\n')}
+Her maddeyi SIKI kontrol et: sayılar, yıllar, yerler ve abartılar. Kesin bilinmeyen ya da abartılmış sayı varsa YANLIŞ say. Yanlış ya da şüpheli olanları listele. Hepsi doğruysa wrong boş olsun.`,
+      { type: 'object', properties: { real_event: { type: 'boolean' }, wrong: { type: 'array', items: { type: 'string' } } }, required: ['real_event', 'wrong'] }, { maxTokens: 2000, temperature: 0.1 });
+    if (chk?.real_event === false) { why = 'olay gerçek değil ya da yanlış adlandırılmış'; continue; }
+    if ((chk?.wrong || []).length) { why = 'yanlış bilgiler: ' + chk.wrong.join(' | ').slice(0, 500); continue; }
+    why = ''; break;
+  }
+  if (why) throw new Error(`Uzun video bölümü (${topic}) doğrulamadan geçemedi: ` + why);
+  const pick = (v, list, d) => (list.includes(v) ? v : d);
+  const guess = (txt) => /snake|cobra|serpent/i.test(txt) ? 'snake' : /emu|bird|ostrich|pigeon|sparrow|chicken/i.test(txt) ? 'bird' : /\brats?\b|mice|mouse/i.test(txt) ? 'rat' : /rabbit|bunn/i.test(txt) ? 'rabbit' : '';
+  const mainC = TS.creatures.includes(plan.creature) ? plan.creature : guess([plan.answer, ...plan.beats.map((b) => b.line)].join(' '));
+  const ANIM = ['chase', 'flee', 'animals', 'breed', 'release'];
+  plan.beats = plan.beats.slice(0, 22).map((b) => ({ set: pick(b.set, TS.sets, 'town'), action: (ANIM.includes(b.action) && !mainC && !guess(b.line)) ? (b.action === 'release' || b.action === 'flee' ? 'run' : 'crowd') : pick(b.action, TS.actions, 'wide'), role: pick(b.role, TS.roles, 'villager'),
+    creature: guess(b.line) || mainC || pick(b.creature, TS.creatures, 'bird'), color: pick(b.color, TS.colors, 'brown'), card: String(b.card || '').slice(0, 18), tone: pick(b.tone, ['mystery', 'build', 'hype', 'calm'], 'calm'), line: String(b.line || ''), year: String(plan.year || '').slice(0, 8) }));
+  plan.beats[0].card = `#${rank}`;
+  const lb = plan.beats[plan.beats.length - 1]; lb.kind = 'reveal'; lb.card = String(plan.answer).toUpperCase().slice(0, 28); lb.action = 'crowd'; lb.tone = 'hype';
+  return plan;
+}
+
+// Uzun videonun açılışı ve kapanışı (kanca + abone çağrısı)
+export async function longWrap(ch, { title, answers }) {
+  const schema = { type: 'object', properties: {
+    intro: { type: 'array', items: { type: 'string' }, description: '3-4 cümle, her biri 10-18 kelime: güçlü kanca, olayların adını VERME' },
+    outro: { type: 'array', items: { type: 'string' }, description: '2-3 cümle: hangisi en çılgıncaydı diye yorum sorusu + abone çağrısı' },
+    description: { type: 'string', description: '2-3 cümlelik YouTube açıklaması, olay adlarını verebilir, sonunda 3 hashtag' },
+    thumb: { type: 'string', description: 'Kapak görseli yazısı: 2-4 kelime, büyük harf, merak uyandıran (örn. "IT BACKFIRED")' },
+    tags: { type: 'array', items: { type: 'string' } } }, required: ['intro', 'outro', 'description', 'thumb', 'tags'] };
+  return nimJSON(`"${ch.name}" kanalının uzun videosu: "${title}". İçindeki gerçek olaylar: ${answers.join(', ')}. İngilizce açılış ve kapanış cümleleri yaz. Ton: merak uyandıran, eğlenceli, arkadaşça. Abartı ve uydurma bilgi yok.`, schema, { maxTokens: 1500 });
+}
+
 // ---------------- GOAT kapışması: Messi (10) vs Ronaldo (7) ----------------
 // İstatistikler model tarafından UYDURULMAZ: sadece bu sabit, artık değişmeyen ve kontrol edilmiş bankadan seçilir.
 // (Kariyer golü, milli takım golü, hat-trick gibi hâlâ değişen sayılar bilerek yok.)
