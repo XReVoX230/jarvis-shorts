@@ -146,6 +146,8 @@ jobs:
           retention-days: 10
       - name: Birleştir, kapak ve açıklama
         id: join
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
           node tools/long-produce.js join
           echo "name=$(cat out/long/name.txt)" >> "$GITHUB_OUTPUT"

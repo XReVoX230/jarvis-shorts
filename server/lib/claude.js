@@ -544,6 +544,28 @@ Kurallar: 6 farklı alternatif yaz, her biri ayrı satırda, 10-22 kelime. Aynı
   return best;
 }
 
+// ---------------- HUMANIZER: açıklamalardaki yapay zekâ izlerini temizle ----------------
+// Kurallar blader/humanizer skill'inden (MIT) özetlendi. Sayı, isim, iddia ve hashtag değişmez; değişmezse orijinal kalır.
+export async function humanizeDesc(text, { title = '', hide = '' } = {}) {
+  const orig = String(text || '').trim(); if (!orig || useNim() === false) return orig;
+  const tags = (orig.match(/#[\p{L}\p{N}_]+/gu) || []);
+  const body = orig.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/[ \t]+\n/g, '\n').trim();
+  if (body.split(/\s+/).length < 6) return orig;
+  try {
+    const out = String(await nim(`Rewrite this YouTube description so it reads like a person wrote it, not an AI. Keep what it says.
+Video title (do not repeat it): ${title}
+RULES: Start with the most concrete, surprising detail. Cut "not just X, but Y" contrasts nobody argued, one-line morals ("Let that sink in", "This matters because"), staged run-ups ("Here's the thing", "Get ready"), forced lists of three, sales words (incredible, mind-blowing, unforgettable, journey, epic), stock AI words (delve, testament, tapestry, landscape, unravel, intricate, pivotal, showcase), stacked hedges, decorative emojis and dashes as connectors. Keep every name, date, number, claim and the final question or call to action. Do NOT add facts or numbers. Do NOT add hashtags.${hide ? ` Never mention "${hide}".` : ''} Plain, friendly English, 1-3 short sentences unless the original is longer. Return ONLY the rewritten text.
+TEXT:
+${body}`, { maxTokens: 600, temperature: 0.4 })).replace(/^["'\s]+|["'\s]+$/g, '').replace(/#[\p{L}\p{N}_]+/gu, '').trim();
+    const nums = (t) => new Set(t.match(/\d+/g) || []);
+    const on = nums(body);
+    const bad = !out || out.length < body.length * 0.4 || out.length > body.length * 1.8 || [...nums(out)].some((n) => !on.has(n)) || (hide && out.toLowerCase().includes(String(hide).toLowerCase())) || /^(here|sure|rewritten)\b/i.test(out);
+    if (bad) return orig;
+    console.log(`  humanizer: ${body.slice(0, 60)}… -> ${out.slice(0, 60)}…`);
+    return tags.length ? `${out}\n\n${tags.join(' ')}` : out;
+  } catch (e) { console.warn('humanizer:', e.message); return orig; }
+}
+
 // ---------------- TRUE STORIES: gerçek tarihî olay / etki, sonunda "bu olayın adı ne?" ----------------
 export const TS = { sets: ['town', 'city', 'farm', 'office', 'camp', 'harbor'], actions: ['talk', 'announce', 'crowd', 'dance', 'run', 'chase', 'flee', 'animals', 'breed', 'release', 'reward', 'money', 'flood', 'think', 'wide'],
   creatures: ['bird', 'snake', 'rat', 'rabbit'], roles: ['villager', 'official', 'soldier', 'scientist', 'worker'], colors: ['brown', 'white', 'red', 'blue'] };

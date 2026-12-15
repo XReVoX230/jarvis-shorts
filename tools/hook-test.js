@@ -6,3 +6,8 @@ const samples = [
   ['Messi and Ronaldo have been compared for years, so let us look at the stats.', 'Messi 8 Ballon d Or, Ronaldo 5 Ballon d Or', ''],
 ];
 for (const [line, context, hide] of samples) await boostHook(line, { context, hide, voice: 'faceless narrator' });
+const { humanizeDesc } = await import('../server/lib/claude.js');
+for (const [d, title, hide] of [
+  ['Get ready for an incredible journey! This mind-blowing story is not just about snakes, it is a testament to how good intentions can backfire. Did you know this story? 👇 #history #truestories', 'Why Paying for Dead Snakes Backfired #Shorts', 'Cobra Effect'],
+  ['Messi vs Ronaldo: who is the real GOAT? Let\'s delve into the stats and settle this epic debate once and for all. Comment 10 or 7! #messi #ronaldo #goat', 'Messi vs Ronaldo: GOAT Stat War #Shorts', ''],
+]) console.log('ÖNCE: ' + d + '\nSONRA: ' + (await humanizeDesc(d, { title, hide })) + '\n');

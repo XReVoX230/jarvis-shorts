@@ -38,6 +38,8 @@ async function ntfy(title, message, priority = 3, tags = []) {
   } catch (e) { console.warn('ntfy gönderilemedi:', e.message); }
 }
 
+// açıklamayı humanizer'dan geçir (plan nesnesinde güncellenir, ntfy de yeni hâli gönderir)
+async function humanize(p) { p.description = await claude.humanizeDesc(p.description, { title: p.title, hide: p.answer ? String(p.answer).replace(/^the\s+/i, '') : '' }); return p.description; }
 const b64h = (t) => `=?UTF-8?B?${Buffer.from(String(t), 'utf8').toString('base64')}?=`;
 // Hashtag düzeni: en fazla 5 tane, ilk üçü başlığın üstünde görünür. #Shorts + kanalın format etiketleri + modelin önerdiği konuya özel 1 etiket.
 function fixHashtags(text, ch, fmt) {
@@ -119,7 +121,7 @@ async function produceOne(ch, n) {
   const r = await render(scenes, { vertical: true, dir, out: file, language: ch.language, hook: plan.scenes[0]?.on_screen_text });
   fs.rmSync(dir, { recursive: true, force: true });
   fs.writeFileSync(path.join(OUT, `${name}.txt`),
-    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${plan.title}\n\nAÇIKLAMA:\n${fixHashtags(plan.description, ch, CUR_FMT)}\n\nETİKETLER:\n${(plan.tags || []).join(', ')}\n\nSÜRE: ${r.duration.toFixed(1)} sn\n\nYÜKLERKEN: 'Değiştirilmiş veya yapay içerik' sorusuna EVET de (görseller yapay zekâ ile üretildi).\n`);
+    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${plan.title}\n\nAÇIKLAMA:\n${fixHashtags(await humanize(plan), ch, CUR_FMT)}\n\nETİKETLER:\n${(plan.tags || []).join(', ')}\n\nSÜRE: ${r.duration.toFixed(1)} sn\n\nYÜKLERKEN: 'Değiştirilmiş veya yapay içerik' sorusuna EVET de (görseller yapay zekâ ile üretildi).\n`);
   (hist[ch.id] ||= []).push(plan.title);
   await sendVideo(file, `${name}.mp4`, ch, plan, r.duration);
   return { title: plan.title, duration: r.duration, used };
@@ -147,7 +149,7 @@ async function arcadeOne(ch, n) {
   const dur = beats.reduce((a, b) => a + b.dur, 0);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.writeFileSync(path.join(OUT, `${name}.txt`),
-    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${plan.title}\n\nAÇIKLAMA:\n${fixHashtags(plan.description, ch, CUR_FMT)}\n\nETİKETLER:\n${(plan.tags || []).join(', ')}\n\nSÜRE: ${dur.toFixed(1)} sn\n\nYÜKLERKEN: Görseller kodla çizildi, gerçekçi değil; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR diyebilirsin.\n`);
+    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${plan.title}\n\nAÇIKLAMA:\n${fixHashtags(await humanize(plan), ch, CUR_FMT)}\n\nETİKETLER:\n${(plan.tags || []).join(', ')}\n\nSÜRE: ${dur.toFixed(1)} sn\n\nYÜKLERKEN: Görseller kodla çizildi, gerçekçi değil; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR diyebilirsin.\n`);
   (hist[ch.id] ||= []).push(plan.title);
   await sendVideo(file, `${name}.mp4`, ch, plan, dur);
   return { title: `[Quiz] ${plan.prompt}`, duration: dur, used: { photo: 0, svg: 0, card: 0 }, arcade: true };
@@ -174,7 +176,7 @@ async function pixelStoryOne(ch, n) {
   const dur = beats.reduce((a, b) => a + b.dur, 0);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.writeFileSync(path.join(OUT, `${name}.txt`),
-    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${plan.title}\n\nAÇIKLAMA:\n${fixHashtags(plan.description, ch, CUR_FMT)}\n\nETİKETLER:\n${(plan.tags || []).join(', ')}\n\nSÜRE: ${dur.toFixed(1)} sn\n\nYÜKLERKEN: Piksel çizim, gerçekçi değil; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR diyebilirsin.\n`);
+    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${plan.title}\n\nAÇIKLAMA:\n${fixHashtags(await humanize(plan), ch, CUR_FMT)}\n\nETİKETLER:\n${(plan.tags || []).join(', ')}\n\nSÜRE: ${dur.toFixed(1)} sn\n\nYÜKLERKEN: Piksel çizim, gerçekçi değil; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR diyebilirsin.\n`);
   (hist[ch.id] ||= []).push(plan.title);
   await sendVideo(file, `${name}.mp4`, ch, plan, dur);
   return { title: plan.title, duration: dur, used: { photo: 0, svg: 0, card: 0 }, pixel: true };
@@ -240,7 +242,7 @@ async function rpgOne(ch, n) {
   series.episodes.push({ n: epNo, date: today, at: Date.now(), title: ep.title, summary: ep.summary, choice: { a: ep.choice.a, b: ep.choice.b } });
   fs.writeFileSync(sf, JSON.stringify(series, null, 1));
   fs.writeFileSync(path.join(OUT, `${name}.txt`),
-    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${ep.title}\n\nAÇIKLAMA:\n${fixHashtags(ep.description, ch, CUR_FMT)}\n\nETİKETLER:\n${(ep.tags || []).join(', ')}\n\nSEÇİM: A) ${ep.choice.a}  /  B) ${ep.choice.b}\nOylar: yorumlara bak, sonra ntfy bildirimindeki "A kazandı" ya da "B kazandı" düğmesine bas.\n\nSÜRE: ${dur.toFixed(1)} sn\n`);
+    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${ep.title}\n\nAÇIKLAMA:\n${fixHashtags(await humanize(ep), ch, CUR_FMT)}\n\nETİKETLER:\n${(ep.tags || []).join(', ')}\n\nSEÇİM: A) ${ep.choice.a}  /  B) ${ep.choice.b}\nOylar: yorumlara bak, sonra ntfy bildirimindeki "A kazandı" ya da "B kazandı" düğmesine bas.\n\nSÜRE: ${dur.toFixed(1)} sn\n`);
   (hist[ch.id] ||= []).push(ep.title);
   await sendVideo(file, `${name}.mp4`, ch, ep, dur);
   // Oy düğmeleri: kullanıcı yorumları sayınca basar, sonraki bölüm bunu okur
@@ -280,7 +282,7 @@ async function football3dOne(ch, n, given) {
   await finishVideo({ video: raw, audio: wav, lines, dir, out: file, language: 'en' });
   fs.rmSync(dir, { recursive: true, force: true });
   fs.writeFileSync(path.join(OUT, `${name}.txt`),
-    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${plan.title}\n\nAÇIKLAMA:\n${fixHashtags(plan.description, ch, CUR_FMT)}\n\nETİKETLER:\n${(plan.tags || []).join(', ')}\n\nSÜRE: ${t.toFixed(1)} sn\n\nYÜKLERKEN: Kodla yapılmış low-poly 3D animasyon; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR diyebilirsin.\n`);
+    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${plan.title}\n\nAÇIKLAMA:\n${fixHashtags(await humanize(plan), ch, CUR_FMT)}\n\nETİKETLER:\n${(plan.tags || []).join(', ')}\n\nSÜRE: ${t.toFixed(1)} sn\n\nYÜKLERKEN: Kodla yapılmış low-poly 3D animasyon; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR diyebilirsin.\n`);
   (hist[ch.id] ||= []).push(plan.title);
   await sendVideo(file, `${name}.mp4`, ch, plan, t);
   return { title: plan.title, duration: t, used: { photo: 0, svg: 0, card: 0 }, f3d: true };
@@ -368,7 +370,7 @@ async function horrorOne(ch, n, opt = {}) {
   series.episodes.push({ n: epNo, date: today, at: Date.now(), title: ep.title, summary: ep.summary, choice: { a: ep.choice.a, b: ep.choice.b } });
   fs.writeFileSync(sf, JSON.stringify(series, null, 1));
   fs.writeFileSync(path.join(OUT, `${name}.txt`),
-    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${ep.title}\n\nAÇIKLAMA:\n${fixHashtags(ep.description, ch, CUR_FMT)}\n\nETİKETLER:\n${(ep.tags || []).join(', ')}\n\nSEÇİM: A) ${ep.choice.a}  /  B) ${ep.choice.b}\nOylar: yorumlara bak, sonra ntfy'deki düğmeye bas.\n\nSÜRE: ${dur.toFixed(1)} sn\n\nYÜKLERKEN: Kodla yapılmış low-poly 3D animasyon, gerçekçi değil; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR diyebilirsin.\n`);
+    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${ep.title}\n\nAÇIKLAMA:\n${fixHashtags(await humanize(ep), ch, CUR_FMT)}\n\nETİKETLER:\n${(ep.tags || []).join(', ')}\n\nSEÇİM: A) ${ep.choice.a}  /  B) ${ep.choice.b}\nOylar: yorumlara bak, sonra ntfy'deki düğmeye bas.\n\nSÜRE: ${dur.toFixed(1)} sn\n\nYÜKLERKEN: Kodla yapılmış low-poly 3D animasyon, gerçekçi değil; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR diyebilirsin.\n`);
   (hist[ch.id] ||= []).push(ep.title);
   await sendVideo(file, `${name}.mp4`, ch, ep, dur);
   const topic = process.env.NTFY_TOPIC;
@@ -401,7 +403,7 @@ async function horrorShortOne(ch, n, series, sf, key) {
   fs.writeFileSync(sf, JSON.stringify(series, null, 1));
   const waiting = series.episodes[series.episodes.length - 1];
   fs.writeFileSync(path.join(OUT, `${name}.txt`),
-    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${ep.title}\n\nAÇIKLAMA:\n${fixHashtags(ep.description, ch, CUR_FMT)}\n\nETİKETLER:\n${(ep.tags || []).join(', ')}\n\nTÜR: Tek bölümlük hikâye (${label}, ${genre}).${waiting && !waiting.picked ? ` ${series.title} bölüm ${waiting.n} hâlâ oy bekliyor: A) ${waiting.choice.a} / B) ${waiting.choice.b}` : ''}\n\nSÜRE: ${t.toFixed(1)} sn\n\nYÜKLERKEN: Kodla yapılmış low-poly 3D animasyon, gerçekçi değil; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR diyebilirsin.\n`);
+    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${ep.title}\n\nAÇIKLAMA:\n${fixHashtags(await humanize(ep), ch, CUR_FMT)}\n\nETİKETLER:\n${(ep.tags || []).join(', ')}\n\nTÜR: Tek bölümlük hikâye (${label}, ${genre}).${waiting && !waiting.picked ? ` ${series.title} bölüm ${waiting.n} hâlâ oy bekliyor: A) ${waiting.choice.a} / B) ${waiting.choice.b}` : ''}\n\nSÜRE: ${t.toFixed(1)} sn\n\nYÜKLERKEN: Kodla yapılmış low-poly 3D animasyon, gerçekçi değil; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR diyebilirsin.\n`);
   (hist[ch.id] ||= []).push(ep.title);
   await sendVideo(file, `${name}.mp4`, ch, ep, t);
   return { title: ep.title, duration: t, used: { photo: 0, svg: 0, card: 0 }, h3d: true };
@@ -432,7 +434,7 @@ async function trueStoryOne(ch, n) {
   done.stories.push({ date: today, answer: plan.answer, year: plan.year, title: plan.title });
   fs.writeFileSync(sf, JSON.stringify(done, null, 1));
   fs.writeFileSync(path.join(OUT, `${name}.txt`),
-    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${plan.title}\n\nAÇIKLAMA:\n${fixHashtags(plan.description, ch, CUR_FMT)}\n\nETİKETLER:\n${(plan.tags || []).join(', ')}\n\nCEVAP (videonun sonunda gösteriliyor): ${plan.answer} (${plan.year}${plan.place ? ', ' + plan.place : ''})\n\nBİLGİLER:\n- ${(plan.facts || []).join('\n- ')}\n\nSÜRE: ${t.toFixed(1)} sn\n\nYÜKLERKEN: Kodla yapılmış low-poly 3D animasyon; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR diyebilirsin.\n`);
+    `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${plan.title}\n\nAÇIKLAMA:\n${fixHashtags(await humanize(plan), ch, CUR_FMT)}\n\nETİKETLER:\n${(plan.tags || []).join(', ')}\n\nCEVAP (videonun sonunda gösteriliyor): ${plan.answer} (${plan.year}${plan.place ? ', ' + plan.place : ''})\n\nBİLGİLER:\n- ${(plan.facts || []).join('\n- ')}\n\nSÜRE: ${t.toFixed(1)} sn\n\nYÜKLERKEN: Kodla yapılmış low-poly 3D animasyon; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR diyebilirsin.\n`);
   (hist[ch.id] ||= []).push(plan.title);
   await sendVideo(file, `${name}.mp4`, ch, plan, t);
   return { title: plan.title, duration: t, used: { photo: 0, svg: 0, card: 0 }, h3d: true };
