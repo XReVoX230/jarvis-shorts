@@ -514,13 +514,15 @@ export function scoreHooks(lines) {
   _hkFs.rmSync(f, { force: true });
   try { return JSON.parse(r.stdout); } catch { return []; }
 }
-export async function boostHook(first, { context = '', voice = '', hide = '', min = 62, rounds = 2 } = {}) {
+export async function boostHook(first, { context = '', voice = '', hide = '', min = 62, rounds = 3 } = {}) {
   first = String(first || '').trim(); if (!first) return { line: first, score: 0 };
   const digits = (t) => new Set(String(t).match(/\d+/g) || []);
   const okDigits = digits(first + ' ' + context);
   const BAD = /\b(die|dies|died|dying|dead|death|kill|killed|blood|murder)\b/i;
   const ok = (c) => { const w = c.split(/\s+/).length; if (w < 7 || w > 28) return false; for (const d of digits(c)) if (!okDigits.has(d)) return false;
-    if (BAD.test(c) && !BAD.test(first)) return false; if (hide && c.toLowerCase().includes(hide.toLowerCase())) return false; return !/in today's video|welcome|subscribe/i.test(c); };
+    if (BAD.test(c) && !BAD.test(first)) return false; if (hide && c.toLowerCase().includes(hide.toLowerCase())) return false;
+    return !/in today's video|welcome|subscribe|won'?t believe|wouldn'?t believe|the secret|tell(s)? (another|a different) story|mind[- ]blowing|insane|crazy/i.test(c); };
+  const tried = [];
   let all = scoreHooks([first]); let best = all[0] ? { line: first, score: all[0].verdict, panel: all[0] } : { line: first, score: 0 };
   const startScore = best.score;
   for (let r = 0; r < rounds && best.score < min; r++) {
@@ -530,10 +532,13 @@ MEVCUT AÇILIŞ: "${best.line}"
 BAĞLAM (sadece buradaki bilgiler kullanılabilir): ${context}
 SES: ${voice}
 ZAYIF YANLARI: ${weak}
+${tried.length ? `ŞİMDİYE KADARKİ EN İYİLER (puan/100, bunları GEÇ): ${tried.sort((a, b) => b.score - a.score).slice(0, 3).map((t) => `${t.score}: "${t.line}"`).join(' | ')}` : ''}
+YÜKSEK PUAN ALAN KALIPLAR: "You have never heard of [somut şey], but in [yıl] it really happened... and nobody knew why." / "Why did [somut olay] happen in [yer], and why did nobody stop it?" / "If you [somut durum], you would [somut sonuç]... but that is exactly what happened in [yıl]." / bağlamdaki gerçek bir sayıyla açılış + "but".
+YASAK (boş vaat): "you won't believe", "the secret", "the stats tell another story", "insane", "crazy", "mind-blowing". Her alternatif bağlamdan en az bir SOMUT ayrıntı (yıl, yer, sayı, nesne) içersin.
 Kurallar: 6 farklı alternatif yaz, her biri ayrı satırda, 10-22 kelime. Aynı olayı/anı anlatsın, sonucu tam vermesin, izleyicinin "sonra ne oldu?" diye merak edeceği bir boşluk açsın. Farklı yollar dene: imkânsız gibi duran gerçek, soru, "you" ile doğrudan hitap, tehlike/risk, somut yıl+yer. YENİ SAYI ya da bilgi UYDURMA (bağlamda olmayan sayı yazma). Ölüm/kan kelimesi yok. Selam, "in today's video", abone çağrısı yok.${hide ? ` "${hide}" adını SÖYLEME.` : ''} Sadece 6 satırı yaz, numara ve tırnak yok.`, { maxTokens: 900, temperature: 0.9 });
     const cands = String(txt).split(/\n+/).map((l) => l.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, '').replace(/^["']|["']$/g, '').trim()).filter(ok);
     if (!cands.length) continue;
-    for (const s of scoreHooks(cands)) if (s.verdict > best.score) best = { line: s.hook, score: s.verdict, panel: s };
+    for (const s of scoreHooks(cands)) { tried.push({ line: s.hook, score: s.verdict }); if (s.verdict > best.score) best = { line: s.hook, score: s.verdict, panel: s }; }
   }
   console.log(`  kanca: ${startScore} -> ${best.score} | ${best.line}`);
   return best;
