@@ -569,9 +569,10 @@ ${body}`, { maxTokens: 600, temperature: attempt ? 0.2 : 0.4 })).replace(/^["'\s
     const W = (t) => (t.toLowerCase().match(/[a-z']{4,}/g) || []).map((w) => w.replace(/(ing|ed|es|s)$/, ''));
     const known = new Set([...W(body), ...W(title), 'this', 'that', 'what', 'with', 'from', 'about', 'they', 'their', 'there', 'were', 'have', 'your', 'when', 'then', 'just', 'tell', 'comment', 'know', 'story', 'video', 'happen', 'really', 'true']);
     const ow = W(out), fresh = ow.filter((w) => !known.has(w));
-    const why = !out ? 'boş' : out.length < body.length * 0.4 ? 'çok kısa' : out.length > body.length * 1.5 ? 'çok uzun' : [...nums(out)].some((n) => !on.has(n)) ? 'yeni sayı' : (hide && out.toLowerCase().includes(String(hide).toLowerCase())) ? 'gizli adı söylüyor' : /^(here|sure|rewritten)\b/i.test(out) ? 'giriş cümlesi' : (ow.length && fresh.length / ow.length > 0.2) ? `yeni bilgi (${fresh.slice(0, 6).join(', ')})` : '';
+    const bw = [...new Set(W(body))].filter((w) => !/^(incredible|journey|mind|blow|testament|delve|epic|unforgettable|ready)/.test(w)), kept = bw.filter((w) => ow.includes(w)).length;
+    const why = !out ? 'boş' : out.length < body.length * 0.4 ? 'çok kısa' : out.length > body.length * 1.5 ? 'çok uzun' : [...nums(out)].some((n) => !on.has(n)) ? 'yeni sayı' : (hide && out.toLowerCase().includes(String(hide).toLowerCase())) ? 'gizli adı söylüyor' : /^(here|sure|rewritten)\b/i.test(out) ? 'giriş cümlesi' : (ow.length && fresh.length / ow.length > 0.2) ? `yeni bilgi (${fresh.slice(0, 6).join(', ')})` : (bw.length && kept / bw.length < 0.4) ? 'içerik kayboldu' : '';
     if (why) { console.log(`  humanizer reddedildi (${why})${attempt ? ', orijinal kaldı' : ', tekrar deneniyor'}`); continue; }
-    console.log(`  humanizer: ${body.slice(0, 60)}… -> ${out.slice(0, 60)}…`);
+    console.log(`  humanizer: ${body.slice(0, 60)}… -> ${out.replace(/\s+/g, ' ')}`);
     return tags.length ? `${out}\n\n${tags.join(' ')}` : out;
   } catch (e) { console.warn('humanizer:', e.message); return orig; }
   return orig;
