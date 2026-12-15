@@ -452,6 +452,8 @@ KURALLAR:
   const pick = (v, list, d) => (list.includes(v) ? v : d);
   ep.beats = ep.beats.slice(0, 9).map((b) => ({ set: pick(b.set, H3D.sets, 'bedroom'), shot: pick(b.shot, H3D.shots, 'wide'), pose: pick(b.pose, H3D.poses, b.set === 'bedroom' ? 'in_bed' : 'standing'),
     event: pick(b.event, H3D.events, 'none'), mood: pick(b.mood, MOODS, 'calm'), line: String(b.line || ''), phone_text: b.shot === 'phone' ? String(b.phone_text || '').slice(0, 90) : '' }));
+  const hk = await boostHook(ep.beats[0].line, { context: ep.beats.slice(0, 4).map((b) => b.line).join(' '), voice: 'first-person horror narrator (I/me), tense, whispered, short broken sentences with ...' });
+  ep.beats[0].line = hk.line; ep.hookScore = hk.score;
   return ep;
 }
 
@@ -490,7 +492,51 @@ ${avoid}`;
   const pick = (v, list, d) => (list.includes(v) ? v : d);
   ep.beats = ep.beats.slice(0, 10).map((b) => ({ set: pick(b.set, H3D.sets, 'bedroom'), shot: pick(b.shot, H3D.shots, 'wide'), pose: pick(b.pose, H3D.poses, b.set === 'bedroom' ? 'in_bed' : 'standing'),
     event: pick(b.event, H3D.events, 'none'), mood: pick(b.mood, MOODS, 'calm'), line: String(b.line || ''), phone_text: b.shot === 'phone' ? String(b.phone_text || '').slice(0, 90) : '' }));
+  const hk = await boostHook(ep.beats[0].line, { context: ep.beats.slice(0, 4).map((b) => b.line).join(' '), voice: 'first-person horror narrator (I/me), tense, whispered, short broken sentences with ...' });
+  ep.beats[0].line = hk.line; ep.hookScore = hk.score;
   return ep;
+}
+
+// ---------------- KANCA GÜÇLENDİRME ----------------
+// İlk cümle hookscore.py ile puanlanır (yt-script skill'i, MIT, Jake Schincariol). Zayıfsa model aynı bilgilerle
+// 6 alternatif yazar; yeni sayı/ölüm kelimesi eklemeyen en yüksek puanlı seçilir. Hedef: 62+.
+import { spawnSync as _hkSpawn } from 'node:child_process';
+import _hkFs from 'node:fs';
+import _hkOs from 'node:os';
+import _hkPath from 'node:path';
+import { fileURLToPath as _hkUrl } from 'node:url';
+const HOOK_PY = _hkPath.resolve(_hkPath.dirname(_hkUrl(import.meta.url)), '..', 'tools', 'hookscore', 'hookscore.py');
+const HOOK_TIP = { SPECIFICITY: 'bir sıfat yerine yıl, yer ya da somut bir ayrıntı koy', ADDRESS: 'ilk 6 kelimede izleyiciye "you" diye seslen', STAKES: 'neyin tehlikede olduğunu ya da ters giden şeyi söyle', CURIOSITY: 'kendi sorusunu cevaplayan yarıyı kes; "but / why / how / nobody" ile kapanmayan bir soru bırak', BREVITY: '9-24 kelime' };
+export function scoreHooks(lines) {
+  const f = _hkPath.join(_hkOs.tmpdir(), `hooks_${process.pid}_${Date.now()}.txt`);
+  _hkFs.writeFileSync(f, lines.map((l) => String(l).replace(/\s+/g, ' ').trim()).join('\n'));
+  const r = _hkSpawn(process.env.PYTHON_BIN || 'python3', ['-I', HOOK_PY, '--json', f], { encoding: 'utf8' });
+  _hkFs.rmSync(f, { force: true });
+  try { return JSON.parse(r.stdout); } catch { return []; }
+}
+export async function boostHook(first, { context = '', voice = '', hide = '', min = 62, rounds = 2 } = {}) {
+  first = String(first || '').trim(); if (!first) return { line: first, score: 0 };
+  const digits = (t) => new Set(String(t).match(/\d+/g) || []);
+  const okDigits = digits(first + ' ' + context);
+  const BAD = /\b(die|dies|died|dying|dead|death|kill|killed|blood|murder)\b/i;
+  const ok = (c) => { const w = c.split(/\s+/).length; if (w < 7 || w > 28) return false; for (const d of digits(c)) if (!okDigits.has(d)) return false;
+    if (BAD.test(c) && !BAD.test(first)) return false; if (hide && c.toLowerCase().includes(hide.toLowerCase())) return false; return !/in today's video|welcome|subscribe/i.test(c); };
+  let all = scoreHooks([first]); let best = all[0] ? { line: first, score: all[0].verdict, panel: all[0] } : { line: first, score: 0 };
+  const startScore = best.score;
+  for (let r = 0; r < rounds && best.score < min; r++) {
+    const weak = best.panel ? Object.entries(best.panel.properties).sort((a, b) => a[1] - b[1]).slice(0, 2).map(([k]) => HOOK_TIP[k]).join('; ') : '';
+    const txt = await nim(`Bir YouTube Shorts/video açılış cümlesini (kanca) güçlendir. İngilizce.
+MEVCUT AÇILIŞ: "${best.line}"
+BAĞLAM (sadece buradaki bilgiler kullanılabilir): ${context}
+SES: ${voice}
+ZAYIF YANLARI: ${weak}
+Kurallar: 6 farklı alternatif yaz, her biri ayrı satırda, 10-22 kelime. Aynı olayı/anı anlatsın, sonucu tam vermesin, izleyicinin "sonra ne oldu?" diye merak edeceği bir boşluk açsın. Farklı yollar dene: imkânsız gibi duran gerçek, soru, "you" ile doğrudan hitap, tehlike/risk, somut yıl+yer. YENİ SAYI ya da bilgi UYDURMA (bağlamda olmayan sayı yazma). Ölüm/kan kelimesi yok. Selam, "in today's video", abone çağrısı yok.${hide ? ` "${hide}" adını SÖYLEME.` : ''} Sadece 6 satırı yaz, numara ve tırnak yok.`, { maxTokens: 900, temperature: 0.9 });
+    const cands = String(txt).split(/\n+/).map((l) => l.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, '').replace(/^["']|["']$/g, '').trim()).filter(ok);
+    if (!cands.length) continue;
+    for (const s of scoreHooks(cands)) if (s.verdict > best.score) best = { line: s.hook, score: s.verdict, panel: s };
+  }
+  console.log(`  kanca: ${startScore} -> ${best.score} | ${best.line}`);
+  return best;
 }
 
 // ---------------- TRUE STORIES: gerçek tarihî olay / etki, sonunda "bu olayın adı ne?" ----------------
@@ -552,6 +598,8 @@ Her maddeyi SIKI kontrol et: sayılar (kaç fotoğraf, kaç kişi, kaç para, ka
   // cevap: düşünme payından sonra adı göster, "biliyor muydun?" diye sor
   plan.beats.push({ ...lb, kind: 'reveal', action: 'crowd', set: plan.beats[0].set, card: String(plan.answer).toUpperCase().slice(0, 28), tone: 'hype',
     line: `It's called ${plan.answer}. Did you know this? Tell me in the comments.` });
+  const hk = await boostHook(plan.beats[0].line, { context: `${plan.year} ${plan.place || ''}. ${plan.beats.slice(0, 4).map((b) => b.line).join(' ')} ${(plan.facts || []).join(' ')}`, hide: String(plan.answer).replace(/^the\s+/i, ''), voice: 'friend telling an unbelievable true story, curious, fun' });
+  plan.beats[0].line = hk.line; plan.hookScore = hk.score;
   return plan;
 }
 
@@ -659,7 +707,10 @@ export async function longWrap(ch, { title, answers }) {
 AÇILIŞ KANCASI: İlk cümle videonun başlığını OKUMAZ, selam vermez, "in this video" demez. Listedeki EN TUHAF ve somut bir anı (yıl + ne oldu) merak boşluğu bırakarak anlatır, sonucu tam vermez ya da çarpıcı sonucu söyleyip "nasıl?" sorusunu açık bırakır. İkinci cümle: "and that's not even the strangest one" gibi listeye çeker. Abartı ve uydurma bilgi yok, sadece kesin bilinenler.
 thumb: başlığı TEKRARLAMAYAN 2-3 kelimelik kapak yazısı (başlık merakı açar, kapak sonucu ima eder; örn. "THE BIRDS WON").
 Ton: merak uyandıran, eğlenceli, arkadaşça. JSON alanlarının hepsini doldur.`, schema, { maxTokens: 2000 });
-    if (Array.isArray(r?.intro) && r.intro.length && Array.isArray(r?.outro) && r.outro.length) return r;
+    if (Array.isArray(r?.intro) && r.intro.length && Array.isArray(r?.outro) && r.outro.length) {
+      const hk = await boostHook(r.intro[0], { context: `${title}. ${answers.join(', ')}. ${r.intro.slice(1).join(' ')}`, voice: 'friend telling an unbelievable true story, curious, fun', min: 65, rounds: 3 });
+      r.intro[0] = hk.line; r.hookScore = hk.score; return r;
+    }
   }
   return { intro: [`These ${answers.length} plans were supposed to fix a problem... and every single one made it worse.`, 'Some of these sound made up. They are not.', 'Stick around for number one, because it gave the whole idea its name.'],
     outro: ['So, which one was the craziest? Tell me in the comments.', 'And subscribe, because there are a lot more true stories like these.'],
@@ -727,7 +778,9 @@ ${avoid}`;
       stat: { label: st.label, a: String(st.messi), b: String(st.ronaldo) }, score: [sa, sb], tone: pick(r.tone, ['mystery', 'build', 'hype', 'calm'], 'build'), line: fill(r.line, st).replace(/\s{2,}/g, ' '), card: '' });
   }
   beats.push({ action: 'duel', kind: 'question', score: [sa, sb], tone: 'hype', line: plan.outro, card: '' });
-  return { ...plan, rounds: R, statSet: R.slice(0, 4).map((r) => r.stat), beats };
+  const hk = await boostHook(beats[0].line, { context: `Messi (number 10, Argentina) versus Ronaldo (number 7, Portugal) stat battle. ${beats.slice(1, 3).map((b) => b.line).join(' ')}`, voice: 'hype sports narrator, punchy' });
+  beats[0].line = hk.line;
+  return { ...plan, rounds: R, statSet: R.slice(0, 4).map((r) => r.stat), beats, hookScore: hk.score };
 }
 
 // ---------------- 3D futbol hikâyesi ----------------
@@ -765,5 +818,6 @@ ${avoid}`;
   }
   if (!plan?.beats?.length) throw new Error('3D futbol planı boş');
   plan.beats = plan.beats.slice(0, 8).map((b) => ({ action: FB_ACTIONS.includes(b.action) ? b.action : 'shot', tone: FB_TONES.includes(b.tone) ? b.tone : 'calm', card: String(b.card || '').slice(0, 18), line: String(b.line || '') }));
+  { const hk = await boostHook(plan.beats[0].line, { context: plan.beats.slice(0, 4).map((b) => b.line).join(' '), voice: 'mysterious football storyteller' }); plan.beats[0].line = hk.line; plan.hookScore = hk.score; }
   return plan;
 }
