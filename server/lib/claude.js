@@ -520,7 +520,7 @@ BAŞLIK FORMÜLÜ: "Why ...", "How ... ", "The ... That ..." kalıplarından bir
 TON: Arkadaşına inanılmaz bir gerçek hikâye anlatır gibi; merak uyandıran, eğlenceli, öğretici. Ders kitabı gibi değil. '...' ile merak duraklamaları kullan.
 YAPI: 7-9 sahne, toplam 100-130 kelime (yaklaşık 45-60 sn). 1. sahne: sorunla direkt aç (selam yok, 'In 1902...' gibi kuru tarih açılışı yok; önce sorun). Ortada: çözüm, işe yarıyor gibi görünmesi, dönüş. Sondan bir önceki: mekanizma tek cümleyle. SON sahne MUTLAKA şu anlamda olsun: "This really happened... but do you know what it's called?" (cevap ve yorum çağrısı ondan sonra otomatik eklenecek). OLAYIN ADINI HİÇBİR YERDE SÖYLEME (başlık, açıklama, cümleler, kartlar).
 GÖRSEL: HER SAHNENİN action'ı o cümlede anlatılanı BİREBİR göstermeli (ödül teklifi=announce/reward, yetiştirme=breed, serbest bırakma=release, para=money/reward, kaçış=run, insanlar hayvanı kovalıyorsa=chase, hayvanlar insanları kaçırıyorsa=flee, kalabalık=crowd, karar/şaşkınlık=think). Hayvan geçen her sahnede creature doldur. Sahneler sadece şu setlerde geçebilir: ${TS.sets.join(', ')}. Aksiyonları olaya en uygun şekilde seç. Yetkili/hükümet=official, ordu=soldier, araştırmacı=scientist.
-DOĞRULUK: Sadece iyi belgelenmiş, gerçek olaylar. Yıl, yer, sayı DOĞRU olsun; emin olmadığın ayrıntıyı yazma, uydurma sayı yok. Şiddet/kan/ölüm ayrıntısı verme; 13+ uygun. Gerçek kişi adı gerekmiyorsa verme.
+DOĞRULUK: Sadece iyi belgelenmiş, gerçek olaylar. Yıl, yer, sayı DOĞRU olsun. Kesin bilmediğin sayıyı ASLA yazma (kartlarda da); sayı yerine kelime kullan ("thousands", "a huge lawsuit"). Abartma yok. Şiddet/kan/ölüm ayrıntısı verme; 13+ uygun. Gerçek kişi adı gerekmiyorsa verme.
 Daha önce anlatılan olaylar (TEKRARLAMA):
 ${avoid}`;
   let plan, why = '';
@@ -532,8 +532,8 @@ ${avoid}`;
     if (key && text.includes(key)) { why = `olayın adı ("${plan.answer}") metinde geçiyor, gizle`; continue; }
     // ayrı çağrıda bilgi kontrolü
     const chk = await nimJSON(`Şu tarihî olay hakkında verilen bilgiler DOĞRU mu? Olay: "${plan.answer}" (${plan.year}, ${plan.place || ''}).
-${[...(plan.facts || []), ...plan.beats.map((b) => b.line)].map((f, k) => `${k + 1}. ${f}`).join('\n')}
-Her maddeyi kontrol et. Yanlış ya da çok şüpheli olanları listele. Hepsi doğruysa wrong boş olsun.`,
+${[...(plan.facts || []), ...plan.beats.map((b) => b.line), ...plan.beats.filter((b) => b.card).map((b) => `Ekranda büyük yazı: "${b.card}"`)].map((f, k) => `${k + 1}. ${f}`).join('\n')}
+Her maddeyi SIKI kontrol et: sayılar (kaç fotoğraf, kaç kişi, kaç para, kaç gün), yıllar, yerler ve abartılar ("millions" gibi). Kesin olarak bilinmeyen ya da abartılmış bir sayı varsa YANLIŞ say. Yanlış ya da şüpheli olanları listele. Hepsi doğruysa wrong boş olsun.`,
       { type: 'object', properties: { real_event: { type: 'boolean' }, wrong: { type: 'array', items: { type: 'string' } } }, required: ['real_event', 'wrong'] }, { maxTokens: 1500, temperature: 0.1 });
     if (chk?.real_event === false) { why = 'olay gerçek değil ya da yanlış adlandırılmış'; continue; }
     if ((chk?.wrong || []).length) { why = 'yanlış bilgiler: ' + chk.wrong.join(' | ').slice(0, 400); continue; }
@@ -543,7 +543,8 @@ Her maddeyi kontrol et. Yanlış ya da çok şüpheli olanları listele. Hepsi d
   const pick = (v, list, d) => (list.includes(v) ? v : d);
   const guess = (txt) => /snake|cobra|serpent/i.test(txt) ? 'snake' : /emu|bird|ostrich|pigeon|sparrow|chicken/i.test(txt) ? 'bird' : /rat|mice|mouse/i.test(txt) ? 'rat' : /rabbit|bunn/i.test(txt) ? 'rabbit' : '';
   const mainC = TS.creatures.includes(plan.creature) ? plan.creature : guess([plan.answer, plan.title, plan.description, ...plan.beats.map((b) => b.line)].join(' '));
-  plan.beats = plan.beats.slice(0, 9).map((b, k) => ({ set: pick(b.set, TS.sets, 'town'), action: pick(b.action, TS.actions, 'wide'), role: pick(b.role, TS.roles, 'villager'),
+  const ANIM = ['chase', 'flee', 'animals', 'breed', 'release'];
+  plan.beats = plan.beats.slice(0, 9).map((b, k) => ({ set: pick(b.set, TS.sets, 'town'), action: (ANIM.includes(b.action) && !mainC && !guess(b.line)) ? (b.action === 'release' || b.action === 'flee' ? 'run' : 'crowd') : pick(b.action, TS.actions, 'wide'), role: pick(b.role, TS.roles, 'villager'),
     creature: guess(b.line) || mainC || pick(b.creature, TS.creatures, 'bird'), color: pick(b.color, TS.colors, 'brown'), card: String(b.card || '').slice(0, 18), tone: pick(b.tone, ['mystery', 'build', 'hype', 'calm'], 'calm'), line: String(b.line || ''), year: String(plan.year || '').slice(0, 8) }));
   const lb = plan.beats[plan.beats.length - 1]; lb.kind = 'question'; lb.card = ''; lb.action = lb.action === 'think' ? 'think' : 'wide';
   // cevap: düşünme payından sonra adı göster, "biliyor muydun?" diye sor
