@@ -554,13 +554,17 @@ export async function humanizeDesc(text, { title = '', hide = '' } = {}) {
   try {
     const out = String(await nim(`Rewrite this YouTube description so it reads like a person wrote it, not an AI. Keep what it says.
 Video title (do not repeat it): ${title}
-RULES: Start with the most concrete, surprising detail. Cut "not just X, but Y" contrasts nobody argued, one-line morals ("Let that sink in", "This matters because"), staged run-ups ("Here's the thing", "Get ready"), forced lists of three, sales words (incredible, mind-blowing, unforgettable, journey, epic), stock AI words (delve, testament, tapestry, landscape, unravel, intricate, pivotal, showcase), stacked hedges, decorative emojis and dashes as connectors. Keep every name, date, number, claim and the final question or call to action. Do NOT add facts or numbers. Do NOT add hashtags.${hide ? ` Never mention "${hide}".` : ''} Plain, friendly English, 1-3 short sentences unless the original is longer. Return ONLY the rewritten text.
+RULES: Start with the most concrete, surprising detail. Cut "not just X, but Y" contrasts nobody argued, one-line morals ("Let that sink in", "This matters because"), staged run-ups ("Here's the thing", "Get ready"), forced lists of three, sales words (incredible, mind-blowing, unforgettable, journey, epic), stock AI words (delve, testament, tapestry, landscape, unravel, intricate, pivotal, showcase), stacked hedges, decorative emojis and dashes as connectors. Keep every name, date, number, claim and the final question or call to action. Do NOT add facts or numbers. Do NOT add hashtags.${hide ? ` Never mention "${hide}".` : ''} Plain, friendly English, about the same length as the original. If it is a teaser, keep it a teaser: do not explain the story or give away the ending. Return ONLY the rewritten text.
 TEXT:
 ${body}`, { maxTokens: 600, temperature: 0.4 })).replace(/^["'\s]+|["'\s]+$/g, '').replace(/#[\p{L}\p{N}_]+/gu, '').trim();
     const nums = (t) => new Set(t.match(/\d+/g) || []);
     const on = nums(body);
-    const bad = !out || out.length < body.length * 0.4 || out.length > body.length * 1.8 || [...nums(out)].some((n) => !on.has(n)) || (hide && out.toLowerCase().includes(String(hide).toLowerCase())) || /^(here|sure|rewritten)\b/i.test(out);
-    if (bad) return orig;
+    // yeni bilgi eklemesin: orijinalde ve başlıkta olmayan içerik kelimeleri en fazla %20 olabilir
+    const W = (t) => (t.toLowerCase().match(/[a-z']{4,}/g) || []).map((w) => w.replace(/(ing|ed|es|s)$/, ''));
+    const known = new Set([...W(body), ...W(title), 'this', 'that', 'what', 'with', 'from', 'about', 'they', 'their', 'there', 'were', 'have', 'your', 'when', 'then', 'just', 'tell', 'comment', 'know', 'story', 'video', 'happen', 'really', 'true']);
+    const ow = W(out), fresh = ow.filter((w) => !known.has(w));
+    const why = !out ? 'boş' : out.length < body.length * 0.4 ? 'çok kısa' : out.length > body.length * 1.5 ? 'çok uzun' : [...nums(out)].some((n) => !on.has(n)) ? 'yeni sayı' : (hide && out.toLowerCase().includes(String(hide).toLowerCase())) ? 'gizli adı söylüyor' : /^(here|sure|rewritten)\b/i.test(out) ? 'giriş cümlesi' : (ow.length && fresh.length / ow.length > 0.2) ? `yeni bilgi (${fresh.slice(0, 6).join(', ')})` : '';
+    if (why) { console.log(`  humanizer reddedildi (${why}), orijinal kaldı`); return orig; }
     console.log(`  humanizer: ${body.slice(0, 60)}… -> ${out.slice(0, 60)}…`);
     return tags.length ? `${out}\n\n${tags.join(' ')}` : out;
   } catch (e) { console.warn('humanizer:', e.message); return orig; }
