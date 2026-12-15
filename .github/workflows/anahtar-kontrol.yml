@@ -1,0 +1,21 @@
+name: Anahtar kontrol
+
+on:
+  workflow_dispatch:
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: NVIDIA anahtarını kontrol et (anahtarın kendisi yazdırılmaz)
+        env:
+          K: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          node -e '
+          const k = process.env.K || "";
+          console.log("uzunluk:", k.length, "| baş:", JSON.stringify(k.slice(0, 6)), "| boşluk/satır sonu var mı:", /\s/.test(k));
+          [...k].forEach((c, i) => { const n = c.codePointAt(0); if (n > 126 || n < 33) console.log("geçersiz karakter:", (i + 1) + ". sıra, kod", n, "(U+" + n.toString(16).toUpperCase().padStart(4, "0") + ")"); });
+          fetch("https://integrate.api.nvidia.com/v1/models", { headers: { Authorization: "Bearer " + k.trim() } })
+            .then((r) => console.log("NVIDIA cevabı:", r.status)).catch((e) => console.log("istek hatası:", e.message));
+          '
