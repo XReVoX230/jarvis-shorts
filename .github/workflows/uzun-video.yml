@@ -2,7 +2,7 @@ name: Uzun video üretimi (16:9)
 
 on:
   schedule:
-    - cron: '17 6 * * 5'   # her cuma 09:17 (TR): cumartesi yayını için hazır olsun
+    - cron: '17 6 * * 2,5'   # salı ve cuma 09:17 (TR): çarşamba ve cumartesi Lorebyte yayını için hazır olsun
   workflow_dispatch:
     inputs:
       bolum:

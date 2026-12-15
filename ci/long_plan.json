@@ -25,7 +25,7 @@
     {
       "id": "lb-long-02",
       "channel": "lorebyte",
-      "date": "2026-12-26",
+      "date": "2026-12-23",
       "series": "TRUE STORIES",
       "title": "5 Disasters So Weird They Sound Fake",
       "topics": [
@@ -39,7 +39,7 @@
     {
       "id": "lb-long-03",
       "channel": "lorebyte",
-      "date": "2027-01-02",
+      "date": "2026-12-26",
       "series": "TRUE STORIES",
       "title": "5 Famous Inventions That Happened by Accident",
       "topics": [
@@ -53,7 +53,7 @@
     {
       "id": "lb-long-04",
       "channel": "lorebyte",
-      "date": "2027-01-09",
+      "date": "2026-12-30",
       "series": "TRUE STORIES",
       "title": "5 Times Crowds Lost Their Minds",
       "topics": [
@@ -62,6 +62,62 @@
         "The Great Toilet Paper Panic (1973, USA): a late-night TV joke about a shortage made people empty the shelves",
         "The June Bug Epidemic (1962, USA): workers at a factory believed a mysterious bug was making them sick",
         "The Cabbage Patch Kids Riots (1983, USA): parents fought in stores to get a sold-out doll before Christmas"
+      ]
+    },
+    {
+      "id": "lb-long-05",
+      "channel": "lorebyte",
+      "date": "2027-01-02",
+      "series": "TRUE STORIES",
+      "title": "5 Mysteries Scientists Finally Solved",
+      "topics": [
+        "The Sailing Stones of Death Valley (solved 2014, California): heavy rocks that moved across a dry lake bed on their own",
+        "The Wow! Signal Search (1977, Ohio): a strong radio signal that was never heard again and the hunt to explain it",
+        "The Mary Celeste (1872, Atlantic Ocean): a ship found sailing with nobody on board and the most likely explanation",
+        "The Voynich Manuscript Dating (radiocarbon tested 2009): a strange book nobody can read and what tests revealed about its age",
+        "The Dyatlov Pass Incident (1959, Ural Mountains): a hiking group's mystery and the avalanche explanation published in 2021"
+      ]
+    },
+    {
+      "id": "lb-long-06",
+      "channel": "lorebyte",
+      "date": "2027-01-06",
+      "series": "TRUE STORIES",
+      "title": "5 Times Humans Tried to Control Nature and Lost",
+      "topics": [
+        "Cane Toads in Australia (1935): toads brought to eat beetles ignored the beetles and spread across the country",
+        "Rabbits in Australia (1859): a few rabbits released for hunting turned into hundreds of millions",
+        "The Four Pests Campaign Sparrows (1958, China): killing sparrows to protect grain led to a huge insect problem",
+        "Starlings in Central Park (1890, New York): a small flock released in a park spread across North America",
+        "Mongooses in Hawaii (1883): mongooses brought to eat rats slept in the day while rats were active at night"
+      ]
+    },
+    {
+      "id": "lb-long-07",
+      "channel": "lorebyte",
+      "date": "2027-01-09",
+      "series": "TRUE STORIES",
+      "title": "5 Hoaxes That Fooled the World",
+      "topics": [
+        "The Cottingley Fairies (1917, England): two girls' photos of fairies fooled famous adults for decades",
+        "The Great Moon Hoax (1835, New York): a newspaper claimed a telescope had found life on the Moon",
+        "The Spaghetti Tree Hoax (1957, BBC): an April Fools TV report showed spaghetti growing on trees",
+        "The Piltdown Man (1912, England): a fake fossil fooled scientists for about forty years",
+        "The Cardiff Giant (1869, New York): a carved stone giant was sold to crowds as a petrified man"
+      ]
+    },
+    {
+      "id": "lb-long-08",
+      "channel": "lorebyte",
+      "date": "2027-01-13",
+      "series": "TRUE STORIES",
+      "title": "5 Accidents That Changed History",
+      "topics": [
+        "The Discovery of X-Rays (1895, Germany): a glowing screen across the room led to seeing inside the body",
+        "Vulcanized Rubber (1839, USA): rubber dropped on a hot stove became strong instead of sticky",
+        "Saccharin (1879, USA): a chemist forgot to wash his hands and noticed his dinner tasted sweet",
+        "The Pacemaker Discovery (1956, USA): an engineer used the wrong part and the circuit made a heartbeat rhythm",
+        "Teflon (1938, USA): a gas cylinder that seemed empty held a strange slippery powder"
       ]
     }
   ]
