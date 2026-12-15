@@ -47,6 +47,8 @@ if (cmd === 'plan') {
   const last = segments[segments.length - 1];
   last.beats.push(...wrap.outro.map((line) => ({ set: 'town', action: 'crowd', role: 'villager', creature: last.beats[0].creature, color: 'brown', card: '', tone: 'calm', line, year: '' })));
   fs.writeFileSync(SCRIPT, JSON.stringify({ episode: ep, wrap, segments }, null, 1));
+  // kontrol için tüm anlatımı kayda yaz (Actions günlüğünden okunabilsin)
+  for (const s of segments) { console.log(`\n=== ${s.answer} ===`); s.beats.forEach((b, k) => console.log(`  ${String(k + 1).padStart(2)} [${b.set}/${b.action}${b.creature && ['chase', 'flee', 'animals', 'breed', 'release'].includes(b.action) ? '/' + b.creature : ''}${b.card ? ' «' + b.card + '»' : ''}] ${b.line}`)); }
   fs.writeFileSync(path.join(OUT, 'matrix.json'), JSON.stringify(segments.map((_, i) => i)));
   console.log('Senaryo hazır:', SCRIPT);
 } else if (cmd === 'seg') {
