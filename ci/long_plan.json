@@ -1,6 +1,10 @@
 {
   "episodes": [
-    { "id": "lb-long-01", "channel": "lorebyte", "date": "2026-12-19", "series": "TRUE STORIES",
+    {
+      "id": "lb-long-01",
+      "channel": "lorebyte",
+      "date": "2026-12-19",
+      "series": "TRUE STORIES",
       "title": "5 Brilliant Plans That Backfired Horribly",
       "topics": [
         "The Streisand Effect (2003, California): trying to hide a photo of a house made far more people look at it",
@@ -8,6 +12,49 @@
         "The Great Hanoi Rat Hunt (1902, French colonial Vietnam): paying for rat tails led people to cut tails and let rats live and breed",
         "The Great Emu War (1932, Western Australia): soldiers with machine guns sent against emus eating wheat fields, and the emus won",
         "The Cobra Effect (British colonial Delhi): a bounty on dead cobras led people to breed cobras, then release them when the bounty ended"
-      ] }
+      ]
+    },
+    {
+      "id": "lb-long-02",
+      "channel": "lorebyte",
+      "date": "2026-12-26",
+      "series": "TRUE STORIES",
+      "title": "5 Disasters So Weird They Sound Fake",
+      "topics": [
+        "The London Beer Flood (1814, London): a giant vat of beer burst and a wave of beer flooded the streets",
+        "The Great Molasses Flood (1919, Boston): a huge tank burst and a slow brown wave of molasses rolled through the city",
+        "The Year Without a Summer (1816): a volcano far away made summer so cold that crops failed in Europe and North America",
+        "The Tunguska Event (1908, Siberia): something exploded over a remote forest and flattened trees for miles, with no crater",
+        "The Dancing Plague of 1518 (Strasbourg): people started dancing in the street and could not stop for weeks"
+      ]
+    },
+    {
+      "id": "lb-long-03",
+      "channel": "lorebyte",
+      "date": "2027-01-02",
+      "series": "TRUE STORIES",
+      "title": "5 Famous Inventions That Happened by Accident",
+      "topics": [
+        "The Discovery of Penicillin (1928, London): a scientist came back from holiday and found mold killing bacteria in a dish",
+        "The Microwave Oven (1945, USA): an engineer working on radar noticed the chocolate bar in his pocket had melted",
+        "Velcro (1941, Switzerland): burrs stuck to a dog's fur after a walk gave an engineer the idea",
+        "Super Glue (1942, USA): a sticky material rejected because it stuck to everything later became famous for exactly that",
+        "The Post-it Note (1968-1980, USA): a glue that was too weak became a sticky note used by millions of offices"
+      ]
+    },
+    {
+      "id": "lb-long-04",
+      "channel": "lorebyte",
+      "date": "2027-01-09",
+      "series": "TRUE STORIES",
+      "title": "5 Times Crowds Lost Their Minds",
+      "topics": [
+        "The Tanganyika Laughter Epidemic (1962, Tanzania): laughter spread from a school to villages and schools had to close",
+        "Tulip Mania (1630s, Netherlands): people paid huge prices for tulip bulbs until the market suddenly crashed",
+        "The Great Toilet Paper Panic (1973, USA): a late-night TV joke about a shortage made people empty the shelves",
+        "The June Bug Epidemic (1962, USA): workers at a factory believed a mysterious bug was making them sick",
+        "The Cabbage Patch Kids Riots (1983, USA): parents fought in stores to get a sold-out doll before Christmas"
+      ]
+    }
   ]
 }
