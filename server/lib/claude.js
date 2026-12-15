@@ -569,13 +569,17 @@ DOĞRULUK: sadece iyi belgelenmiş bilgiler. Kesin bilmediğin sayıyı ASLA yaz
 SADECE anlatım satırlarını yaz: başlık, numara, açıklama, tırnak YOK.`;
   let lines = [], meta = null, why = '';
   for (let i = 0; i < 4; i++) {
-    const txt = await nim(base + (why ? `\n\nÖNCEKİ DENEME REDDEDİLDİ: ${why}` : ''), { maxTokens: 3000, temperature: 0.7 });
+    // model ~150 kelimede duruyor: anlatımı iki yarıda yazdır (1: sorun+çözüm+tepki, 2: dönüş+sonuç+ad)
+    const fix = why ? `\n\nÖNCEKİ DENEME REDDEDİLDİ: ${why}` : '';
+    const p1 = await nim(base + `\n\nŞİMDİ SADECE İLK YARIYI yaz (130-150 kelime, 10-12 satır): "Number ${rank}." ile başla; sorun, denenen çözüm, çözümün ilk başta işe yaraması ve insanların tepkisi. Dönüşü ve olayın adını HENÜZ söyleme; son satır merak bıraksın ("But then...").` + fix, { maxTokens: 2000, temperature: 0.7 });
+    const p2 = await nim(base + `\n\nİLK YARI ŞÖYLEYDİ:\n${String(p1).trim()}\n\nŞİMDİ SADECE İKİNCİ YARIYI yaz (120-140 kelime, 9-11 satır), ilk yarıyı TEKRARLAMA: beklenmedik dönüş, işler nasıl kötüye gitti, sonuç ve bunun nasıl fark edildiği, mekanizmanın tek cümlelik açıklaması. Son satır: "And that's why it's called <olayın adı>."` + fix, { maxTokens: 2000, temperature: 0.7 });
+    const txt = `${p1}\n${p2}`;
     lines = String(txt).replace(/```[a-z]*/g, '').split(/\n+/).map((l) => l.replace(/^\s*(?:\d+[.)]|[-*•])\s+/, '').replace(/^["']|["']$/g, '').trim())
       .filter((l) => l && wc(l) >= 3 && !/^(here|sure|narration|title)\b/i.test(l))
       .flatMap((l) => (wc(l) > 24 ? l.match(/[^.!?]+[.!?]+(\s|$)/g)?.map((x) => x.trim()) || [l] : [l]));
     const words = wc(lines.join(' '));
     console.log(`    #${rank} taslak: ${lines.length} satır, ${words} kelime`);
-    if (words < 190 || lines.length < 12) { why = `ÇOK KISA: ${words} kelime. 230-270 kelime ve 18-24 satır yaz; insanların tepkisini, ikinci denemeyi ve sonucun nasıl fark edildiğini anlat.`; continue; }
+    if (words < 180 || lines.length < 12) { why = `ÇOK KISA: ${words} kelime. Her yarıyı istenen uzunlukta yaz.`; continue; }
     // 2) sahne bilgileri: satır başına "no|set|action|role|creature|card|tone" (JSON değil, düz metin)
     const ann = await nim(`Aşağıdaki gerçek olay anlatımının her satırı için 3D animasyon sahnesi seç. Önce ŞU satırı yaz:
 META|<olayın bilinen adı>|<yıl ya da dönem, en fazla 8 karakter>|<yer>
