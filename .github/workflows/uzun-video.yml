@@ -13,6 +13,10 @@ on:
         description: 'DÜZELTME: önceki çalışmanın run id si (boş = yeni video). ci/long_fix.json kuralları uygulanır, sadece değişen bölümler yeniden işlenir'
         required: false
         default: ''
+      duzelt_eski_run:
+        description: 'DÜZELTME: bölümleri ondan da önceki bir çalışmada kalanlar için o run id (çoğunlukla boş)'
+        required: false
+        default: ''
       duzelt_bolum:
         description: 'DÜZELTME: ayrıca baştan işlenecek bölüm numaraları (0 tabanlı, virgülle)'
         required: false
@@ -114,6 +118,15 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && npm ci --omit=dev --no-audit --no-fund
+      - name: Daha eski bölümleri al (düzeltme)
+        if: inputs.duzelt_eski_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: 'uzun-bolum-*'
+          path: out/long
+          merge-multiple: true
+          run-id: ${{ inputs.duzelt_eski_run }}
+          github-token: ${{ github.token }}
       - name: Önceki bölümleri al (düzeltme)
         if: inputs.duzelt_run != ''
         uses: actions/download-artifact@v4
@@ -125,6 +138,12 @@ jobs:
           github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with: { pattern: 'uzun-*', path: out/long, merge-multiple: true }
+      - name: Tüm bölümleri sakla (sonraki düzeltmeler için)
+        uses: actions/upload-artifact@v4
+        with:
+          name: uzun-bolum-tum
+          path: out/long/seg_*
+          retention-days: 10
       - name: Birleştir, kapak ve açıklama
         id: join
         run: |
