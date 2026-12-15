@@ -576,7 +576,9 @@ DOĞRULUK: sadece iyi belgelenmiş bilgiler. Kesin bilmediğin sayıyı ASLA yaz
   let plan, why = '';
   for (let i = 0; i < 3; i++) {
     plan = await nimJSON(prompt + (why ? `\n\nÖNCEKİ DENEME REDDEDİLDİ: ${why}` : ''), schema, { maxTokens: 6000 });
-    if (!plan?.beats?.length || plan.beats.length < 10 || !plan.answer) { why = 'eksik ya da çok kısa (en az 14 sahne)'; continue; }
+    const words = (plan?.beats || []).map((b) => b.line || '').join(' ').split(/\s+/).filter(Boolean).length;
+    if (!plan?.beats?.length || !plan.answer) { why = 'eksik alan'; continue; }
+    if (plan.beats.length < 14 || words < 200) { why = `ÇOK KISA: ${plan.beats.length} sahne / ${words} kelime yazdın. EN AZ 16 sahne ve 220-260 kelime yaz; her sahnenin cümlesi 13-18 kelime olsun. Hikâyeye ayrıntı ekle (insanların tepkisi, ikinci deneme, sonucun nasıl fark edildiği), ama uydurma bilgi ekleme.`; continue; }
     const chk = await nimJSON(`Şu tarihî olay hakkında verilen bilgiler DOĞRU mu? Olay: "${plan.answer}" (${plan.year}, ${plan.place || ''}).
 ${[...(plan.facts || []), ...plan.beats.map((b) => b.line), ...plan.beats.filter((b) => b.card).map((b) => `Ekranda büyük yazı: "${b.card}"`)].map((f, k) => `${k + 1}. ${f}`).join('\n')}
 Her maddeyi SIKI kontrol et: sayılar, yıllar, yerler ve abartılar. Kesin bilinmeyen ya da abartılmış sayı varsa YANLIŞ say. Yanlış ya da şüpheli olanları listele. Hepsi doğruysa wrong boş olsun.`,
@@ -605,7 +607,13 @@ export async function longWrap(ch, { title, answers }) {
     description: { type: 'string', description: '2-3 cümlelik YouTube açıklaması, olay adlarını verebilir, sonunda 3 hashtag' },
     thumb: { type: 'string', description: 'Kapak görseli yazısı: 2-4 kelime, büyük harf, merak uyandıran (örn. "IT BACKFIRED")' },
     tags: { type: 'array', items: { type: 'string' } } }, required: ['intro', 'outro', 'description', 'thumb', 'tags'] };
-  return nimJSON(`"${ch.name}" kanalının uzun videosu: "${title}". İçindeki gerçek olaylar: ${answers.join(', ')}. İngilizce açılış ve kapanış cümleleri yaz. Ton: merak uyandıran, eğlenceli, arkadaşça. Abartı ve uydurma bilgi yok.`, schema, { maxTokens: 1500 });
+  for (let i = 0; i < 3; i++) {
+    const r = await nimJSON(`"${ch.name}" kanalının uzun videosu: "${title}". İçindeki gerçek olaylar: ${answers.join(', ')}. İngilizce açılış (intro, 3-4 cümle) ve kapanış (outro, 2-3 cümle) cümleleri yaz. Ton: merak uyandıran, eğlenceli, arkadaşça. Abartı ve uydurma bilgi yok. JSON alanlarının hepsini doldur.`, schema, { maxTokens: 2000 });
+    if (Array.isArray(r?.intro) && r.intro.length && Array.isArray(r?.outro) && r.outro.length) return r;
+  }
+  return { intro: [`${title}... and every single one made the problem worse.`, 'Some of these sound made up. They are not.', 'Stick around for number one, because it gave the whole idea its name.'],
+    outro: ['So, which one was the craziest? Tell me in the comments.', 'And subscribe, because there are a lot more true stories like these.'],
+    description: `${title}. ${answers.join(', ')}. #truestories #history #didyouknow`, thumb: 'IT BACKFIRED', tags: ['true stories', 'history', ...answers] };
 }
 
 // ---------------- GOAT kapışması: Messi (10) vs Ronaldo (7) ----------------
