@@ -39,6 +39,7 @@ jobs:
     timeout-minutes: 40
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      style: ${{ steps.plan.outputs.style }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -61,13 +62,14 @@ jobs:
         run: |
           if [ -n "${{ inputs.duzelt_run }}" ]; then node tools/long-produce.js fix "${{ inputs.duzelt_bolum }}"; else node tools/long-produce.js plan "${{ inputs.bolum }}"; fi
           echo "matrix=$(cat out/long/matrix.json)" >> "$GITHUB_OUTPUT"
+          echo "style=$(cat out/long/style.txt 2>/dev/null || python3 -c "import json;print(json.load(open('out/long/script.json'))['episode'].get('style','3d'))")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with: { name: uzun-senaryo, path: out/long/script.json, retention-days: 10, overwrite: true }
 
   bolum:
     needs: senaryo
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
@@ -101,13 +103,28 @@ jobs:
           npx playwright install --with-deps chromium
       - uses: actions/download-artifact@v4
         with: { name: uzun-senaryo, path: out/long }
-      - name: Bölüm ${{ matrix.i }} (ses + 3D + altyazı)
+      - name: OpenMontage arşiv araçları (belgesel modu, AGPL-3.0, ayrı klasörde)
+        if: needs.senaryo.outputs.style == 'footage'
+        run: |
+          git clone -q https://github.com/OpenMontageInc/OpenMontage /tmp/om
+          git -C /tmp/om checkout -q 5e978c76d30dd8f209f27ef332be02099ec2807e
+          pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch
+          pip install --quiet transformers pyyaml pydantic jsonschema python-dotenv requests
+          echo "OM_DIR=/tmp/om" >> "$GITHUB_ENV"
+      - name: CLIP modeli önbellekten al
+        if: needs.senaryo.outputs.style == 'footage'
+        uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: clip-vit-b32-v1 }
+      - name: Bölüm ${{ matrix.i }} (ses + görüntü + altyazı)
         run: node tools/long-produce.js seg ${{ matrix.i }}
       - uses: actions/upload-artifact@v4
         with:
           name: uzun-bolum-${{ matrix.i }}
-          path: out/long/seg_${{ matrix.i }}.*
+          path: |
+            out/long/seg_${{ matrix.i }}.*
+            out/long/seg_${{ matrix.i }}_credits.json
           retention-days: 10
+          if-no-files-found: warn
 
   birlestir:
     needs: bolum

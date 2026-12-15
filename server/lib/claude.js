@@ -497,6 +497,8 @@ ${avoid}`;
   return ep;
 }
 
+export async function nimText(prompt, opts = {}) { return nim(prompt, { maxTokens: 2000, temperature: 0.4, ...opts }); }
+
 // ---------------- KANCA GÜÇLENDİRME ----------------
 // İlk cümle hookscore.py ile puanlanır (yt-script skill'i, MIT, Jake Schincariol). Zayıfsa model aynı bilgilerle
 // 6 alternatif yazar; yeni sayı/ölüm kelimesi eklemeyen en yüksek puanlı seçilir. Hedef: 62+.

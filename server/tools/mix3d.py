@@ -242,10 +242,48 @@ def story_main(spec, out):
     with wave.open(out, 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
 
+def doc_music(dur, seed=9):
+    # belgesel altlığı: yavaş, gizemli pad (Am-F-C-G), hafif nabız; anlatımın altında kalır
+    n = int(SR * dur); out = np.zeros(n, np.float32); t = np.arange(n) / SR
+    chords = [[110.0, 130.8, 164.8], [87.3, 110.0, 130.8], [130.8, 164.8, 196.0], [98.0, 123.5, 146.8]]
+    seg = 6.0
+    for k in range(int(dur / seg) + 2):
+        i0, i1 = int(k * seg * SR), min(n, int((k + 1.3) * seg * SR))
+        if i0 >= n: break
+        tt = np.arange(i1 - i0) / SR; env = np.minimum(1, tt / 1.5) * np.minimum(1, (tt[-1] - tt + 1e-3) / 1.8)
+        for f in chords[k % 4]:
+            for det in (0.998, 1.002):
+                out[i0:i1] += (np.sin(2 * np.pi * f * det * tt) * 0.012 * env).astype(np.float32)
+    pulse = (np.sin(2 * np.pi * 55 * t) * np.exp(-(t % 1.6) * 6) * 0.03).astype(np.float32)
+    return lowpass(out, 3) + pulse
+
+def doc_main(spec, out):
+    beats = spec['beats']; total = sum(b['dur'] for b in beats)
+    mix = np.zeros(int(SR * (total + 1)), np.float32)
+    def put(a, at, g=1.0):
+        i = int(max(0, at) * SR); j = min(len(mix), i + len(a)); mix[i:j] += a[:j - i] * g
+    music = doc_music(total + 0.5)
+    duck = np.ones(len(music), np.float32); tt = 0.0
+    for b in beats:
+        if b.get('audio'): duck[int((tt + 0.1) * SR):int((tt + b['dur'] - 0.3) * SR)] = 0.55
+        tt += b['dur']
+    put(music * lowpass(duck, 4800)[:len(music)], 0, 1.0)
+    t = 0.0
+    for i, b in enumerate(beats):
+        if i > 0: put(swoosh(0.35), t - 0.1, 0.25)
+        if b.get('kind') == 'reveal':
+            for q, f in enumerate((440.0, 523.3, 659.3)): put(bell(f, 1.2, 0.05), t + 0.05 + q * 0.12)
+        if b.get('audio') and os.path.exists(b['audio']): put(read_wav(b['audio']), t + 0.12, 1.1)
+        t += b['dur']
+    mix = np.clip(mix / max(1.0, np.abs(mix).max() / 0.95), -1, 1)[:int(SR * total)]
+    with wave.open(out, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype('<i2').tobytes())
+
 def main():
     spec = json.load(open(sys.argv[1])); out = sys.argv[2]
     if spec.get('mode') == 'football': return football_main(spec, out)
     if spec.get('mode') == 'story': return story_main(spec, out)
+    if spec.get('mode') == 'doc': return doc_main(spec, out)
     beats = spec['beats']; total = sum(b['dur'] for b in beats)
     mix = np.zeros(int(SR * (total + 1)), np.float32)
     def put(a, at, g=1.0):

@@ -65,7 +65,20 @@ if (cmd === 'fix') {
     card: k === 0 ? String(wrap.thumb || '').slice(0, 18) : '', tone: k === 0 ? 'mystery' : 'build', line, year: '' })));
   const last = segments[segments.length - 1];
   last.beats.push(...wrap.outro.map((line) => ({ set: 'town', action: 'crowd', role: 'villager', creature: last.beats[0].creature, color: 'brown', card: '', tone: 'calm', line, year: '' })));
+  if (ep.style === 'footage') {
+    // belgesel modu: her cümle için arşivde aranacak 2 görsel sorgu (dönemine uygun, somut)
+    for (const s of segments) {
+      const txt = await claude.nimText(`Bir belgesel için arşiv görüntüsü arıyoruz (Archive.org, Wikimedia Commons, Library of Congress, NASA). Olay: ${s.answer} (${s.year || ''} ${s.place || ''}).
+Her satır için TEK satır yaz: <no>|<sorgu 1>;<sorgu 2>
+Sorgular İngilizce, 2-5 kelime, arşivde gerçekten bulunabilecek somut görüntüler (dönemine uygun: "1919 Boston harbor", "brewery vats", "dancing crowd engraving", "Siberian forest aerial"). Kişi adı, kan, ölüm görüntüsü yok. Başka bir şey yazma.
+${s.beats.map((b, k) => `${k + 1}. ${b.line}`).join('\n')}`);
+      const rows = {}; for (const l of String(txt).split(/\n+/)) { const m = l.match(/^\s*(\d+)\s*\|\s*(.+)$/); if (m) rows[Number(m[1]) - 1] = m[2].split(';').map((x) => x.trim()).filter(Boolean).slice(0, 2); }
+      s.beats.forEach((b, k) => { b.q = rows[k] || rows[k - 1] || [`${s.answer} ${s.year || ''}`.trim()]; });
+    }
+    for (const b of segments[0].beats.filter((x) => x.kind === 'intro')) b.q = segments.map((x) => `${x.answer} ${x.year || ''}`.trim()).slice(0, 2);
+  }
   fs.writeFileSync(SCRIPT, JSON.stringify({ episode: ep, wrap, segments }, null, 1));
+  fs.writeFileSync(path.join(OUT, 'style.txt'), ep.style || '3d');
   // kontrol için tüm anlatımı kayda yaz (Actions günlüğünden okunabilsin)
   for (const s of segments) { console.log(`\n=== ${s.answer} ===`); s.beats.forEach((b, k) => console.log(`  ${String(k + 1).padStart(2)} [${b.set}/${b.action}${b.creature && ['chase', 'flee', 'animals', 'breed', 'release'].includes(b.action) ? '/' + b.creature : ''}${b.card ? ' «' + b.card + '»' : ''}] ${b.line}`)); }
   fs.writeFileSync(path.join(OUT, 'matrix.json'), JSON.stringify(segments.map((_, i) => i)));
@@ -88,12 +101,36 @@ if (cmd === 'fix') {
     beats.push({ ...b, audio, dur }); lines.push({ start: t, end: t + dur, text: b.line }); t += dur;
     if (b.kind === 'intro') introEnd = t;
   }
-  const spec = { mode: 'story', series: ep.series || 'TRUE STORIES', accent: ch.storyAccent || '#ffb02e', w: 1280, h: 720, fps: 30, ss: 1.25, beats };
+  const footage = ep.style === 'footage';
+  const spec = footage ? { mode: 'doc', beats, om_dir: process.env.OM_DIR || '/tmp/om', max_clips: 80 }
+    : { mode: 'story', series: ep.series || 'TRUE STORIES', accent: ch.storyAccent || '#ffb02e', w: 1280, h: 720, fps: 30, ss: 1.25, beats };
   fs.writeFileSync(path.join(dir, 'spec.json'), JSON.stringify(spec));
   const rawV = path.join(dir, 'raw.mp4'), wav = path.join(dir, 'mix.wav');
-  let r = spawnSync('node', [path.join(ROOT, 'tools/render3d.mjs'), path.join(dir, 'spec.json'), rawV], { encoding: 'utf8', maxBuffer: 1e8 });
-  if (r.status !== 0) throw new Error('3D render: ' + (r.stderr || r.stdout || '').trim().split('\n').slice(-3).join(' | '));
-  console.log(r.stdout.trim().split('\n').pop());
+  let r;
+  if (footage) {
+    // arşiv görüntüsü (OpenMontage araçları) + üstüne kartlar
+    const base = path.join(dir, 'base.mp4');
+    r = spawnSync(process.env.PYTHON_BIN || 'python3', [path.join(ROOT, 'tools/footage.py'), path.join(dir, 'spec.json'), base, path.join(OUT, `seg_${i}_credits.json`)], { encoding: 'utf8', maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'pipe'] });
+    console.log((r.stdout || '').trim().split('\n').slice(-40).join('\n'));
+    if (r.status !== 0) throw new Error('arşiv görüntüsü: ' + (r.stderr || r.stdout || '').trim().split('\n').slice(-4).join(' | '));
+    const T = (x) => { const h = Math.floor(x / 3600), m = Math.floor(x / 60) % 60, s2 = (x % 60).toFixed(2).padStart(5, '0'); return `${h}:${String(m).padStart(2, '0')}:${s2}`; };
+    const esc = (t) => String(t).replace(/[{}\\]/g, '').toUpperCase();
+    let ev = '', t0 = 0;
+    for (const b of beats) {
+      if (b.card && b.kind !== 'reveal') ev += `Dialogue: 1,${T(t0 + 0.1)},${T(t0 + Math.min(b.dur, 3.2))},Card,,0,0,0,,${esc(b.card)}\n`;
+      if (b.year && b.kind !== 'intro') ev += `Dialogue: 0,${T(t0)},${T(t0 + b.dur)},Year,,0,0,0,,${esc(b.year)}\n`;
+      if (b.kind === 'reveal') ev += `Dialogue: 2,${T(t0 + 0.1)},${T(t0 + b.dur)},Small,,0,0,0,,{\\pos(960,330)}IT'S CALLED\nDialogue: 2,${T(t0 + 0.1)},${T(t0 + b.dur)},Big,,0,0,0,,{\\pos(960,470)}${esc(b.card)}\n`;
+      t0 += b.dur;
+    }
+    fs.copyFileSync(path.join(ROOT, 'server', 'assets', 'Anton-Regular.ttf'), path.join(dir, 'Anton-Regular.ttf'));
+    fs.writeFileSync(path.join(dir, 'ov.ass'), `[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Card,Anton,110,&H004DE1FF,&H00FFFFFF,&H00101010,&HB4000000,0,0,0,0,100,100,2,0,3,10,0,8,60,60,70,1\nStyle: Year,Anton,60,&H00FFFFFF,&H00FFFFFF,&H00101010,&HB4000000,0,0,0,0,100,100,1,0,3,8,0,9,50,50,40,1\nStyle: Small,Anton,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,2,0,1,6,3,5,60,60,0,1\nStyle: Big,Anton,150,&H002EB0FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,2,0,1,10,5,5,60,60,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n${ev}`);
+    const ff = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', base, '-vf', 'ass=ov.ass:fontsdir=.', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', rawV], { cwd: dir, encoding: 'utf8' });
+    if (ff.status !== 0) throw new Error('kart katmanı: ' + ff.stderr.slice(-300));
+  } else {
+    r = spawnSync('node', [path.join(ROOT, 'tools/render3d.mjs'), path.join(dir, 'spec.json'), rawV], { encoding: 'utf8', maxBuffer: 1e8 });
+    if (r.status !== 0) throw new Error('3D render: ' + (r.stderr || r.stdout || '').trim().split('\n').slice(-3).join(' | '));
+    console.log(r.stdout.trim().split('\n').pop());
+  }
   r = spawnSync(process.env.PYTHON_BIN || 'python3', [path.join(ROOT, 'server/tools/mix3d.py'), path.join(dir, 'spec.json'), wav], { encoding: 'utf8' });
   if (r.status !== 0) throw new Error('3D ses: ' + (r.stderr || '').trim().split('\n').slice(-2).join(' | '));
   // kapak adayı: altyazısız ham görüntüden, en hareketli sahnenin ortası
@@ -135,8 +172,12 @@ if (cmd === 'fix') {
   fs.writeFileSync(path.join(OUT, 'thumb.ass'), `[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: T,Anton,200,&H004DE1FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,2,0,1,14,8,8,80,80,60,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:00.00,0:00:05.00,T,,0,0,0,,${tt}\n`);
   await run(['-y', '-i', 'frame.png', '-vf', 'eq=contrast=1.12:saturation=1.3,ass=thumb.ass:fontsdir=.', '-frames:v', '1', '-q:v', '2', path.basename(thumb)], { cwd: OUT });
   if (!/^\d/.test(process.env.NO_HUMANIZE || '')) { try { const claude = await import('../server/lib/claude.js'); wrap.description = await claude.humanizeDesc(wrap.description, { title: ep.title }); } catch (e) { console.warn('humanizer:', e.message); } }
-  const desc = `${wrap.description}\n\nChapters:\n${chap.join('\n')}\n\nWhich one was the craziest? Tell me in the comments.`;
-  fs.writeFileSync(path.join(OUT, `${name}.txt`), `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${ep.title}\n\nAÇIKLAMA:\n${desc}\n\nETİKETLER:\n${(wrap.tags || []).join(', ')}\n\nBİLGİLER:\n${segments.map((s) => `#${s.answer} (${s.year}${s.place ? ', ' + s.place : ''}): ${(s.facts || []).join(' / ')}`).join('\n')}\n\nSÜRE: ${ts(total)} (${Math.round(total)} sn)\n\nYÜKLERKEN: yatay uzun video; kapak ${path.basename(thumb)}; 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR (kodla yapılmış low-poly 3D animasyon).\n`);
+  // arşiv görüntüsü künyeleri (CC BY gibi lisanslar kaynak göstermeyi şart koşar)
+  const cred = []; for (let k = 0; k < files.length; k++) { const f = path.join(OUT, `seg_${k}_credits.json`); if (fs.existsSync(f)) cred.push(...JSON.parse(fs.readFileSync(f, 'utf8'))); }
+  const uniq = [...new Map(cred.map((c) => [c.source_url, c])).values()];
+  const credTxt = uniq.length ? `\n\nArchival footage and images (public domain / free licenses):\n${uniq.map((c) => `- ${c.creator ? c.creator + ', ' : ''}${c.source} (${c.license || 'see source'}): ${c.source_url}`).join('\n')}` : '';
+  const desc = `${wrap.description}\n\nChapters:\n${chap.join('\n')}\n\nWhich one was the craziest? Tell me in the comments.${credTxt}`;
+  fs.writeFileSync(path.join(OUT, `${name}.txt`), `KANAL: ${ch.name} ${ch.handle || ''}\n\nBAŞLIK:\n${ep.title}\n\nAÇIKLAMA:\n${desc}\n\nETİKETLER:\n${(wrap.tags || []).join(', ')}\n\nBİLGİLER:\n${segments.map((s) => `#${s.answer} (${s.year}${s.place ? ', ' + s.place : ''}): ${(s.facts || []).join(' / ')}`).join('\n')}\n\nSÜRE: ${ts(total)} (${Math.round(total)} sn)\n\nYÜKLERKEN: yatay uzun video; kapak ${path.basename(thumb)}; ${uniq.length ? `gerçek arşiv görüntüsü + yapay zekâ seslendirme; açıklamadaki ${uniq.length} kaynak künyesini SİLME. 'Değiştirilmiş veya yapay içerik' sorusuna HAYIR (görüntüler gerçek arşiv, değiştirilmedi)` : "'Değiştirilmiş veya yapay içerik' sorusuna HAYIR (kodla yapılmış low-poly 3D animasyon)"}.\n`);
   for (const f of ['list.txt', 'frame.png', 'thumb.ass', 'Anton-Regular.ttf']) fs.rmSync(path.join(OUT, f), { force: true });
   fs.writeFileSync(path.join(OUT, 'name.txt'), name);
   console.log(`Uzun video hazır: ${file} (${ts(total)})`);
