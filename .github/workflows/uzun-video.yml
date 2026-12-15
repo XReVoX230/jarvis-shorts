@@ -110,6 +110,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NAME: ${{ steps.join.outputs.name }}
         run: |
+          gh release delete "uzun-$NAME" -y --cleanup-tag 2>/dev/null || true
           gh release create "uzun-$NAME" out/long/$NAME.mp4 out/long/$NAME.jpg out/long/$NAME.txt \
             --title "Uzun video: $NAME" --notes-file out/long/$NAME.txt --latest=false
       - name: Planı kaydet

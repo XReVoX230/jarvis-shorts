@@ -573,14 +573,22 @@ SADECE anlatım satırlarını yaz: başlık, numara, açıklama, tırnak YOK.`;
     // model ~150 kelimede duruyor: anlatımı iki yarıda yazdır (1: sorun+çözüm+tepki, 2: dönüş+sonuç+ad)
     const fix = why ? `\n\nÖNCEKİ DENEME REDDEDİLDİ: ${why}` : '';
     const p1 = await nim(base + `\n\nŞİMDİ SADECE İLK YARIYI yaz (130-150 kelime, 10-12 satır): "Number ${rank}." ile başla; sorun, denenen çözüm, çözümün ilk başta işe yaraması ve insanların tepkisi. Dönüşü ve olayın adını HENÜZ söyleme; son satır merak bıraksın ("But then...").` + fix, { maxTokens: 2000, temperature: 0.7 });
-    const p2 = await nim(base + `\n\nİLK YARI ŞÖYLEYDİ:\n${String(p1).trim()}\n\nŞİMDİ SADECE İKİNCİ YARIYI yaz (120-140 kelime, 9-11 satır), ilk yarıyı TEKRARLAMA: beklenmedik dönüş, işler nasıl kötüye gitti, sonuç ve bunun nasıl fark edildiği, mekanizmanın tek cümlelik açıklaması. Son satır AYNEN: "And that's why it's called ${SAY}."` + fix, { maxTokens: 2000, temperature: 0.7 });
-    const txt = `${p1}\n${p2}`;
-    lines = String(txt).replace(/```[a-z]*/g, '').split(/\n+/).map((l) => l.replace(/^\s*(?:\d+[.)]|[-*•])\s+/, '').replace(/^["']|["']$/g, '').trim())
-      .filter((l) => l && wc(l) >= 3 && !/^(here|sure|narration|title)\b/i.test(l))
+    const p2 = await nim(base + `\n\nİLK YARI ŞÖYLEYDİ:\n${String(p1).trim()}\n\nŞİMDİ SADECE İKİNCİ YARIYI yaz (120-140 kelime, 9-11 satır), ilk yarıyı TEKRARLAMA: beklenmedik dönüş, işler nasıl kötüye gitti, sonuç ve bunun nasıl fark edildiği, mekanizmanın tek cümlelik açıklaması. Son satır AYNEN: "And that's why it's called ${SAY}." "Number" ile BAŞLAMA, hikâyeyi baştan ANLATMA: ilk yarının son cümlesinin hemen ardından devam et.` + fix, { maxTokens: 2000, temperature: 0.7 });
+    const clean = (txt) => String(txt).replace(/```[a-z]*/g, '').split(/\n+/).map((l) => l.replace(/^\s*(?:\d+[.)]|[-*•])\s+/, '').replace(/^["']|["']$/g, '').trim())
+      .filter((l) => l && wc(l) >= 2 && !/^(here|sure|narration|title|first half|second half|part \d)\b/i.test(l))
       .flatMap((l) => (wc(l) > 24 ? l.match(/[^.!?]+[.!?]+(\s|$)/g)?.map((x) => x.trim()) || [l] : [l]));
+    // model ikinci yarıda hikâyeyi baştan anlatabiliyor: ilk yarıya benzeyen ya da "Number N" ile yeniden başlayan satırları at
+    const toks = (l) => new Set(l.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2));
+    const sim = (a, b) => { const A = toks(a), B = toks(b); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / Math.min(A.size, B.size); };
+    const l1 = clean(p1); let dropped = 0;
+    const l2 = clean(p2).filter((l) => { const bad = /^number\s+\w+\b/i.test(l) || l1.some((x) => sim(x, l) >= 0.6); if (bad) dropped++; return !bad; });
+    lines = [];
+    for (const l of [...l1, ...l2]) { if (lines.some((x) => sim(x, l) >= 0.75)) { dropped++; continue; } lines.push(l); }
+    if (dropped) console.log(`    #${rank} tekrar eden ${dropped} satır atıldı`);
+    if (lines.filter((l) => /^number\s+\w+/i.test(l)).length > 1 || lines.filter((l) => /it'?s called/i.test(l)).length > 1) { why = 'hikâye iki kez anlatılmış (Number ya da "it\'s called" birden fazla)'; continue; }
     const words = wc(lines.join(' '));
     console.log(`    #${rank} taslak: ${lines.length} satır, ${words} kelime`);
-    if (words < 180 || lines.length < 12) { why = `ÇOK KISA: ${words} kelime. Her yarıyı istenen uzunlukta yaz.`; continue; }
+    if (words < 170 || lines.length < 12) { why = `ÇOK KISA: ${words} kelime (tekrarlar atıldıktan sonra). Her yarıyı istenen uzunlukta yaz, ikinci yarıda ilk yarıyı TEKRARLAMA.`; continue; }
     // 2) sahne bilgileri: satır başına "no|set|action|role|creature|card|tone" (JSON değil, düz metin)
     const ann = await nim(`Aşağıdaki gerçek olay anlatımının her satırı için 3D animasyon sahnesi seç. Önce ŞU satırı yaz:
 META|<olayın bilinen adı>|<yıl ya da dönem, en fazla 8 karakter>|<yer>
