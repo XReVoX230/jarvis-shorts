@@ -558,65 +558,70 @@ Her maddeyi SIKI kontrol et: sayılar (kaç fotoğraf, kaç kişi, kaç para, ka
 // ---------------- UZUN VİDEO (16:9, 8-10 dk) ----------------
 // Bir derleme videosunun tek bölümü: verilen GERÇEK olayı 14-20 sahnede anlatır, sonunda adını açıklar.
 export async function longSegment(ch, { topic, rank, total, series = 'TRUE STORIES' }) {
-  const schema = { type: 'object', properties: {
-    answer: { type: 'string', description: 'Olayın bilinen adı' },
-    creature: { type: 'string', enum: TS.creatures, description: 'Ana hayvan varsa; yoksa boş' },
-    year: { type: 'string' }, place: { type: 'string' },
-    facts: { type: 'array', items: { type: 'string' }, description: '4-6 kontrol edilebilir temel bilgi, İngilizce' },
-    beats: { type: 'array', items: { type: 'object', properties: {
-      set: { type: 'string', enum: TS.sets }, action: { type: 'string', enum: TS.actions },
-      role: { type: 'string', enum: TS.roles }, creature: { type: 'string', enum: TS.creatures }, color: { type: 'string', enum: TS.colors },
-      card: { type: 'string', description: 'Ekranda büyük yazı, en fazla 18 karakter; emin olmadığın sayı YOK' },
-      tone: { type: 'string', enum: ['mystery', 'build', 'hype', 'calm'] },
-      line: { type: 'string', description: 'Anlatıcının okuyacağı 10-20 kelime, İngilizce' } }, required: ['set', 'action', 'role', 'card', 'tone', 'line'] } } },
-    required: ['answer', 'year', 'facts', 'beats'] };
-  const prompt = `"${ch.name}" YouTube kanalının uzun (yatay) ${series} derleme videosu için ${total} hikâyeden ${rank}. sıradakini yaz. Dil: İngilizce.
+  // 1) Anlatım DÜZ METİN olarak yazılır (model JSON'da kısa kesiyor, düz metinde uzunluğa uyuyor)
+  const wc = (t) => String(t).split(/\s+/).filter(Boolean).length;
+  const base = `"${ch.name}" YouTube kanalının uzun (yatay) ${series} derleme videosu için ${total} hikâyeden ${rank}. sıradakinin anlatımını yaz. Dil: İngilizce.
 KONU (değiştirme): ${topic}
-YAPI: 14-20 sahne, toplam 200-260 kelime (yaklaşık 1,5-2 dk). 1. sahne "Number ${rank}." diye başlasın ve sorunla açsın. Sonra: sorun -> denenen çözüm -> işe yarıyor gibi görünmesi -> beklenmedik dönüş -> sonuç ve mekanizma. Her adımı sahnede GÖSTER. Arkadaşına anlatır gibi, merak uyandıran, eğlenceli. Son sahne olayın adını söylesin: "And that's why it's called ...".
-GÖRSEL: her sahnenin action'ı cümlede anlatılanı birebir göstersin (ödül=announce/reward, yetiştirme=breed, salma=release, para=money, kaçış=run, insanlar hayvanı kovalıyorsa=chase, hayvanlar insanları kaçırıyorsa=flee, kalabalık=crowd, karar/şaşkınlık=think). Hayvan geçen sahnede creature doldur. Setler: ${TS.sets.join(', ')}. Yetkili=official, ordu=soldier, araştırmacı=scientist.
-DOĞRULUK: sadece iyi belgelenmiş bilgiler. Kesin bilmediğin sayıyı ASLA yazma (kartlarda da), yerine kelime kullan. Abartma yok. Şiddet/kan ayrıntısı yok; 13+ uygun.`;
-  let plan, why = '';
-  const wc = (p) => (p?.beats || []).map((b) => b.line || '').join(' ').split(/\s+/).filter(Boolean).length;
-  for (let i = 0; i < 3; i++) {
-    plan = await nimJSON(prompt + (why ? `\n\nÖNCEKİ DENEME REDDEDİLDİ: ${why}` : ''), schema, { maxTokens: 6000 });
-    if (!plan?.beats?.length || !plan.answer) { why = 'eksik alan'; continue; }
-    // model kısa yazmaya meyilli: taslağı iki yarıya böl, her yarıyı ayrı çağrıda genişlet
-    if (plan.beats.length < 15 || wc(plan) < 200) {
-      const half = Math.ceil(plan.beats.length / 2), parts = [plan.beats.slice(0, half), plan.beats.slice(half)], out = [];
-      for (let h = 0; h < 2; h++) {
-        const ex = await nimJSON(`Bir belgesel anlatımının ${h === 0 ? 'İLK' : 'İKİNCİ'} yarısını yazıyorsun. Olay: ${plan.answer} (${plan.year}${plan.place ? ', ' + plan.place : ''}).
-Aşağıdaki ${parts[h].length} taslak sahneyi 9-11 sahneye GENİŞLET: her taslak sahneyi iki sahneye böl, araya insanların tepkisini, ayrıntıyı ve merak cümlelerini ekle. Her sahnenin line'ı 11-16 kelime, İngilizce, arkadaşına anlatır gibi. Yeni bilgi UYDURMA; emin olmadığın sayı yazma.${h === 0 ? ` İlk sahne "Number ${rank}." ile başlasın.` : ' Son sahne olayın adını söylesin: "And that\'s why it\'s called ..."'}
-TASLAK: ${JSON.stringify(parts[h].map((b) => ({ set: b.set, action: b.action, role: b.role, creature: b.creature, card: b.card, tone: b.tone, line: b.line })))}`,
-          { type: 'object', properties: { beats: schema.properties.beats }, required: ['beats'] }, { maxTokens: 5000 });
-        // model bazen {beats}, bazen düz dizi, bazen başka bir anahtar döndürüyor: line içeren ilk diziyi bul
-        const findArr = (o, d = 0) => { if (!o || d > 3) return null; if (Array.isArray(o)) return o.some((x) => x && x.line) ? o : null; if (typeof o === 'object') for (const v of Object.values(o)) { const r = findArr(v, d + 1); if (r) return r; } return null; };
-        const arr = findArr(ex);
-        const got = arr && arr.length >= parts[h].length ? arr.filter((x) => x && x.line) : parts[h];
-        console.log(`    genişletme ${h + 1}/2: ${parts[h].length} -> ${got.length} sahne${arr ? '' : ' (cevap anlaşılamadı: ' + JSON.stringify(ex).slice(0, 160) + ')'}`);
-        out.push(...got);
-      }
-      plan.beats = out;
+UZUNLUK: 230-270 kelime (yaklaşık 2 dakika). Her satıra TEK cümle yaz, 10-18 kelime. 18-24 satır.
+YAPI: İlk cümle "Number ${rank}." ile başlasın ve sorunla açsın. Sonra: sorun -> denenen çözüm -> işe yarıyor gibi görünmesi -> insanların tepkisi -> beklenmedik dönüş -> sonuç -> mekanizma. Son cümle: "And that's why it's called <olayın adı>."
+TON: arkadaşına inanılmaz bir gerçek hikâye anlatır gibi; merak uyandıran, eğlenceli. '...' ile merak duraklamaları kullan.
+DOĞRULUK: sadece iyi belgelenmiş bilgiler. Kesin bilmediğin sayıyı ASLA yazma, yerine "thousands", "a lot" gibi kelime kullan. Abartma yok. Şiddet/kan ayrıntısı yok.
+SADECE anlatım satırlarını yaz: başlık, numara, açıklama, tırnak YOK.`;
+  let lines = [], meta = null, why = '';
+  for (let i = 0; i < 4; i++) {
+    const txt = await nim(base + (why ? `\n\nÖNCEKİ DENEME REDDEDİLDİ: ${why}` : ''), { maxTokens: 3000, temperature: 0.7 });
+    lines = String(txt).replace(/```[a-z]*/g, '').split(/\n+/).map((l) => l.replace(/^\s*(?:\d+[.)]|[-*•])\s+/, '').replace(/^["']|["']$/g, '').trim())
+      .filter((l) => l && wc(l) >= 3 && !/^(here|sure|narration|title)\b/i.test(l))
+      .flatMap((l) => (wc(l) > 24 ? l.match(/[^.!?]+[.!?]+(\s|$)/g)?.map((x) => x.trim()) || [l] : [l]));
+    const words = wc(lines.join(' '));
+    console.log(`    #${rank} taslak: ${lines.length} satır, ${words} kelime`);
+    if (words < 190 || lines.length < 12) { why = `ÇOK KISA: ${words} kelime. 230-270 kelime ve 18-24 satır yaz; insanların tepkisini, ikinci denemeyi ve sonucun nasıl fark edildiğini anlat.`; continue; }
+    // 2) sahne bilgileri: satır başına "no|set|action|role|creature|card|tone" (JSON değil, düz metin)
+    const ann = await nim(`Aşağıdaki gerçek olay anlatımının her satırı için 3D animasyon sahnesi seç. Önce ŞU satırı yaz:
+META|<olayın bilinen adı>|<yıl ya da dönem, en fazla 8 karakter>|<yer>
+Sonra her satır için TEK satır:
+<no>|<set>|<action>|<role>|<creature>|<card>|<tone>
+set: ${TS.sets.join(', ')}
+action (cümlede anlatılanı birebir göstersin): talk=iki kişi konuşur, announce=yetkili duyuru, crowd=kalabalık, dance=dans, run=kaçan insanlar, chase=insanlar hayvanları kovalar, flee=insanlar hayvanlardan kaçar, animals=hayvan sürüsü, breed=kafeslerde yetiştirme, release=kasalardan hayvan salma, reward=para/ödül verme, money=para yağmuru, flood=sokağı basan sıvı, think=düşünen kişi, wide=genel plan
+role: ${TS.roles.join(', ')} (yetkili=official, ordu=soldier, araştırmacı=scientist)
+creature: ${TS.creatures.join(', ')} ya da - (hayvan yoksa -)
+card: ekranda büyük yazı, en fazla 18 karakter, emin olunmayan sayı YOK; çoğu satırda - (boş) bırak, sadece önemli anlarda yaz
+tone: mystery, build, hype, calm
+Başka hiçbir şey yazma.
+ANLATIM:
+${lines.map((l, k) => `${k + 1}. ${l}`).join('\n')}`, { maxTokens: 2500, temperature: 0.3 });
+    const rows = {}; meta = null;
+    for (const raw of String(ann).split(/\n+/)) {
+      const f = raw.split('|').map((x) => x.trim());
+      if (/^META$/i.test(f[0])) meta = { answer: f[1], year: f[2] || '', place: f[3] || '' };
+      else if (/^\d+$/.test(f[0])) rows[Number(f[0]) - 1] = f;
     }
-    console.log(`    ${plan.answer}: ${plan.beats.length} sahne, ${wc(plan)} kelime`);
-    if (wc(plan) < 150) { why = `çok kısa (${wc(plan)} kelime)`; continue; }
-    const chk = await nimJSON(`Şu tarihî olay hakkında verilen bilgiler DOĞRU mu? Olay: "${plan.answer}" (${plan.year}, ${plan.place || ''}).
-${[...(plan.facts || []), ...plan.beats.map((b) => b.line), ...plan.beats.filter((b) => b.card).map((b) => `Ekranda büyük yazı: "${b.card}"`)].map((f, k) => `${k + 1}. ${f}`).join('\n')}
+    if (!meta?.answer) { const m = lines[lines.length - 1].match(/called\s+(?:the\s+)?(.+?)[.!]*$/i); meta = { answer: m ? (/^the\b/i.test(m[0].split('called ')[1]) ? 'The ' : '') + m[1] : topic.split('(')[0].trim(), year: '', place: '' }; }
+    // 3) bilgi kontrolü
+    const chk = await nimJSON(`Şu tarihî olay hakkında verilen bilgiler DOĞRU mu? Olay: "${meta.answer}" (${meta.year}, ${meta.place}).
+${[...lines, ...Object.values(rows).filter((f) => f[5] && f[5] !== '-').map((f) => `Ekranda büyük yazı: "${f[5]}"`)].map((f, k) => `${k + 1}. ${f}`).join('\n')}
 Her maddeyi SIKI kontrol et: sayılar, yıllar, yerler ve abartılar. Kesin bilinmeyen ya da abartılmış sayı varsa YANLIŞ say. Yanlış ya da şüpheli olanları listele. Hepsi doğruysa wrong boş olsun.`,
       { type: 'object', properties: { real_event: { type: 'boolean' }, wrong: { type: 'array', items: { type: 'string' } } }, required: ['real_event', 'wrong'] }, { maxTokens: 2000, temperature: 0.1 });
     if (chk?.real_event === false) { why = 'olay gerçek değil ya da yanlış adlandırılmış'; continue; }
-    if ((chk?.wrong || []).length) { why = 'yanlış bilgiler: ' + chk.wrong.join(' | ').slice(0, 500); continue; }
-    why = ''; break;
+    if ((chk?.wrong || []).length) { why = 'yanlış bilgiler: ' + chk.wrong.join(' | ').slice(0, 500); console.log(`    #${rank} reddedildi: ${why.slice(0, 200)}`); continue; }
+    why = '';
+    const pick = (v, list, d) => (list.includes(v) ? v : d);
+    const guess = (t) => /snake|cobra|serpent/i.test(t) ? 'snake' : /emu|bird|ostrich|pigeon|sparrow|chicken/i.test(t) ? 'bird' : /\brats?\b|mice|mouse/i.test(t) ? 'rat' : /rabbit|bunn/i.test(t) ? 'rabbit' : '';
+    const mainC = guess([meta.answer, topic, ...lines].join(' '));
+    const ANIM = ['chase', 'flee', 'animals', 'breed', 'release'];
+    const beats = lines.map((line, k) => {
+      const f = rows[k] || [];
+      let action = pick(f[2], TS.actions, k % 3 === 0 ? 'wide' : k % 3 === 1 ? 'talk' : 'crowd');
+      if (ANIM.includes(action) && !mainC && !guess(line)) action = action === 'release' || action === 'flee' ? 'run' : 'crowd';
+      return { set: pick(f[1], TS.sets, 'town'), action, role: pick(f[3], TS.roles, 'villager'), creature: guess(line) || mainC || pick(f[4], TS.creatures, 'bird'), color: 'brown',
+        card: f[5] && f[5] !== '-' ? f[5].replace(/["]/g, '').slice(0, 18) : '', tone: pick(f[6], ['mystery', 'build', 'hype', 'calm'], 'calm'), line, year: String(meta.year || '').slice(0, 8) };
+    });
+    beats[0].card = `#${rank}`;
+    const lb = beats[beats.length - 1]; lb.kind = 'reveal'; lb.card = String(meta.answer).toUpperCase().slice(0, 28); lb.action = 'crowd'; lb.tone = 'hype';
+    console.log(`    ${meta.answer}: ${beats.length} sahne, ${wc(lines.join(' '))} kelime`);
+    return { ...meta, facts: [], beats };
   }
-  if (why) throw new Error(`Uzun video bölümü (${topic}) doğrulamadan geçemedi: ` + why);
-  const pick = (v, list, d) => (list.includes(v) ? v : d);
-  const guess = (txt) => /snake|cobra|serpent/i.test(txt) ? 'snake' : /emu|bird|ostrich|pigeon|sparrow|chicken/i.test(txt) ? 'bird' : /\brats?\b|mice|mouse/i.test(txt) ? 'rat' : /rabbit|bunn/i.test(txt) ? 'rabbit' : '';
-  const mainC = TS.creatures.includes(plan.creature) ? plan.creature : guess([plan.answer, ...plan.beats.map((b) => b.line)].join(' '));
-  const ANIM = ['chase', 'flee', 'animals', 'breed', 'release'];
-  plan.beats = plan.beats.slice(0, 22).map((b) => ({ set: pick(b.set, TS.sets, 'town'), action: (ANIM.includes(b.action) && !mainC && !guess(b.line)) ? (b.action === 'release' || b.action === 'flee' ? 'run' : 'crowd') : pick(b.action, TS.actions, 'wide'), role: pick(b.role, TS.roles, 'villager'),
-    creature: guess(b.line) || mainC || pick(b.creature, TS.creatures, 'bird'), color: pick(b.color, TS.colors, 'brown'), card: String(b.card || '').slice(0, 18), tone: pick(b.tone, ['mystery', 'build', 'hype', 'calm'], 'calm'), line: String(b.line || ''), year: String(plan.year || '').slice(0, 8) }));
-  plan.beats[0].card = `#${rank}`;
-  const lb = plan.beats[plan.beats.length - 1]; lb.kind = 'reveal'; lb.card = String(plan.answer).toUpperCase().slice(0, 28); lb.action = 'crowd'; lb.tone = 'hype';
-  return plan;
+  throw new Error(`Uzun video bölümü (${topic}) doğrulamadan geçemedi: ` + why);
 }
 
 // Uzun videonun açılışı ve kapanışı (kanca + abone çağrısı)
