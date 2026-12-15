@@ -578,14 +578,21 @@ DOĞRULUK: sadece iyi belgelenmiş bilgiler. Kesin bilmediğin sayıyı ASLA yaz
   for (let i = 0; i < 3; i++) {
     plan = await nimJSON(prompt + (why ? `\n\nÖNCEKİ DENEME REDDEDİLDİ: ${why}` : ''), schema, { maxTokens: 6000 });
     if (!plan?.beats?.length || !plan.answer) { why = 'eksik alan'; continue; }
-    // model kısa yazmaya meyilli: taslağı ayrı bir çağrıda genişlet (her sahneyi ikiye böl, ayrıntı ekle)
-    for (let e = 0; e < 2 && (plan.beats.length < 15 || wc(plan) < 200); e++) {
-      const ex = await nimJSON(`Aşağıdaki sahne listesini GENİŞLET. Her sahneyi iki ardışık sahneye böl ve ayrıntı ekle (insanların tepkisi, ikinci deneme, sonucun nasıl fark edildiği). Hedef: 18-22 sahne, toplam 230-270 kelime, her sahnenin line'ı 11-16 kelime, İngilizce. Olay: ${plan.answer} (${plan.year}). Yeni bilgi UYDURMA; sadece kesin bilinenleri kullan, emin olmadığın sayı yazma. İlk sahne "Number ${rank}." ile başlasın, son sahne olayın adını söylesin. set/action/role/creature/card/tone alanlarını sahneye uygun doldur.
-MEVCUT SAHNELER:
-${JSON.stringify(plan.beats.map((b) => ({ set: b.set, action: b.action, role: b.role, creature: b.creature, card: b.card, tone: b.tone, line: b.line })))}`,
-        { type: 'object', properties: { beats: schema.properties.beats }, required: ['beats'] }, { maxTokens: 7000 });
-      if (Array.isArray(ex?.beats) && ex.beats.length > plan.beats.length) plan.beats = ex.beats;
+    // model kısa yazmaya meyilli: taslağı iki yarıya böl, her yarıyı ayrı çağrıda genişlet
+    if (plan.beats.length < 15 || wc(plan) < 200) {
+      const half = Math.ceil(plan.beats.length / 2), parts = [plan.beats.slice(0, half), plan.beats.slice(half)], out = [];
+      for (let h = 0; h < 2; h++) {
+        const ex = await nimJSON(`Bir belgesel anlatımının ${h === 0 ? 'İLK' : 'İKİNCİ'} yarısını yazıyorsun. Olay: ${plan.answer} (${plan.year}${plan.place ? ', ' + plan.place : ''}).
+Aşağıdaki ${parts[h].length} taslak sahneyi 9-11 sahneye GENİŞLET: her taslak sahneyi iki sahneye böl, araya insanların tepkisini, ayrıntıyı ve merak cümlelerini ekle. Her sahnenin line'ı 11-16 kelime, İngilizce, arkadaşına anlatır gibi. Yeni bilgi UYDURMA; emin olmadığın sayı yazma.${h === 0 ? ` İlk sahne "Number ${rank}." ile başlasın.` : ' Son sahne olayın adını söylesin: "And that\'s why it\'s called ..."'}
+TASLAK: ${JSON.stringify(parts[h].map((b) => ({ set: b.set, action: b.action, role: b.role, creature: b.creature, card: b.card, tone: b.tone, line: b.line })))}`,
+          { type: 'object', properties: { beats: schema.properties.beats }, required: ['beats'] }, { maxTokens: 5000 });
+        const got = Array.isArray(ex?.beats) && ex.beats.length >= parts[h].length ? ex.beats : parts[h];
+        console.log(`    genişletme ${h + 1}/2: ${parts[h].length} -> ${got.length} sahne`);
+        out.push(...got);
+      }
+      plan.beats = out;
     }
+    console.log(`    ${plan.answer}: ${plan.beats.length} sahne, ${wc(plan)} kelime`);
     if (wc(plan) < 150) { why = `çok kısa (${wc(plan)} kelime)`; continue; }
     const chk = await nimJSON(`Şu tarihî olay hakkında verilen bilgiler DOĞRU mu? Olay: "${plan.answer}" (${plan.year}, ${plan.place || ''}).
 ${[...(plan.facts || []), ...plan.beats.map((b) => b.line), ...plan.beats.filter((b) => b.card).map((b) => `Ekranda büyük yazı: "${b.card}"`)].map((f, k) => `${k + 1}. ${f}`).join('\n')}
