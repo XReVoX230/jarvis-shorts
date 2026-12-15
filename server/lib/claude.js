@@ -519,7 +519,13 @@ export async function boostHook(first, { context = '', voice = '', hide = '', mi
   const digits = (t) => new Set(String(t).match(/\d+/g) || []);
   const okDigits = digits(first + ' ' + context);
   const BAD = /\b(die|dies|died|dying|dead|death|kill|killed|blood|murder)\b/i;
+  const NUMW = /\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|hundred|thousand|million|billion|dozens?|half)\b/gi;
+  const src = (first + ' ' + context).toLowerCase();
+  const okNumW = new Set((src.match(NUMW) || []).map((x) => x.toLowerCase()));
+  const caps = (t) => (t.match(/(?<=\s)[A-Z][a-zA-Z']+/g) || []).map((x) => x.replace(/'s$/, '').toLowerCase());
   const ok = (c) => { const w = c.split(/\s+/).length; if (w < 7 || w > 28) return false; for (const d of digits(c)) if (!okDigits.has(d)) return false;
+    for (const n of (c.match(NUMW) || [])) if (!okNumW.has(n.toLowerCase())) return false;           // "five", "eight" gibi yazıyla sayı uydurmasın
+    for (const n of caps(c)) if (!src.includes(n) && !['i', 'you', 'but', 'and', 'why', 'how', 'what', 'nobody', 'if', 'then', 'one', 'am', 'pm'].includes(n)) return false; // yeni isim/yer uydurmasın
     if (BAD.test(c) && !BAD.test(first)) return false; if (hide && c.toLowerCase().includes(hide.toLowerCase())) return false;
     return !/in today's video|welcome|subscribe|won'?t believe|wouldn'?t believe|the secret|tell(s)? (another|a different) story|mind[- ]blowing|insane|crazy/i.test(c); };
   const tried = [];
@@ -551,12 +557,12 @@ export async function humanizeDesc(text, { title = '', hide = '' } = {}) {
   const tags = (orig.match(/#[\p{L}\p{N}_]+/gu) || []);
   const body = orig.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/[ \t]+\n/g, '\n').trim();
   if (body.split(/\s+/).length < 6) return orig;
-  try {
-    const out = String(await nim(`Rewrite this YouTube description so it reads like a person wrote it, not an AI. Keep what it says.
+  for (let attempt = 0; attempt < 2; attempt++) try {
+    const out = String(await nim((attempt ? 'STRICT: use ONLY facts, names and places already in the TEXT. Remove AI phrases, do not explain anything new.\n' : '') + `Rewrite this YouTube description so it reads like a person wrote it, not an AI. Keep what it says.
 Video title (do not repeat it): ${title}
 RULES: Start with the most concrete, surprising detail. Cut "not just X, but Y" contrasts nobody argued, one-line morals ("Let that sink in", "This matters because"), staged run-ups ("Here's the thing", "Get ready"), forced lists of three, sales words (incredible, mind-blowing, unforgettable, journey, epic), stock AI words (delve, testament, tapestry, landscape, unravel, intricate, pivotal, showcase), stacked hedges, decorative emojis and dashes as connectors. Keep every name, date, number, claim and the final question or call to action. Do NOT add facts or numbers. Do NOT add hashtags.${hide ? ` Never mention "${hide}".` : ''} Plain, friendly English, about the same length as the original. If it is a teaser, keep it a teaser: do not explain the story or give away the ending. Return ONLY the rewritten text.
 TEXT:
-${body}`, { maxTokens: 600, temperature: 0.4 })).replace(/^["'\s]+|["'\s]+$/g, '').replace(/#[\p{L}\p{N}_]+/gu, '').trim();
+${body}`, { maxTokens: 600, temperature: attempt ? 0.2 : 0.4 })).replace(/^["'\s]+|["'\s]+$/g, '').replace(/#[\p{L}\p{N}_]+/gu, '').trim();
     const nums = (t) => new Set(t.match(/\d+/g) || []);
     const on = nums(body);
     // yeni bilgi eklemesin: orijinalde ve başlıkta olmayan içerik kelimeleri en fazla %20 olabilir
@@ -564,10 +570,11 @@ ${body}`, { maxTokens: 600, temperature: 0.4 })).replace(/^["'\s]+|["'\s]+$/g, '
     const known = new Set([...W(body), ...W(title), 'this', 'that', 'what', 'with', 'from', 'about', 'they', 'their', 'there', 'were', 'have', 'your', 'when', 'then', 'just', 'tell', 'comment', 'know', 'story', 'video', 'happen', 'really', 'true']);
     const ow = W(out), fresh = ow.filter((w) => !known.has(w));
     const why = !out ? 'boş' : out.length < body.length * 0.4 ? 'çok kısa' : out.length > body.length * 1.5 ? 'çok uzun' : [...nums(out)].some((n) => !on.has(n)) ? 'yeni sayı' : (hide && out.toLowerCase().includes(String(hide).toLowerCase())) ? 'gizli adı söylüyor' : /^(here|sure|rewritten)\b/i.test(out) ? 'giriş cümlesi' : (ow.length && fresh.length / ow.length > 0.2) ? `yeni bilgi (${fresh.slice(0, 6).join(', ')})` : '';
-    if (why) { console.log(`  humanizer reddedildi (${why}), orijinal kaldı`); return orig; }
+    if (why) { console.log(`  humanizer reddedildi (${why})${attempt ? ', orijinal kaldı' : ', tekrar deneniyor'}`); continue; }
     console.log(`  humanizer: ${body.slice(0, 60)}… -> ${out.slice(0, 60)}…`);
     return tags.length ? `${out}\n\n${tags.join(' ')}` : out;
   } catch (e) { console.warn('humanizer:', e.message); return orig; }
+  return orig;
 }
 
 // ---------------- TRUE STORIES: gerçek tarihî olay / etki, sonunda "bu olayın adı ne?" ----------------
