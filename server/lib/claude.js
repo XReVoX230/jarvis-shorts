@@ -561,19 +561,25 @@ export async function longSegment(ch, { topic, rank, total, series = 'TRUE STORI
   // 1) Anlatım DÜZ METİN olarak yazılır (model JSON'da kısa kesiyor, düz metinde uzunluğa uyuyor)
   const wc = (t) => String(t).split(/\s+/).filter(Boolean).length;
   const NAME = topic.split('(')[0].split(':')[0].trim(), SAY = NAME.replace(/^The\s/, 'the ');
-  const base = `"${ch.name}" YouTube kanalının uzun (yatay) ${series} derleme videosu için ${total} hikâyeden ${rank}. sıradakinin anlatımını yaz. Dil: İngilizce.
-KONU (değiştirme): ${topic}
-UZUNLUK: 230-270 kelime (yaklaşık 2 dakika). Her satıra TEK cümle yaz, 10-18 kelime. 18-24 satır.
-YAPI: İlk cümle "Number ${rank}." ile başlasın ve sorunla açsın. Sonra: sorun -> denenen çözüm -> işe yarıyor gibi görünmesi -> insanların tepkisi -> beklenmedik dönüş -> sonuç -> mekanizma. Son cümle AYNEN: "And that's why it's called ${SAY}." Sadece bu olayı anlat; başka bir olaydan (örneğin benzer bir etkiden) bahsetme.
-TON: arkadaşına inanılmaz bir gerçek hikâye anlatır gibi; merak uyandıran, eğlenceli. '...' ile merak duraklamaları kullan.
-DOĞRULUK: sadece iyi belgelenmiş bilgiler. Kesin bilmediğin sayıyı ASLA yazma, yerine "thousands", "a lot" gibi kelime kullan. Abartma yok. Şiddet/kan ayrıntısı yok.
-SADECE anlatım satırlarını yaz: başlık, numara, açıklama, tırnak YOK.`;
+  const common = `Bir YouTube belgesel anlatımının BİR BÖLÜMÜNÜ yazıyorsun ("${ch.name}" kanalı, ${series}). Dil: İngilizce.
+OLAY (değiştirme, başka olaydan bahsetme): ${topic}
+BİÇİM: her satıra TEK cümle, 9-16 kelime. Başlık, numara, açıklama, tırnak YOK; sadece anlatım satırları.
+TON: arkadaşına inanılmaz bir gerçek hikâye anlatır gibi; merak uyandıran, eğlenceli. '...' ile merak duraklamaları kullanabilirsin.
+DOĞRULUK: sadece iyi belgelenmiş bilgiler. Kesin bilmediğin sayıyı ASLA yazma, yerine "thousands", "a lot" gibi kelime kullan. Abartma yok. Şiddet/kan ayrıntısı yok.`;
+  const PH = [
+    `BU BÖLÜM = 1/3, GİRİŞ VE SORUN (8-10 satır, 100-120 kelime): İlk satır tam olarak "Number ${rank}." olsun. Sonra yeri ve zamanı ver, sorunu ve insanların hayatını nasıl etkilediğini anlat. Çözümden HENÜZ bahsetme.`,
+    `BU BÖLÜM = 2/3, PLAN (8-10 satır, 100-120 kelime): Yetkililerin/insanların bulduğu çözümü, nasıl uygulandığını, ilk başta işe yarar gibi görünmesini ve insanların tepkisini anlat. Sorunu yeniden ANLATMA, "Number" deme. Dönüşü HENÜZ söyleme; son satır merak bıraksın ("But then...").`,
+    `BU BÖLÜM = 3/3, DÖNÜŞ VE SONUÇ (8-10 satır, 100-120 kelime): Beklenmedik dönüşü, işlerin nasıl kötüye gittiğini, sonucu ve bunun nasıl fark edildiğini anlat; mekanizmayı tek cümleyle açıkla. Önceki bölümleri TEKRARLAMA, "Number" deme. Son satır AYNEN: "And that's why it's called ${SAY}."`];
   let lines = [], meta = null, why = '';
   for (let i = 0; i < 4; i++) {
-    // model ~150 kelimede duruyor: anlatımı iki yarıda yazdır (1: sorun+çözüm+tepki, 2: dönüş+sonuç+ad)
+    // model ~150 kelimede duruyor ve uzun istekte hikâyeyi baştan anlatıyor: üç ayrı bölümde, her biri sadece kendi kısmını yazar
     const fix = why ? `\n\nÖNCEKİ DENEME REDDEDİLDİ: ${why}` : '';
-    const p1 = await nim(base + `\n\nŞİMDİ SADECE İLK YARIYI yaz (130-150 kelime, 10-12 satır): "Number ${rank}." ile başla; sorun, denenen çözüm, çözümün ilk başta işe yaraması ve insanların tepkisi. Dönüşü ve olayın adını HENÜZ söyleme; son satır merak bıraksın ("But then...").` + fix, { maxTokens: 2000, temperature: 0.7 });
-    const p2 = await nim(base + `\n\nİLK YARI ŞÖYLEYDİ:\n${String(p1).trim()}\n\nŞİMDİ SADECE İKİNCİ YARIYI yaz (120-140 kelime, 9-11 satır), ilk yarıyı TEKRARLAMA: beklenmedik dönüş, işler nasıl kötüye gitti, sonuç ve bunun nasıl fark edildiği, mekanizmanın tek cümlelik açıklaması. Son satır AYNEN: "And that's why it's called ${SAY}." "Number" ile BAŞLAMA, hikâyeyi baştan ANLATMA: ilk yarının son cümlesinin hemen ardından devam et.` + fix, { maxTokens: 2000, temperature: 0.7 });
+    const parts = [];
+    for (let k = 0; k < 3; k++) {
+      const prev = parts.join('\n').trim();
+      parts.push(String(await nim(common + (prev ? `\n\nDAHA ÖNCE ANLATILANLAR (bunları TEKRARLAMA, kaldığı yerden devam et):\n${prev}` : '') + `\n\n${PH[k]}` + fix, { maxTokens: 1500, temperature: 0.7 })).trim());
+    }
+    const [p1, p2] = [parts[0], parts.slice(1).join('\n')];
     const clean = (txt) => String(txt).replace(/```[a-z]*/g, '').split(/\n+/).map((l) => l.replace(/^\s*(?:\d+[.)]|[-*•])\s+/, '').replace(/^["']|["']$/g, '').trim())
       .filter((l) => l && wc(l) >= 2 && !/^(here|sure|narration|title|first half|second half|part \d)\b/i.test(l))
       .flatMap((l) => (wc(l) > 24 ? l.match(/[^.!?]+[.!?]+(\s|$)/g)?.map((x) => x.trim()) || [l] : [l]));
