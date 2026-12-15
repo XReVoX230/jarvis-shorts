@@ -68,13 +68,15 @@ async function nim(prompt, { maxTokens = 4000, temperature = 0.7 } = {}) {
 // Modelin bozuk JSON'unu toparlar: kod bloğu, akıllı tırnak, sondaki virgül, string içindeki satır sonları
 function parseLoose(text) {
   let t = String(text).replace(/```(?:json)?/gi, '').replace(/[\u201C\u201D]/g, "'").replace(/[\u2018\u2019]/g, "'");
-  const a = t.indexOf('{'); if (a < 0) return null;
-  // dengeli süslü parantezle ilk tam nesneyi al
+  const ob = t.indexOf('{'), ab = t.indexOf('[');
+  if (ob < 0 && ab < 0) return null;
+  // model düz dizi döndürdüyse (ilk '[' , '{' den önce) diziyi al; yoksa ilk tam nesneyi
+  const a = ab >= 0 && (ob < 0 || ab < ob) ? ab : ob, open = t[a], close = open === '[' ? ']' : '}';
   let depth = 0, inStr = false, esc = false, end = -1;
   for (let i = a; i < t.length; i++) {
     const c = t[i];
     if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
-    if (c === '"') inStr = true; else if (c === '{') depth++; else if (c === '}' && --depth === 0) { end = i; break; }
+    if (c === '"') inStr = true; else if (c === open) depth++; else if (c === close && --depth === 0) { end = i; break; }
   }
   let body = end > 0 ? t.slice(a, end + 1) : t.slice(a);
   const tries = [(x) => x, (x) => x.replace(/,\s*([}\]])/g, '$1'),
@@ -586,8 +588,11 @@ DOĞRULUK: sadece iyi belgelenmiş bilgiler. Kesin bilmediğin sayıyı ASLA yaz
 Aşağıdaki ${parts[h].length} taslak sahneyi 9-11 sahneye GENİŞLET: her taslak sahneyi iki sahneye böl, araya insanların tepkisini, ayrıntıyı ve merak cümlelerini ekle. Her sahnenin line'ı 11-16 kelime, İngilizce, arkadaşına anlatır gibi. Yeni bilgi UYDURMA; emin olmadığın sayı yazma.${h === 0 ? ` İlk sahne "Number ${rank}." ile başlasın.` : ' Son sahne olayın adını söylesin: "And that\'s why it\'s called ..."'}
 TASLAK: ${JSON.stringify(parts[h].map((b) => ({ set: b.set, action: b.action, role: b.role, creature: b.creature, card: b.card, tone: b.tone, line: b.line })))}`,
           { type: 'object', properties: { beats: schema.properties.beats }, required: ['beats'] }, { maxTokens: 5000 });
-        const got = Array.isArray(ex?.beats) && ex.beats.length >= parts[h].length ? ex.beats : parts[h];
-        console.log(`    genişletme ${h + 1}/2: ${parts[h].length} -> ${got.length} sahne`);
+        // model bazen {beats}, bazen düz dizi, bazen başka bir anahtar döndürüyor: line içeren ilk diziyi bul
+        const findArr = (o, d = 0) => { if (!o || d > 3) return null; if (Array.isArray(o)) return o.some((x) => x && x.line) ? o : null; if (typeof o === 'object') for (const v of Object.values(o)) { const r = findArr(v, d + 1); if (r) return r; } return null; };
+        const arr = findArr(ex);
+        const got = arr && arr.length >= parts[h].length ? arr.filter((x) => x && x.line) : parts[h];
+        console.log(`    genişletme ${h + 1}/2: ${parts[h].length} -> ${got.length} sahne${arr ? '' : ' (cevap anlaşılamadı: ' + JSON.stringify(ex).slice(0, 160) + ')'}`);
         out.push(...got);
       }
       plan.beats = out;
