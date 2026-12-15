@@ -574,11 +574,19 @@ YAPI: 14-20 sahne, toplam 200-260 kelime (yaklaşık 1,5-2 dk). 1. sahne "Number
 GÖRSEL: her sahnenin action'ı cümlede anlatılanı birebir göstersin (ödül=announce/reward, yetiştirme=breed, salma=release, para=money, kaçış=run, insanlar hayvanı kovalıyorsa=chase, hayvanlar insanları kaçırıyorsa=flee, kalabalık=crowd, karar/şaşkınlık=think). Hayvan geçen sahnede creature doldur. Setler: ${TS.sets.join(', ')}. Yetkili=official, ordu=soldier, araştırmacı=scientist.
 DOĞRULUK: sadece iyi belgelenmiş bilgiler. Kesin bilmediğin sayıyı ASLA yazma (kartlarda da), yerine kelime kullan. Abartma yok. Şiddet/kan ayrıntısı yok; 13+ uygun.`;
   let plan, why = '';
+  const wc = (p) => (p?.beats || []).map((b) => b.line || '').join(' ').split(/\s+/).filter(Boolean).length;
   for (let i = 0; i < 3; i++) {
     plan = await nimJSON(prompt + (why ? `\n\nÖNCEKİ DENEME REDDEDİLDİ: ${why}` : ''), schema, { maxTokens: 6000 });
-    const words = (plan?.beats || []).map((b) => b.line || '').join(' ').split(/\s+/).filter(Boolean).length;
     if (!plan?.beats?.length || !plan.answer) { why = 'eksik alan'; continue; }
-    if (plan.beats.length < 14 || words < 200) { why = `ÇOK KISA: ${plan.beats.length} sahne / ${words} kelime yazdın. EN AZ 16 sahne ve 220-260 kelime yaz; her sahnenin cümlesi 13-18 kelime olsun. Hikâyeye ayrıntı ekle (insanların tepkisi, ikinci deneme, sonucun nasıl fark edildiği), ama uydurma bilgi ekleme.`; continue; }
+    // model kısa yazmaya meyilli: taslağı ayrı bir çağrıda genişlet (her sahneyi ikiye böl, ayrıntı ekle)
+    for (let e = 0; e < 2 && (plan.beats.length < 15 || wc(plan) < 200); e++) {
+      const ex = await nimJSON(`Aşağıdaki sahne listesini GENİŞLET. Her sahneyi iki ardışık sahneye böl ve ayrıntı ekle (insanların tepkisi, ikinci deneme, sonucun nasıl fark edildiği). Hedef: 18-22 sahne, toplam 230-270 kelime, her sahnenin line'ı 11-16 kelime, İngilizce. Olay: ${plan.answer} (${plan.year}). Yeni bilgi UYDURMA; sadece kesin bilinenleri kullan, emin olmadığın sayı yazma. İlk sahne "Number ${rank}." ile başlasın, son sahne olayın adını söylesin. set/action/role/creature/card/tone alanlarını sahneye uygun doldur.
+MEVCUT SAHNELER:
+${JSON.stringify(plan.beats.map((b) => ({ set: b.set, action: b.action, role: b.role, creature: b.creature, card: b.card, tone: b.tone, line: b.line })))}`,
+        { type: 'object', properties: { beats: schema.properties.beats }, required: ['beats'] }, { maxTokens: 7000 });
+      if (Array.isArray(ex?.beats) && ex.beats.length > plan.beats.length) plan.beats = ex.beats;
+    }
+    if (wc(plan) < 150) { why = `çok kısa (${wc(plan)} kelime)`; continue; }
     const chk = await nimJSON(`Şu tarihî olay hakkında verilen bilgiler DOĞRU mu? Olay: "${plan.answer}" (${plan.year}, ${plan.place || ''}).
 ${[...(plan.facts || []), ...plan.beats.map((b) => b.line), ...plan.beats.filter((b) => b.card).map((b) => `Ekranda büyük yazı: "${b.card}"`)].map((f, k) => `${k + 1}. ${f}`).join('\n')}
 Her maddeyi SIKI kontrol et: sayılar, yıllar, yerler ve abartılar. Kesin bilinmeyen ya da abartılmış sayı varsa YANLIŞ say. Yanlış ya da şüpheli olanları listele. Hepsi doğruysa wrong boş olsun.`,
