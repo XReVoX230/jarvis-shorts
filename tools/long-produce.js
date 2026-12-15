@@ -34,7 +34,12 @@ if (cmd === 'fix') {
   const touched = new Set((arg || '').split(',').map((x) => x.trim()).filter(Boolean).map(Number));
   for (const f of fixes) {
     const re = new RegExp(f.find, 'gi');
-    sc.segments.forEach((seg, i) => { if (f.seg != null && f.seg !== i) return; for (const b of seg.beats) for (const k of ['line', 'card']) if (b[k] && re.test(b[k])) { b[k] = b[k].replace(re, f.replace); touched.add(i); console.log(`  bölüm ${i}: ${b[k]}`); } });
+    sc.segments.forEach((seg, i) => { if (f.seg != null && f.seg !== i) return; for (const b of seg.beats) {
+      let hit = false;
+      for (const k of ['line', 'card']) if (b[k] && (re.lastIndex = 0, re.test(b[k]))) { re.lastIndex = 0; b[k] = b[k].replace(re, f.replace); hit = true; }
+      if (hit && f.set) Object.assign(b, f.set); // sahneyi de değiştir (set/action/creature/role/card)
+      if (hit) { touched.add(i); console.log(`  bölüm ${i}: [${b.set}/${b.action}${b.card ? ' «' + b.card + '»' : ''}] ${b.line}`); }
+    } });
   }
   if (!touched.size) throw new Error('Düzeltilecek bir şey bulunamadı (ci/long_fix.json)');
   fs.writeFileSync(SCRIPT, JSON.stringify(sc, null, 1));

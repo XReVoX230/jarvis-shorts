@@ -2,6 +2,9 @@
   "lb-long-01": [
     { "seg": 3, "find": "Major[A-Z. ]*Wynne", "replace": "An army major" },
     { "seg": 3, "find": "An army major tried", "replace": "The major tried" },
-    { "seg": 3, "find": "\\bWynne\\b", "replace": "the major" }
+    { "seg": 3, "find": "\\bWynne\\b", "replace": "the major" },
+    { "seg": 0, "find": "^5 Brilliant Plans That Backfired Horribly\\.\\.\\. and every single one made the problem worse\\.$",
+      "replace": "In 1932, an army with machine guns went to war against birds... and lost. And that's not even the strangest plan here.",
+      "set": { "set": "farm", "action": "chase", "role": "soldier", "creature": "bird", "card": "1932", "tone": "mystery" } }
   ]
 }

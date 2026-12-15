@@ -655,10 +655,13 @@ export async function longWrap(ch, { title, answers }) {
     thumb: { type: 'string', description: 'Kapak görseli yazısı: 2-4 kelime, büyük harf, merak uyandıran (örn. "IT BACKFIRED")' },
     tags: { type: 'array', items: { type: 'string' } } }, required: ['intro', 'outro', 'description', 'thumb', 'tags'] };
   for (let i = 0; i < 3; i++) {
-    const r = await nimJSON(`"${ch.name}" kanalının uzun videosu: "${title}". İçindeki gerçek olaylar: ${answers.join(', ')}. İngilizce açılış (intro, 3-4 cümle) ve kapanış (outro, 2-3 cümle) cümleleri yaz. Ton: merak uyandıran, eğlenceli, arkadaşça. Abartı ve uydurma bilgi yok. JSON alanlarının hepsini doldur.`, schema, { maxTokens: 2000 });
+    const r = await nimJSON(`"${ch.name}" kanalının uzun videosu: "${title}". İçindeki gerçek olaylar: ${answers.join(', ')}. İngilizce açılış (intro, 3-4 cümle) ve kapanış (outro, 2-3 cümle) cümleleri yaz.
+AÇILIŞ KANCASI: İlk cümle videonun başlığını OKUMAZ, selam vermez, "in this video" demez. Listedeki EN TUHAF ve somut bir anı (yıl + ne oldu) merak boşluğu bırakarak anlatır, sonucu tam vermez ya da çarpıcı sonucu söyleyip "nasıl?" sorusunu açık bırakır. İkinci cümle: "and that's not even the strangest one" gibi listeye çeker. Abartı ve uydurma bilgi yok, sadece kesin bilinenler.
+thumb: başlığı TEKRARLAMAYAN 2-3 kelimelik kapak yazısı (başlık merakı açar, kapak sonucu ima eder; örn. "THE BIRDS WON").
+Ton: merak uyandıran, eğlenceli, arkadaşça. JSON alanlarının hepsini doldur.`, schema, { maxTokens: 2000 });
     if (Array.isArray(r?.intro) && r.intro.length && Array.isArray(r?.outro) && r.outro.length) return r;
   }
-  return { intro: [`${title}... and every single one made the problem worse.`, 'Some of these sound made up. They are not.', 'Stick around for number one, because it gave the whole idea its name.'],
+  return { intro: [`These ${answers.length} plans were supposed to fix a problem... and every single one made it worse.`, 'Some of these sound made up. They are not.', 'Stick around for number one, because it gave the whole idea its name.'],
     outro: ['So, which one was the craziest? Tell me in the comments.', 'And subscribe, because there are a lot more true stories like these.'],
     description: `${title}. ${answers.join(', ')}. #truestories #history #didyouknow`, thumb: 'IT BACKFIRED', tags: ['true stories', 'history', ...answers] };
 }
