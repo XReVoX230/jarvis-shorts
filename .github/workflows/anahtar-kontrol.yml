@@ -18,6 +18,6 @@ jobs:
           console.log("düzeltilen benzer harf sayısı:", [...raw].filter((c) => HG[c]).length);
           console.log("uzunluk:", k.length, "| baş:", JSON.stringify(k.slice(0, 6)), "| boşluk/satır sonu var mı:", /\s/.test(k));
           [...k].forEach((c, i) => { const n = c.codePointAt(0); if (n > 126 || n < 33) console.log("geçersiz karakter:", (i + 1) + ". sıra, kod", n, "(U+" + n.toString(16).toUpperCase().padStart(4, "0") + ")"); });
-          fetch("https://integrate.api.nvidia.com/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + k.trim(), "Content-Type": "application/json" }, body: JSON.stringify({ model: "meta/llama-3.1-8b-instruct", messages: [{ role: "user", content: "Say OK" }], max_tokens: 5 }) })
-            .then((r) => console.log("NVIDIA cevabı:", r.status)).catch((e) => console.log("istek hatası:", e.message));
+          fetch("https://integrate.api.nvidia.com/v1/chat/completions", { method: "POST", headers: { Authorization: "Bearer " + k.trim(), "Content-Type": "application/json" }, body: JSON.stringify({ model: "nvidia/nemotron-3.5-super-vl-120b-a12b", messages: [{ role: "user", content: "Say OK" }], max_tokens: 5 }) })
+            .then(async (r) => console.log("NVIDIA cevabı:", r.status, r.status === 200 ? "ANAHTAR GEÇERLİ" : (await r.text()).slice(0, 160))).catch((e) => console.log("istek hatası:", e.message));
           '
