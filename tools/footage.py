@@ -23,7 +23,7 @@ from tools.video.clip_search import ClipSearch  # noqa: E402
 WORK = Path(out_mp4).parent / "footage_work"
 WORK.mkdir(parents=True, exist_ok=True)
 CORPUS = WORK / "corpus"
-SOURCES = [s for s in ["archive_org", "wikimedia", "loc", "nasa", "openverse"]]
+SOURCES = ["archive_org", "wikimedia", "nasa", "openverse"]  # loc (Library of Congress) sık zaman aşımına düşüyor
 W, H, FPS = 1920, 1080, 30
 
 # Sadece serbest lisanslar: kamu malı, CC0, CC BY, CC BY-SA, NASA, LoC "no known restrictions"

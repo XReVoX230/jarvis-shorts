@@ -109,7 +109,7 @@ jobs:
           git clone -q https://github.com/OpenMontageInc/OpenMontage /tmp/om
           git -C /tmp/om checkout -q 5e978c76d30dd8f209f27ef332be02099ec2807e
           pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch
-          pip install --quiet transformers pyyaml pydantic jsonschema python-dotenv requests
+          pip install --quiet transformers pyyaml pydantic jsonschema python-dotenv requests opencv-python-headless beautifulsoup4 filelock
           echo "OM_DIR=/tmp/om" >> "$GITHUB_ENV"
       - name: CLIP modeli önbellekten al
         if: needs.senaryo.outputs.style == 'footage'
