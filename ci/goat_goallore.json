@@ -1,0 +1,22 @@
+{
+ "sets": [
+  [
+   "ucl",
+   "ballon",
+   "wc",
+   "shoe"
+  ],
+  [
+   "cwc",
+   "uclscorer",
+   "wcball",
+   "laliga"
+  ],
+  [
+   "uclscorer",
+   "intl",
+   "clasico",
+   "leagues"
+  ]
+ ]
+}
