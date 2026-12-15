@@ -1,0 +1,48 @@
+[
+  {
+    "id": "teknoloji",
+    "name": "Tekno Hızlı",
+    "color": "#ff3b30",
+    "pipeline": "claude",
+    "format": "short",
+    "language": "tr",
+    "topic": "Kısa, şaşırtıcı teknoloji bilgileri. Her video tek bir bilgi, ilk 2 saniyede merak uyandıran kanca.",
+    "style": "Enerjik, samimi, genç dili. Emoji yok.",
+    "privacy": "public"
+  },
+  {
+    "id": "tarih",
+    "name": "Tarihin Sırları",
+    "color": "#ff9f0a",
+    "pipeline": "claude",
+    "format": "long",
+    "language": "tr",
+    "minutes": 6,
+    "topic": "Az bilinen tarihi olaylar ve gizemler, belgesel tadında anlatım.",
+    "style": "Ağır, gizemli, sinematik anlatıcı.",
+    "privacy": "public"
+  },
+  {
+    "id": "doga",
+    "name": "Doğa Anları",
+    "color": "#30d158",
+    "pipeline": "gemini",
+    "format": "short",
+    "language": "tr",
+    "topic": "Nefes kesen doğa ve hayvan sahneleri, tek sahnelik sinematik klipler.",
+    "style": "Belgesel, yavaş çekim, doğal ışık.",
+    "privacy": "public"
+  },
+  {
+    "id": "arsiv",
+    "name": "Arşiv Kanalı",
+    "color": "#0a84ff",
+    "pipeline": "upload",
+    "format": "long",
+    "language": "tr",
+    "topic": "Hazır videolar. Sadece başlık/açıklama yazılıp paylaşılır.",
+    "style": "Sade ve bilgilendirici.",
+    "privacy": "public",
+    "source": "pc"
+  }
+]

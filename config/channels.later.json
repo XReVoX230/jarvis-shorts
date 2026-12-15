@@ -1,0 +1,36 @@
+[
+  {
+    "id": "hooplore",
+    "name": "Hoop Lore",
+    "color": "#ff6d00",
+    "pipeline": "claude",
+    "visuals": "photo",
+    "format": "short",
+    "language": "en",
+    "perDay": 1,
+    "edgeVoice": "en-US-AndrewMultilingualNeural",
+    "topic": "Unbelievable but true basketball stories: record games, insane stats, underdog careers, strange rules and historic moments, told as a short story with numbers.",
+    "style": "Hype but clear storyteller, like a friend breaking down a crazy stat. Simple English, short sentences, no emojis.",
+    "instructions": "VIRAL RULES: 1) First sentence = the most surprising fact or a question. No greeting, no intro, no channel name. 2) 20-35 seconds total, every scene 2-4 seconds, no dead moments. 3) Every scene has short, big on_screen_text (max 5 words) for muted viewers. 4) Last line loops back to the first line or reveals the answer at the very end. 5) End with ONE easy question for comments. 6) Title 40-60 characters, curiosity gap, honest, no clickbait lies. 7) Keep the same format; vary the player, team and era. 8) Description: 1-2 short sentences + max 3 hashtags.\nCHANNEL HOOK: Open with a line like 'He scored 100 points in one game. Nobody believed it.' Only use verified records and numbers; if unsure, pick another story. Visuals: stat cards, court diagrams, scoreboards, shot charts, silhouettes. Never use game footage, player photos, realistic player faces, team or league logos.",
+    "localVoice": "am_adam"
+  },
+  {
+    "id": "3secondfan",
+    "name": "3 Second Fan",
+    "color": "#00b0ff",
+    "pipeline": "claude",
+    "visuals": "photo",
+    "format": "short",
+    "language": "en",
+    "perDay": 1,
+    "edgeVoice": "en-US-BrianMultilingualNeural",
+    "topic": "Football and basketball trivia: guess the record, who did it first, true or false, which number is right. One question or a quick 3-question round per video.",
+    "style": "Playful quiz host challenging the viewer. Simple English, short sentences, no emojis.",
+    "instructions": "VIRAL RULES: 1) First sentence = the challenge itself (e.g. 'Only real fans get this in 3 seconds.'). No greeting, no intro, no channel name. 2) 20-35 seconds total, every scene 2-4 seconds, no dead moments. 3) Every scene has short, big on_screen_text: the question and the options (A/B/C) must be readable on screen. 4) Give a 3-second countdown scene, then reveal the answer at the very end. 5) End with ONE easy question like 'How many did you get? Comment your score.' 6) Title 40-60 characters, curiosity gap, honest. 7) Keep the same quiz format; alternate football and basketball. 8) Description: 1-2 short sentences + max 3 hashtags.\nCHANNEL HOOK: Answers must be 100% verifiable; if unsure, choose another question. Visuals: bold quiz cards, countdown numbers, option boxes, checkmark reveal. Never use player photos, realistic faces, club crests or league logos.",
+    "localVoice": "am_puck",
+    "formats": [
+      "arcade"
+    ],
+    "quizTopic": "football and basketball: awards, records, champions, famous players by club, country or achievement"
+  }
+]

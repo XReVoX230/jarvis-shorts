@@ -1,0 +1,33 @@
+name: Oy topla
+
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: yt-dlp
+        run: pip install --quiet yt-dlp
+      - name: Oyları kaydet
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: node tools/collect-votes.js
+      - name: Kaydet
+        run: |
+          git config user.name "JARVIS"
+          git config user.email "jarvis@users.noreply.github.com"
+          git add ci/votes.json
+          git diff --cached --quiet && exit 0
+          git commit -m "oy kaydı"
+          git push || (git pull --rebase origin main && git push)

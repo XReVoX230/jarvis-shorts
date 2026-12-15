@@ -1,0 +1,114 @@
+[
+  {
+    "id": "lorebyte",
+    "name": "Lorebyte",
+    "color": "#7c4dff",
+    "pipeline": "claude",
+    "visuals": "photo",
+    "format": "short",
+    "language": "en",
+    "perDay": 1,
+    "edgeVoice": "en-US-AndrewMultilingualNeural",
+    "topic": "Hidden details, easter eggs, cut content and surprising true stories behind famous video games and game development history. One secret per video.",
+    "style": "Fast, curious, slightly mysterious narrator talking to a gamer friend. Simple English, short sentences, no emojis.",
+    "instructions": "VIRAL RULES: 1) First sentence = the most surprising fact or a question. No greeting, no intro, no channel name. 2) 20-35 seconds total, every scene 2-4 seconds, no dead moments. 3) Every scene has short, big on_screen_text (max 5 words) for muted viewers. 4) Last line loops back to the first line or reveals the answer at the very end. 5) End with ONE easy question for comments. 6) Title 40-60 characters, curiosity gap, honest, no clickbait lies. 7) Keep the same format; vary the game and the secret. 8) Description: 1-2 short sentences + max 3 hashtags.\nCHANNEL HOOK: Open with a line like 'This game hid a secret for 12 years...' Only use facts that are well documented; never invent dates, numbers or developer quotes. Visuals: stylized pixel-art or neon infographic scenes, controller icons, maps, timelines. Never draw real game characters, logos or screenshots; describe them in words only.",
+    "handle": "@lorebytesecrets",
+    "localVoice": "am_michael",
+    "formats": [
+      "horror3d",
+      "horror1",
+      "truestory"
+    ],
+    "series": {
+      "title": "PIXEL QUEST",
+      "hero": "KAI",
+      "heroDesc": "a brave but clumsy farm boy with a red cape and a wooden sword",
+      "world": "A cozy 8-bit fantasy kingdom with villages, forests, dungeons and an ancient secret sleeping under the castle."
+    },
+    "storyStyle": "pixel",
+    "host": "hero",
+    "storyLabel": "GAME SECRET",
+    "horror": {
+      "title": "3:17 AM",
+      "hero": "Alex",
+      "heroDesc": "a 16-year-old home alone for the weekend",
+      "premise": "Every night at 3:17 AM, Alex gets a message from an unknown number that knows exactly what is happening inside the house.",
+      "anthology": "NIGHT STORIES"
+    },
+    "horrorVoice": "am_michael",
+    "hashtags": {
+      "horror3d": [
+        "#horrorstory",
+        "#scarystories",
+        "#creepy",
+        "#chooseyourstory"
+      ],
+      "rpg": [
+        "#pixelart",
+        "#rpg",
+        "#chooseyourstory",
+        "#retrogaming"
+      ],
+      "horror1": [
+        "#storytime",
+        "#shortstory",
+        "#mystery"
+      ],
+      "truestory": [
+        "#history",
+        "#truestory",
+        "#didyouknow"
+      ]
+    },
+    "youtubeId": "UCDfw7U8nDbZovrFu_5SfF7g"
+  },
+  {
+    "id": "goallore",
+    "name": "Goal Lore",
+    "color": "#00c853",
+    "pipeline": "claude",
+    "visuals": "photo",
+    "format": "short",
+    "language": "en",
+    "perDay": 1,
+    "edgeVoice": "en-US-AndrewMultilingualNeural",
+    "topic": "Crazy but true football (soccer) stories: unbelievable records, strange transfers, forgotten legends, wild match moments, told as a short story with stats.",
+    "style": "Energetic storyteller, like a friend telling a legendary football story. Simple English, short sentences, no emojis.",
+    "instructions": "VIRAL RULES: 1) First sentence = the most surprising fact or a question. No greeting, no intro, no channel name. 2) 20-35 seconds total, every scene 2-4 seconds, no dead moments. 3) Every scene has short, big on_screen_text (max 5 words) for muted viewers. 4) Last line loops back to the first line or reveals the answer at the very end. 5) End with ONE easy question for comments. 6) Title 40-60 characters, curiosity gap, honest, no clickbait lies. 7) Keep the same format; vary the player, club and era. 8) Description: 1-2 short sentences + max 3 hashtags.\nCHANNEL HOOK: Open with a line like 'This goalkeeper scored more goals than most strikers.' Only use verified records and numbers; if unsure, pick another story. Visuals: stat cards, pitch diagrams, scoreboards, timelines, silhouettes. Never use match footage, player photos, realistic player faces, club crests or league logos.",
+    "handle": "@goalloretales",
+    "localVoice": "bm_george",
+    "formats": [
+      "goat",
+      "arcade",
+      "story",
+      "goat",
+      "arcade",
+      "story"
+    ],
+    "quizTopic": "football: Ballon d'Or, World Cup, Champions League, Premier League records, famous transfers, legendary players by club or country",
+    "storyStyle": "3d",
+    "host": "footballer",
+    "storyLabel": "TRUE STORY",
+    "hashtags": {
+      "arcade": [
+        "#footballquiz",
+        "#football",
+        "#soccer",
+        "#quiz"
+      ],
+      "story": [
+        "#football",
+        "#soccer",
+        "#footballstory",
+        "#footballfacts"
+      ],
+      "goat": [
+        "#messi",
+        "#ronaldo",
+        "#goat"
+      ]
+    },
+    "youtubeId": "UCs-NFcnGbawbMN-f7rW8QHA",
+    "goatVoice": "am_puck"
+  }
+]

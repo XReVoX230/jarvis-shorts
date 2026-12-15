@@ -1,0 +1,38 @@
+{
+ "title": "3:17 AM",
+ "hero": "Alex",
+ "heroDesc": "a 16-year-old home alone for the weekend",
+ "premise": "Every night at 3:17 AM, Alex gets a message from an unknown number that knows exactly what is happening inside the house.",
+ "episodes": [
+  {
+   "n": 1,
+   "date": "2026-12-13",
+   "title": "3:17 AM - Part 1 #Shorts",
+   "summary": "Alex, 16 yaşında evde tek başına kaldığı gecede 3:17'de bilinmeyen bir numaradan mesaj almaya başlar. Koridorda karanlık bir silueti görüp ışıkların gittiği an, omzunun arkasında nefes duyar.",
+   "choice": {
+    "a": "Run outside",
+    "b": "Stay hidden"
+   },
+   "picked": "A",
+   "pickedBy": "yorum (elle: \"run\")"
+  },
+  {
+   "n": 2,
+   "date": "2026-12-15",
+   "at": 1797319376572,
+   "title": "Episode 2: The Cold Street #Shorts",
+   "summary": "Alex, 'Run outside' seçtiği için evden çıktı ve soğuk gecede yürüyordu. Telefonundan gelen tehditkar mesajlar ve ev penceresindeki siluet, korkusunu zirveye taşıdı.",
+   "choice": {
+    "a": "Go back inside",
+    "b": "Run to the forest"
+   }
+  }
+ ],
+ "oneshots": [
+  {
+   "date": "2026-12-14",
+   "title": "I heard breathing from behind my door#Shorts",
+   "genre": "korku / gerilim"
+  }
+ ]
+}

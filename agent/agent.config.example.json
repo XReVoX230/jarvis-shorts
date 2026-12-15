@@ -1,0 +1,17 @@
+{
+  "server": "https://senin-sunucun.example.com",
+  "token": ".env içindeki AGENT_TOKEN ile aynı",
+  "name": "Ev Bilgisayarı",
+  "pollSeconds": 10,
+  "channels": {
+    "arsiv": {
+      "folder": "C:/Users/KULLANICI/Videos/arsiv-kanali",
+      "doneFolder": "C:/Users/KULLANICI/Videos/arsiv-kanali/paylasildi"
+    },
+    "ornek-kendi-programim": {
+      "command": "python uret.py",
+      "cwd": "C:/Users/KULLANICI/projeler/video-uretici",
+      "outputFolder": "C:/Users/KULLANICI/projeler/video-uretici/cikti"
+    }
+  }
+}

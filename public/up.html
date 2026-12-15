@@ -1,0 +1,26 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JARVIS dosya yükleme</title>
+<style>body{font:16px system-ui;background:#120a24;color:#fbf1ff;padding:24px}#out{margin-top:16px;word-break:break-all;white-space:pre-wrap}</style></head>
+<body><h1>JARVIS · dosya yükleme</h1>
+<p>Parametreler: ?t=TOKEN&amp;name=dosya.mp4&amp;total=PARÇA_SAYISI. Her seçimde sıradaki parça gönderilir (parçalar sırayla seçilmeli).</p>
+<input type="file" id="f">
+<div id="out">Hazır · sıradaki parça: 0</div>
+<script>
+const q = new URLSearchParams(location.search), out = document.getElementById('out'), inp = document.getElementById('f');
+const tok = q.get('t') || '', name = (q.get('name') || 'video.mp4').replace(/[^\w.-]/g, '_'), total = Number(q.get('total') || 1);
+let next = 0;
+inp.addEventListener('change', async () => {
+  const file = inp.files[0]; if (!file) return;
+  const part = next;
+  out.textContent = `Parça ${part + 1}/${total} gönderiliyor (${Math.round(file.size / 1e3)} KB)…`;
+  try {
+    const url = '/api/worker/file?name=' + encodeURIComponent(name) + (total > 1 ? `&part=${part}&total=${total}` : '');
+    const r = await fetch(url, { method: 'PUT', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/octet-stream' }, body: file });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.error || r.status);
+    next++;
+    out.textContent = j.url ? 'TAMAM\n' + j.url : `Parça ${part + 1}/${total} tamam · sıradaki parça: ${next}`;
+    if (j.url) out.dataset.url = j.url;
+  } catch (e) { out.textContent = 'HATA: ' + e.message + ` · sıradaki parça hâlâ: ${next}`; }
+  inp.value = '';
+});
+</script></body></html>

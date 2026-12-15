@@ -1,0 +1,6 @@
+node_modules
+data
+.env
+agent/agent.config.json
+__pycache__/
+out/

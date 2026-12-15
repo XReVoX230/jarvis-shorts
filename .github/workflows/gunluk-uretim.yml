@@ -1,0 +1,122 @@
+name: Günlük video üretimi
+
+on:
+  schedule:
+    - cron: '23 5 * * *'   # her gün 08:23 (Türkiye saati)
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'Sadece bu kanal (boş = hepsi). Örn: lorebyte'
+        required: false
+        default: ''
+      adet:
+        description: 'Kanal başına kaç video (stok için, en fazla 5)'
+        required: false
+        default: '1'
+      format:
+        description: 'Format zorla: story, arcade (piksel quiz), rpg (piksel dizi) horror3d (3D gerilim dizisi) ya da horror1 (tek bölümlük hikâye), truestory (gerçek olay), goat (Messi vs Ronaldo). Boş = sıradaki'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gunluk-uretim
+  cancel-in-progress: false
+
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      TZ: Europe/Istanbul
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: ffmpeg, font ve edge-tts kur
+        id: temel
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install --quiet edge-tts numpy scipy pillow yt-dlp
+
+      - name: Kokoro ses modelini önbellekten al
+        uses: actions/cache@v4
+        with:
+          path: ~/kokoro
+          key: kokoro-v1.0
+
+      - name: Kokoro sesini kur (doğal, çevrimdışı)
+        id: kokoro
+        continue-on-error: true
+        run: |
+          pip install --quiet kokoro-onnx
+          mkdir -p ~/kokoro && cd ~/kokoro
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -s kokoro-v1.0.onnx ] || curl -sSfL -o kokoro-v1.0.onnx "$base/kokoro-v1.0.onnx"
+          [ -s voices-v1.0.bin ] || curl -sSfL -o voices-v1.0.bin "$base/voices-v1.0.bin"
+          echo "KOKORO_DIR=$HOME/kokoro" >> "$GITHUB_ENV"
+          echo "This goalkeeper scored one hundred and thirty one goals." | python3 "$GITHUB_WORKSPACE/server/tools/local_tts.py" kokoro /tmp/k.wav bm_george
+          ls -la /tmp/k.wav
+          echo "TTS_ENGINE=kokoro" >> "$GITHUB_ENV"
+
+      - name: Paketleri kur
+        id: paket
+        run: |
+          npm ci --omit=dev --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+
+      - name: Oyları ve yorumları say
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: node tools/collect-votes.js
+
+      - name: Videoları üret
+        id: uret
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          COUNT: ${{ inputs.adet }}
+          JARVIS_MODEL: ${{ vars.JARVIS_MODEL }}
+          SCRIPT_MODEL: ${{ vars.SCRIPT_MODEL }}
+        run: node tools/ci-produce.js "${{ inputs.channel }}" "${{ inputs.format }}"
+
+      - name: Videoları indirilebilir yap
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videolar-${{ github.run_number }}
+          path: out/*.*
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Başlık geçmişini kaydet
+        if: always()
+        run: |
+          git config user.name "JARVIS"
+          git config user.email "jarvis@users.noreply.github.com"
+          git add ci/ || true
+          git diff --cached --quiet || (git commit -m "Başlık geçmişi güncellendi [skip ci]" && (git push || (git pull --rebase origin main && git push)))
+
+      - name: Hata bildirimi
+        if: failure()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          ADIMLAR: "temel=${{ steps.temel.outcome }} kokoro=${{ steps.kokoro.outcome }} paket=${{ steps.paket.outcome }} uret=${{ steps.uret.outcome }}"
+        run: |
+          [ -z "$NTFY_TOPIC" ] && exit 0
+          curl -s -H "Title: JARVIS · Günlük üretim çöktü" -H "Priority: 5" -H "Tags: warning" -H "Click: $RUN_URL" \
+            -d "Adımlar: $ADIMLAR. Ayrıntı için dokun." "https://ntfy.sh/$NTFY_TOPIC"
