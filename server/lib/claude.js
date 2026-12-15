@@ -560,10 +560,11 @@ Her maddeyi SIKI kontrol et: sayılar (kaç fotoğraf, kaç kişi, kaç para, ka
 export async function longSegment(ch, { topic, rank, total, series = 'TRUE STORIES' }) {
   // 1) Anlatım DÜZ METİN olarak yazılır (model JSON'da kısa kesiyor, düz metinde uzunluğa uyuyor)
   const wc = (t) => String(t).split(/\s+/).filter(Boolean).length;
+  const NAME = topic.split('(')[0].split(':')[0].trim(), SAY = NAME.replace(/^The\s/, 'the ');
   const base = `"${ch.name}" YouTube kanalının uzun (yatay) ${series} derleme videosu için ${total} hikâyeden ${rank}. sıradakinin anlatımını yaz. Dil: İngilizce.
 KONU (değiştirme): ${topic}
 UZUNLUK: 230-270 kelime (yaklaşık 2 dakika). Her satıra TEK cümle yaz, 10-18 kelime. 18-24 satır.
-YAPI: İlk cümle "Number ${rank}." ile başlasın ve sorunla açsın. Sonra: sorun -> denenen çözüm -> işe yarıyor gibi görünmesi -> insanların tepkisi -> beklenmedik dönüş -> sonuç -> mekanizma. Son cümle: "And that's why it's called <olayın adı>."
+YAPI: İlk cümle "Number ${rank}." ile başlasın ve sorunla açsın. Sonra: sorun -> denenen çözüm -> işe yarıyor gibi görünmesi -> insanların tepkisi -> beklenmedik dönüş -> sonuç -> mekanizma. Son cümle AYNEN: "And that's why it's called ${SAY}." Sadece bu olayı anlat; başka bir olaydan (örneğin benzer bir etkiden) bahsetme.
 TON: arkadaşına inanılmaz bir gerçek hikâye anlatır gibi; merak uyandıran, eğlenceli. '...' ile merak duraklamaları kullan.
 DOĞRULUK: sadece iyi belgelenmiş bilgiler. Kesin bilmediğin sayıyı ASLA yazma, yerine "thousands", "a lot" gibi kelime kullan. Abartma yok. Şiddet/kan ayrıntısı yok.
 SADECE anlatım satırlarını yaz: başlık, numara, açıklama, tırnak YOK.`;
@@ -572,7 +573,7 @@ SADECE anlatım satırlarını yaz: başlık, numara, açıklama, tırnak YOK.`;
     // model ~150 kelimede duruyor: anlatımı iki yarıda yazdır (1: sorun+çözüm+tepki, 2: dönüş+sonuç+ad)
     const fix = why ? `\n\nÖNCEKİ DENEME REDDEDİLDİ: ${why}` : '';
     const p1 = await nim(base + `\n\nŞİMDİ SADECE İLK YARIYI yaz (130-150 kelime, 10-12 satır): "Number ${rank}." ile başla; sorun, denenen çözüm, çözümün ilk başta işe yaraması ve insanların tepkisi. Dönüşü ve olayın adını HENÜZ söyleme; son satır merak bıraksın ("But then...").` + fix, { maxTokens: 2000, temperature: 0.7 });
-    const p2 = await nim(base + `\n\nİLK YARI ŞÖYLEYDİ:\n${String(p1).trim()}\n\nŞİMDİ SADECE İKİNCİ YARIYI yaz (120-140 kelime, 9-11 satır), ilk yarıyı TEKRARLAMA: beklenmedik dönüş, işler nasıl kötüye gitti, sonuç ve bunun nasıl fark edildiği, mekanizmanın tek cümlelik açıklaması. Son satır: "And that's why it's called <olayın adı>."` + fix, { maxTokens: 2000, temperature: 0.7 });
+    const p2 = await nim(base + `\n\nİLK YARI ŞÖYLEYDİ:\n${String(p1).trim()}\n\nŞİMDİ SADECE İKİNCİ YARIYI yaz (120-140 kelime, 9-11 satır), ilk yarıyı TEKRARLAMA: beklenmedik dönüş, işler nasıl kötüye gitti, sonuç ve bunun nasıl fark edildiği, mekanizmanın tek cümlelik açıklaması. Son satır AYNEN: "And that's why it's called ${SAY}."` + fix, { maxTokens: 2000, temperature: 0.7 });
     const txt = `${p1}\n${p2}`;
     lines = String(txt).replace(/```[a-z]*/g, '').split(/\n+/).map((l) => l.replace(/^\s*(?:\d+[.)]|[-*•])\s+/, '').replace(/^["']|["']$/g, '').trim())
       .filter((l) => l && wc(l) >= 3 && !/^(here|sure|narration|title)\b/i.test(l))
@@ -600,7 +601,10 @@ ${lines.map((l, k) => `${k + 1}. ${l}`).join('\n')}`, { maxTokens: 2500, tempera
       if (/^META$/i.test(f[0])) meta = { answer: f[1], year: f[2] || '', place: f[3] || '' };
       else if (/^\d+$/.test(f[0])) rows[Number(f[0]) - 1] = f;
     }
+    meta = { year: '', place: '', ...(meta || {}), answer: NAME };
     if (!meta?.answer) { const m = lines[lines.length - 1].match(/called\s+(?:the\s+)?(.+?)[.!]*$/i); meta = { answer: m ? (/^the\b/i.test(m[0].split('called ')[1]) ? 'The ' : '') + m[1] : topic.split('(')[0].trim(), year: '', place: '' }; }
+    if (!/called/i.test(lines[lines.length - 1])) lines.push(`And that's why it's called ${SAY}.`);
+    else lines[lines.length - 1] = lines[lines.length - 1].replace(/called\s+.+$/i, `called ${SAY}.`);
     // 3) bilgi kontrolü
     const chk = await nimJSON(`Şu tarihî olay hakkında verilen bilgiler DOĞRU mu? Olay: "${meta.answer}" (${meta.year}, ${meta.place}).
 ${[...lines, ...Object.values(rows).filter((f) => f[5] && f[5] !== '-').map((f) => `Ekranda büyük yazı: "${f[5]}"`)].map((f, k) => `${k + 1}. ${f}`).join('\n')}
