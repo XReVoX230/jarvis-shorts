@@ -101,13 +101,14 @@ ${s.beats.map((b, k) => `${k + 1}. ${b.line}`).join('\n')}`);
     beats.push({ ...b, audio, dur }); lines.push({ start: t, end: t + dur, text: b.line }); t += dur;
     if (b.kind === 'intro') introEnd = t;
   }
-  const footage = ep.style === 'footage';
-  const spec = footage ? { mode: 'doc', beats, om_dir: process.env.OM_DIR || '/tmp/om', max_clips: 80 }
-    : { mode: 'story', series: ep.series || 'TRUE STORIES', accent: ch.storyAccent || '#ffb02e', w: 1280, h: 720, fps: 30, ss: 1.25, beats };
+  let footage = ep.style === 'footage';
+  const story3d = { mode: 'story', series: ep.series || 'TRUE STORIES', accent: ch.storyAccent || '#ffb02e', w: 1280, h: 720, fps: 30, ss: 1.25, beats };
+  let spec = footage ? { mode: 'doc', beats, om_dir: process.env.OM_DIR || '/tmp/om', max_clips: 80, answer: seg.answer, year: seg.year, place: seg.place } : story3d;
   fs.writeFileSync(path.join(dir, 'spec.json'), JSON.stringify(spec));
   const rawV = path.join(dir, 'raw.mp4'), wav = path.join(dir, 'mix.wav');
   let r;
   if (footage) {
+    try { await (async () => {
     // arşiv görüntüsü (OpenMontage araçları) + üstüne kartlar
     const base = path.join(dir, 'base.mp4');
     r = spawnSync(process.env.PYTHON_BIN || 'python3', [path.join(ROOT, 'tools/footage.py'), path.join(dir, 'spec.json'), base, path.join(OUT, `seg_${i}_credits.json`)], { encoding: 'utf8', maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -126,7 +127,14 @@ ${s.beats.map((b, k) => `${k + 1}. ${b.line}`).join('\n')}`);
     fs.writeFileSync(path.join(dir, 'ov.ass'), `[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Card,Anton,110,&H004DE1FF,&H00FFFFFF,&H00101010,&HB4000000,0,0,0,0,100,100,2,0,3,10,0,8,60,60,70,1\nStyle: Year,Anton,60,&H00FFFFFF,&H00FFFFFF,&H00101010,&HB4000000,0,0,0,0,100,100,1,0,3,8,0,9,50,50,40,1\nStyle: Small,Anton,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,2,0,1,6,3,5,60,60,0,1\nStyle: Big,Anton,150,&H002EB0FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,2,0,1,10,5,5,60,60,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n${ev}`);
     const ff = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', base, '-vf', 'ass=ov.ass:fontsdir=.', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', rawV], { cwd: dir, encoding: 'utf8' });
     if (ff.status !== 0) throw new Error('kart katmanı: ' + ff.stderr.slice(-300));
-  } else {
+    })(); } catch (e) {
+      // uygun arşiv görüntüsü yoksa bu bölüm 3D ile yapılır (video yine de çıkar)
+      console.warn(`ARŞİV OLMADI, 3D'ye geçiliyor: ${String(e.message).slice(0, 300)}`);
+      footage = false; spec = story3d; fs.writeFileSync(path.join(dir, 'spec.json'), JSON.stringify(spec));
+      fs.rmSync(path.join(OUT, `seg_${i}_credits.json`), { force: true });
+    }
+  }
+  if (!footage) {
     r = spawnSync('node', [path.join(ROOT, 'tools/render3d.mjs'), path.join(dir, 'spec.json'), rawV], { encoding: 'utf8', maxBuffer: 1e8 });
     if (r.status !== 0) throw new Error('3D render: ' + (r.stderr || r.stdout || '').trim().split('\n').slice(-3).join(' | '));
     console.log(r.stdout.trim().split('\n').pop());

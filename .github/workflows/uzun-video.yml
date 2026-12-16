@@ -116,6 +116,8 @@ jobs:
         uses: actions/cache@v4
         with: { path: ~/.cache/huggingface, key: clip-vit-b32-v1 }
       - name: Bölüm ${{ matrix.i }} (ses + görüntü + altyazı)
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: node tools/long-produce.js seg ${{ matrix.i }}
       - uses: actions/upload-artifact@v4
         with:
