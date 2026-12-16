@@ -113,3 +113,130 @@ def box(name, loc, scale, rgb, bev=0.05, rough=0.6):
     for p in o.data.polygons: p.use_smooth = True
     o.data.materials.append(mat("M_" + name, rgb, rough))
     return o
+
+# ---------------- Rocketbox (MIT) ----------------
+import os
+RB = r"C:\Users\burak\Desktop\Claude\rocketbox"
+RB_ANIMS = ["m_cell_phone_talk_01", "m_cheer_01", "m_cheer_04", "m_crouch_gestic", "m_dancing_silly", "m_gestic_laugh_loud",
+            "m_gestic_presentation_right_01", "m_gestic_talk_excited_01", "m_gestic_talk_neutral_01", "m_gestic_thoughtful_01",
+            "m_idle_look_around_01", "m_idle_nervous_03", "m_walk_neutral", "m_work_mid"]
+
+def _fcs(a):
+    try: return [fc for l in a.layers for s in l.strips for cb in s.channelbags for fc in cb.fcurves]
+    except Exception: return list(a.fcurves)
+
+def _win():
+    win = bpy.context.window_manager.windows[0]; area = [a for a in win.screen.areas if a.type == 'VIEW_3D'][0]
+    return win, area
+
+def rb_load_anims():
+    win, area = _win()
+    for stem in RB_ANIMS:
+        if bpy.data.actions.get("RB_" + stem): continue
+        before = set(bpy.data.objects.keys()); bacts = set(bpy.data.actions.keys())
+        with bpy.context.temp_override(window=win, area=area):
+            bpy.ops.import_scene.fbx(filepath=os.path.join(RB, "animations", stem + ".fbx"))
+        for k in set(bpy.data.objects.keys()) - before: bpy.data.objects.remove(bpy.data.objects[k])
+        for k in set(bpy.data.actions.keys()) - bacts:
+            a = bpy.data.actions[k]
+            if sum(1 for c in _fcs(a) if c.data_path.startswith('pose.bones')) > 20:
+                a.name = "RB_" + stem; a.use_fake_user = True
+            else:
+                bpy.data.actions.remove(a)
+
+def _khaki(mt):
+    nt = mt.node_tree; p = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+    if not p: return
+    for l in list(nt.links):
+        if l.to_node == p and l.to_socket.name in ("Specular IOR Level", "Roughness", "Specular"): nt.links.remove(l)
+    p.inputs["Roughness"].default_value = 0.8; p.inputs["Specular IOR Level"].default_value = 0.25
+    lk = next((l for l in nt.links if l.to_node == p and l.to_socket.name == "Base Color"), None)
+    if not lk: return
+    src = lk.from_socket
+    sep = nt.nodes.new("ShaderNodeSeparateColor"); sep.mode = 'HSV'; nt.links.new(src, sep.inputs[0])
+    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.16; mr.inputs["From Max"].default_value = 0.30
+    mr.inputs["To Min"].default_value = 1.0; mr.inputs["To Max"].default_value = 0.0; nt.links.new(sep.outputs[1], mr.inputs["Value"])
+    tint = nt.nodes.new("ShaderNodeMix"); tint.data_type = 'RGBA'; tint.blend_type = 'MULTIPLY'; tint.inputs["Factor"].default_value = 1.0
+    val = nt.nodes.new("ShaderNodeCombineColor"); val.mode = 'RGB'
+    for i in range(3): nt.links.new(sep.outputs[2], val.inputs[i])
+    nt.links.new(val.outputs[0], tint.inputs[6]); tint.inputs[7].default_value = (0.62, 0.66, 0.36, 1)
+    gm = nt.nodes.new("ShaderNodeMath"); gm.operation = 'MULTIPLY'; gm.inputs[1].default_value = 1.0; nt.links.new(mr.outputs[0], gm.inputs[0])
+    mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = 'RGBA'; nt.links.new(gm.outputs[0], mix.inputs["Factor"])
+    nt.links.new(src, mix.inputs[6]); nt.links.new(tint.outputs[2], mix.inputs[7])
+    nt.links.new(mix.outputs[2], p.inputs["Base Color"])
+
+def rb_load_model(model):
+    key = "SRC_" + model
+    if bpy.data.objects.get(key + "_arm"): return bpy.data.objects[key + "_arm"]
+    win, area = _win(); d = os.path.join(RB, model); before = set(bpy.data.objects.keys())
+    with bpy.context.temp_override(window=win, area=area):
+        bpy.ops.import_scene.fbx(filepath=os.path.join(d, model + "_facial.fbx"))
+    new = [bpy.data.objects[k] for k in set(bpy.data.objects.keys()) - before]
+    arm = [o for o in new if o.type == 'ARMATURE'][0]; mesh = [o for o in new if o.type == 'MESH'][0]
+    for o in new:
+        if o not in (arm, mesh): bpy.data.objects.remove(o)
+    arm.name = key + "_arm"; mesh.name = key + "_mesh"
+    for im in bpy.data.images:
+        stem = os.path.splitext(os.path.basename(im.filepath.replace('\\', '/')))[0]
+        for ext in ('.jpg', '.png'):
+            pth = os.path.join(d, stem + ext)
+            if stem and os.path.exists(pth) and not im.filepath.startswith(d):
+                im.filepath = pth; im.reload()
+                if 'normal' in stem or 'specular' in stem: im.colorspace_settings.name = 'Non-Color'
+    # remove knife faces
+    for i, s in enumerate(mesh.material_slots):
+        if s.material and 'knife' in s.material.name.lower():
+            bm = bmesh.new(); bm.from_mesh(mesh.data)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index == i], context='FACES'); bm.to_mesh(mesh.data); bm.free()
+    for s in mesh.material_slots:
+        if s.material and not s.material.get("khaki"): _khaki(s.material); s.material["khaki"] = 1
+    arm.location = (0, 0, -200); arm.hide_render = True; mesh.hide_render = True
+    return arm
+
+EXPR = {
+    "neutral": {},
+    "surprised": {"AK_03_BrowInnerUp": 1.4, "AK_04_BrowOuterUpLeft": 1.4, "AK_05_BrowOuterUpRight": 1.4, "AK_21_EyeWideLeft": 1.3, "AK_22_EyeWideRight": 1.3, "AK_25_JawOpen": 0.75, "AK_32_MouthFunnel": 0.35},
+    "smile": {"AK_44_MouthSmileLeft": 1.4, "AK_45_MouthSmileRight": 1.4, "AK_07_CheekSquintLeft": 0.8, "AK_08_CheekSquintRight": 0.8, "AK_19_EyeSquintLeft": 0.4, "AK_20_EyeSquintRight": 0.4, "AK_25_JawOpen": 0.25, "AK_03_BrowInnerUp": 0.4},
+    "worried": {"AK_03_BrowInnerUp": 1.4, "AK_01_BrowDownLeft": 0.4, "AK_02_BrowDownRight": 0.4, "AK_30_MouthFrownLeft": 1.1, "AK_31_MouthFrownRight": 1.1, "AK_46_MouthStretchLeft": 0.5, "AK_47_MouthStretchRight": 0.5},
+    "proud": {"AK_44_MouthSmileLeft": 0.9, "AK_45_MouthSmileRight": 0.9, "AK_04_BrowOuterUpLeft": 0.6, "AK_05_BrowOuterUpRight": 0.6, "AK_19_EyeSquintLeft": 0.3, "AK_20_EyeSquintRight": 0.3},
+}
+
+def rb_soldier(name, loc, rot_z=0, action="m_idle_look_around_01", expr="neutral", model="Military_Male_02", offset=0, start=1, rep=60, f0=1, f1=1100):
+    src = rb_load_model(model); srcm = bpy.data.objects["SRC_" + model + "_mesh"]
+    root = bpy.data.objects.new(name + "_root", None); bpy.context.scene.collection.objects.link(root)
+    root.location = loc; root.rotation_euler = (0, 0, math.radians(rot_z))
+    a = src.copy(); a.name = name; a.parent = root; a.location = (0, 0, 0); a.hide_render = False; a.hide_viewport = False
+    bpy.context.scene.collection.objects.link(a)
+    m = srcm.copy(); m.data = srcm.data.copy(); m.name = name + "_m"; m.parent = a; m.hide_render = False; m.hide_viewport = False
+    bpy.context.scene.collection.objects.link(m)
+    for mod in m.modifiers:
+        if mod.type == 'ARMATURE': mod.object = a
+    act = bpy.data.actions["RB_" + action]
+    a.animation_data_create(); ad = a.animation_data; ad.action = None
+    for t in list(ad.nla_tracks): ad.nla_tracks.remove(t)
+    tr = ad.nla_tracks.new(); s = tr.strips.new(action, int(start), act)
+    fr = act.frame_range; s.action_frame_start = min(fr[0] + offset, fr[1] - 2); s.repeat = rep; s.extrapolation = 'HOLD'
+    kb = m.data.shape_keys.key_blocks
+    for k in kb:
+        k.slider_max = 2.0
+        if k.name != "Basis": k.value = 0
+    for n, v in EXPR.get(expr, {}).items(): kb[n].value = v
+    # blink every ~3s
+    import random
+    rr = random.Random(hash(name) & 0xffff); f = f0 + rr.randint(10, 60)
+    for side in ("AK_09_EyeBlinkLeft", "AK_10_EyeBlinkRight"):
+        kb[side].value = 0; kb[side].keyframe_insert("value", frame=f0)
+    while f < f1:
+        for side in ("AK_09_EyeBlinkLeft", "AK_10_EyeBlinkRight"):
+            kb[side].value = 0; kb[side].keyframe_insert("value", frame=f)
+            kb[side].value = 1; kb[side].keyframe_insert("value", frame=f + 3)
+            kb[side].value = 0; kb[side].keyframe_insert("value", frame=f + 6)
+        f += rr.randint(70, 110)
+    return a
+
+def set_expr(m, expr, frame, blend=4):
+    kb = m.data.shape_keys.key_blocks
+    names = set(EXPR[expr].keys()) | {n for e in EXPR.values() for n in e}
+    for n in names:
+        kb[n].keyframe_insert("value", frame=frame - blend)
+        kb[n].value = EXPR[expr].get(n, 0); kb[n].keyframe_insert("value", frame=frame)
