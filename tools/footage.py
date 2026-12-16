@@ -51,7 +51,7 @@ for b in beats:
     for q in (b.get("q") or [])[:2]:
         q = q.strip()
         if q and q.lower() not in seen:
-            seen.add(q.lower()); queries.append({"query": q, "kind": "any", "per_source": 4})
+            seen.add(q.lower()); queries.append({"query": q, "kind": "any", "per_source": 3})
 if not queries:
     raise SystemExit("arama sorgusu yok")
 print(f"arşiv araması: {len(queries)} sorgu, kaynaklar {SOURCES}", flush=True)
@@ -72,12 +72,18 @@ def make_part(rec, dur, idx):
     src = CORPUS / rec["local_path"]
     out = WORK / f"p{idx:03d}.mp4"
     fit = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
-    if rec.get("kind") == "image":
+    is_img = rec.get("kind") == "image" or src.suffix.lower() in (".jpg", ".jpeg", ".png", ".gif", ".tif", ".tiff", ".webp", ".bmp")
+    if is_img:
+        # her biçimi düz PNG'ye çevir (tif/gif/webp ffmpeg'de sorun çıkarmasın)
+        from PIL import Image
+        png = WORK / f"img{idx:03d}.png"
+        im = Image.open(src); im.seek(0); im.convert("RGB").save(png)
+        src = png
         # yavaş yakınlaştırma (Ken Burns), yön sahneye göre değişir
         z0, z1 = (1.0, 1.12) if idx % 2 == 0 else (1.12, 1.0)
         n = int(dur * FPS) + 1
         zexpr = f"{z0}+({z1}-{z0})*on/{n}"
-        run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", str(src), "-t", f"{dur:.3f}",
+        run(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2", "-loop", "1", "-i", str(src), "-t", f"{dur:.3f}",
              "-vf", f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase,crop={W*2}:{H*2},zoompan=z='{zexpr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS},{GRADE},format=yuv420p",
              "-r", str(FPS), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(out)])
     else:
