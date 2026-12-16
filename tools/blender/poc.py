@@ -74,12 +74,13 @@ def act(name):
     raise KeyError(name + " | " + ", ".join(a.name for a in bpy.data.actions)[:400])
 
 arm.animation_data_create(); arm.animation_data.action = None
-tr = arm.animation_data.nla_tracks.new()
 def strip(name, start, end, blend=8, repeat=True):
+    # her klip kendi izinde: çakışan kısımlarda üstteki iz yumuşakça devralır (blend_in/out)
+    tr = arm.animation_data.nla_tracks.new(); tr.name = name
     a = act(name); s = tr.strips.new(name, int(start), a)
     length = a.frame_range[1] - a.frame_range[0]
     s.repeat = max(1.0, (end - start) / max(1, length)) if repeat else 1.0
-    s.blend_in = s.blend_out = blend; s.use_auto_blend = False; s.extrapolation = "HOLD_FORWARD"
+    s.blend_in = s.blend_out = blend; s.use_auto_blend = False; s.extrapolation = "HOLD_FORWARD" if name == "Cheering" else "NOTHING"
     return s
 # zaman çizelgesi (30 fps): 0-4.2 sn yürür, 4.2-5.6 sn durup bakar, 5.6-7 sn şaşırır (geri sıçrar), 7-10 sn sevinir
 strip("Walking_A", 1, 126)

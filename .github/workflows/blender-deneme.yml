@@ -22,6 +22,7 @@ jobs:
       - name: Kareler
         env: { SAMPLES: "${{ inputs.samples }}" }
         run: |
+          set -o pipefail
           F0=$(( ${{ matrix.part }} * 50 + 1 )); F1=$(( F0 + 49 ))
           blender -b -P tools/blender/poc.py -- out/frames $F0 $F1 2>&1 | grep -vE "^Fra:|Sample|Synchroniz|Updating|Loading|Rendering|Remaining" | tail -30
           ls out/frames | wc -l
