@@ -11,4 +11,6 @@ jobs:
       - run: npm ci --omit=dev --no-audit --no-fund
       - env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-        run: node tools/hook-test.js
+        run: |
+          pip install --quiet pillow requests
+          python3 tools/vl-test.py
