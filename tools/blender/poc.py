@@ -80,7 +80,7 @@ def strip(name, start, end, blend=8, repeat=True):
     a = act(name); s = tr.strips.new(name, int(start), a)
     length = a.frame_range[1] - a.frame_range[0]
     s.repeat = max(1.0, (end - start) / max(1, length)) if repeat else 1.0
-    s.blend_in = s.blend_out = blend; s.use_auto_blend = False; s.extrapolation = "HOLD_FORWARD" if name == "Cheering" else "NOTHING"
+    s.blend_in = s.blend_out = blend; s.use_auto_blend = False; s.extrapolation = "HOLD_FORWARD"  # boşlukta T-pozuna düşmesin; üstteki iz devralır
     return s
 # zaman çizelgesi (30 fps): 0-4.2 sn yürür, 4.2-5.6 sn durup bakar, 5.6-7 sn şaşırır (geri sıçrar), 7-10 sn sevinir
 strip("Walking_A", 1, 126)
@@ -88,7 +88,7 @@ strip("Idle_B", 120, 170, repeat=False)
 strip("Hit_A", 165, 210, repeat=False)
 strip("Cheering", 205, 300, repeat=False)
 # yer değiştirme: yürürken ilerler, yavaşlayarak durur (Bezier = yumuşak giriş/çıkış)
-arm.location = (0, -6, 0); arm.rotation_euler = (0, 0, 0)
+arm.location = (0, -6, 0); arm.rotation_euler = (0, 0, math.pi)  # yürüdüğü yöne (+Y) baksın
 arm.keyframe_insert("location", frame=1)
 arm.location = (0, 2.4, 0); arm.keyframe_insert("location", frame=126)
 arm.location = (0, 2.0, 0); arm.keyframe_insert("location", frame=185)  # şaşırınca hafif geri adım
@@ -114,11 +114,11 @@ con = cam.constraints.new("TRACK_TO"); con.target = tgt; con.track_axis = "TRACK
 def key(f, cpos, tpos):
     cam.location = cpos; cam.keyframe_insert("location", frame=f)
     tgt.location = tpos; tgt.keyframe_insert("location", frame=f)
-key(1, (3.5, -14, 4.5), (0, -5, 1.2))        # geniş, arkadan çapraz
-key(110, (2.6, -3.0, 2.2), (0, 1.8, 1.1))    # karakteri takip ederek yaklaşır
-key(165, (1.4, 5.2, 1.5), (0, 2.3, 1.15))    # önüne süzülür: yüz yüze
-key(210, (1.0, 4.6, 1.45), (0, 2.1, 1.1))    # şaşırma: hafif yaklaşma
-key(300, (2.2, 6.4, 2.0), (0, 2.1, 1.3))     # sevinç: yavaşça açılır
+key(1, (4.0, 6.0, 3.2), (0, -5, 1.0))        # önden çapraz geniş plan: karakter bize doğru yürüyor
+key(110, (3.2, 7.0, 2.2), (0, 1.0, 1.0))     # karakteri takip eder, yavaşça yaklaşır
+key(165, (1.6, 6.4, 1.5), (0, 2.4, 1.1))     # yüz yüze orta plan
+key(210, (1.2, 5.6, 1.45), (0, 2.1, 1.1))    # şaşırma: hafif yaklaşma
+key(300, (2.6, 7.2, 2.1), (0, 2.1, 1.3))     # sevinç: yavaşça açılır
 for o in (cam, tgt):
     for fc in fcurves(o):
         for kp in fc.keyframe_points:
