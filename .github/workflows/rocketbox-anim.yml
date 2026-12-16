@@ -1,0 +1,21 @@
+name: Rocketbox animasyon indir (MIT)
+on:
+  workflow_dispatch:
+    inputs:
+      anims: { description: 'klasor/dosya (static|xy|xyz)', required: false, default: 'static/m_idle_look_around_01 static/m_gestic_talk_excited_01 static/m_gestic_talk_neutral_01 xy/m_walk_neutral static/m_cell_phone_talk_01 static/m_cheer_01 static/m_cheer_04 static/m_work_mid static/m_gestic_presentation_right_01 static/m_idle_nervous_03 static/m_dancing_silly static/m_gestic_laugh_loud static/m_crouch_gestic static/m_gestic_thoughtful_01' }
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          set -e
+          RAW=https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations
+          D=assets/rocketbox/animations; mkdir -p $D
+          for a in ${{ inputs.anims }}; do f=${a#*/}; k=${a%%/*}; curl -fsSL -o "$D/$f.fbx" "$RAW/all_animations_max_motextr_$k/$f.max.fbx"; done
+          ls -la $D; du -sh $D
+          git config user.name JARVIS; git config user.email jarvis@users.noreply.github.com
+          git add $D && git commit -qm "assets: Rocketbox animasyonlari (MIT)" || exit 0
+          git pull -q --rebase origin main && git push -q origin main
