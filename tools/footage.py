@@ -94,12 +94,16 @@ def vl_check(recs):
         try:
             resp = requests.post("https://integrate.api.nvidia.com/v1/chat/completions", timeout=120,
                                  headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
-                                 json={"model": model, "messages": [{"role": "user", "content": content}], "max_tokens": 300, "temperature": 0.1})
+                                 json={"model": model, "messages": [{"role": "system", "content": "/no_think"}, {"role": "user", "content": content}], "max_tokens": 3000, "temperature": 0.1})
             if resp.status_code == 429:
                 time.sleep(8 * (attempt + 1)); continue
             resp.raise_for_status()
-            txt = resp.json()["choices"][0]["message"]["content"] or ""
-            m = re.search(r"\{.*\}", txt, re.S)
+            msg = resp.json()["choices"][0]["message"]
+            txt = (msg.get("content") or "") or (msg.get("reasoning_content") or "")[-1500:]  # model önce düşünüyor; cevap yoksa düşüncenin sonundaki JSON
+            ms = re.findall(r"\{[^{}]*usable[^{}]*\}", txt, re.S)
+            m = re.search(r".*", ms[-1]) if ms else None
+            if not ms:
+                print("  görsel kontrol cevabı anlaşılamadı:", txt[-200:].replace("\n", " "), flush=True)
             ids = json.loads(m.group(0)).get("usable", []) if m else []
             return [int(i) for i in ids if str(i).isdigit() and int(i) < len(recs)]
         except Exception as e:
