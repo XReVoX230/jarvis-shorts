@@ -103,7 +103,7 @@ ${s.beats.map((b, k) => `${k + 1}. ${b.line}`).join('\n')}`);
   }
   let footage = ep.style === 'footage';
   const story3d = { mode: 'story', series: ep.series || 'TRUE STORIES', accent: ch.storyAccent || '#ffb02e', w: 1280, h: 720, fps: 30, ss: 1.25, beats };
-  let spec = footage ? { mode: 'doc', beats, om_dir: process.env.OM_DIR || '/tmp/om', max_clips: 80, answer: seg.answer, year: seg.year, place: seg.place } : story3d;
+  let spec = footage ? { mode: 'doc', beats, om_dir: process.env.OM_DIR || '/tmp/om', max_clips: 150, answer: seg.answer, year: seg.year, place: seg.place } : story3d;
   fs.writeFileSync(path.join(dir, 'spec.json'), JSON.stringify(spec));
   const rawV = path.join(dir, 'raw.mp4'), wav = path.join(dir, 'mix.wav');
   let r;

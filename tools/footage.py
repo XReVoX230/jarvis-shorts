@@ -54,12 +54,12 @@ for b in beats:
     for q in (b.get("q") or [])[:2]:
         q = q.strip()
         if q and q.lower() not in seen:
-            seen.add(q.lower()); queries.append({"query": q, "kind": "any", "per_source": 3})
+            seen.add(q.lower()); queries.append({"query": q, "kind": "any", "per_source": 5})
 if not queries:
     raise SystemExit("arama sorgusu yok")
 print(f"arşiv araması: {len(queries)} sorgu, kaynaklar {SOURCES}", flush=True)
 res = CorpusBuilder().execute({"corpus_dir": str(CORPUS), "queries": queries, "sources": SOURCES,
-                               "filters": {"min_width": 640}, "max_new_clips": int(spec.get("max_clips", 90)), "thumbs_per_video": 4})
+                               "filters": {"min_width": 640}, "max_new_clips": int(spec.get("max_clips", 150)), "thumbs_per_video": 4})
 if not res.success:
     raise SystemExit("corpus_builder: " + str(res.error))
 print("corpus:", {k: v for k, v in (res.data or {}).items() if k in ("added", "skipped", "total", "errors_count")}, flush=True)
@@ -78,7 +78,7 @@ def vl_check(recs):
     content = [{"type": "text", "text": (
         f"These {len(recs)} images are candidates for a documentary about: {spec.get('answer','')} ({spec.get('year','')}, {spec.get('place','')}). "
         "For each image decide if it is USABLE. Usable = clearly related to this event, its place or its era (historical photo, engraving, painting, newspaper page, map, or a landscape/object that fits the story). "
-        "NOT usable = company or movie logo, website or app screenshot, chart/infographic, mostly text, modern photo of a recognizable person, modern street or vehicle when the event is historical, gore or dead bodies, unrelated subject. "
+        "NOT usable = company or movie logo, a page or sign that is mostly text, a technical drawing or tool catalogue unrelated to the story, website or app screenshot, chart/infographic, mostly text, modern photo of a recognizable person, modern street or vehicle when the event is historical, gore or dead bodies, unrelated subject. "
         "Answer ONLY with JSON like {\"usable\": [0, 2]} listing the usable image numbers (0-based).")}]
     for r in recs:
         td = CORPUS / (r.get("thumb_dir") or "")
@@ -144,13 +144,13 @@ pool, pool_ids = [], set()
 for qt in [spec.get("answer", "")] + [q["query"] for q in queries]:
     if not qt:
         continue
-    r = search.execute({"operation": "rank_for_slot", "corpus_dir": str(CORPUS), "query_text": qt, "k": 8})
+    r = search.execute({"operation": "rank_for_slot", "corpus_dir": str(CORPUS), "query_text": qt, "k": 12})
     for cand in ((r.data or {}).get("results") or []) if r.success else []:
         rec = cand["record"]
         if rec["clip_id"] in pool_ids or not license_ok(rec) or not (CORPUS / rec["local_path"]).exists():
             continue
         pool_ids.add(rec["clip_id"]); pool.append(rec)
-pool = pool[:60]
+pool = pool[:100]
 # 2) görüntü-dil modeli onayı (4'erli gruplar)
 approved = []
 for k in range(0, len(pool), 4):
@@ -172,7 +172,7 @@ for i, b in enumerate(beats):
     ranked.sort(key=lambda x: used.get(x["clip_id"], 0))  # az kullanılan önce, benzerlik sırası korunur (stabil sıralama)
     pick = next((x for x in ranked if x["clip_id"] not in recent), ranked[0])
     used[pick["clip_id"]] = used.get(pick["clip_id"], 0) + 1
-    recent = (recent + [pick["clip_id"]])[-2:]
+    recent = (recent + [pick["clip_id"]])[-min(4, max(1, len(approved) - 1)):]
     credits[pick["clip_id"]] = {k: pick.get(k, "") for k in ("source", "source_url", "creator", "license")}
     parts.append(make_part(pick, float(b["dur"]), i))
     print(f"  sahne {i:02d} ({b['dur']:.1f} sn) <- {pick['source']}: {pick['source_url']}", flush=True)
