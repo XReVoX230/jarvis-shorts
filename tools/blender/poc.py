@@ -87,11 +87,13 @@ strip("Walking_A", 1, 126)
 strip("Idle_B", 120, 170, repeat=False)
 strip("Hit_A", 165, 210, repeat=False)
 strip("Cheering", 205, 300, repeat=False)
-# yer değiştirme: yürürken ilerler, yavaşlayarak durur (Bezier = yumuşak giriş/çıkış)
-arm.location = (0, -6, 0); arm.rotation_euler = (0, 0, math.pi)  # yürüdüğü yöne (+Y) baksın
-arm.keyframe_insert("location", frame=1)
-arm.location = (0, 2.4, 0); arm.keyframe_insert("location", frame=126)
-arm.location = (0, 2.0, 0); arm.keyframe_insert("location", frame=185)  # şaşırınca hafif geri adım
+# yer değiştirme: karakter bir "taşıyıcı" boş nesneye bağlı; klipler karakterin kendi dönüşünü ezse de taşıyıcı yön ve konumu belirler
+mover = bpy.data.objects.new("mover", None); sc.collection.objects.link(mover)
+arm.parent = mover
+mover.rotation_euler = (0, 0, math.pi)  # yürüdüğü yöne (+Y) baksın
+mover.location = (0, -6, 0); mover.keyframe_insert("location", frame=1)
+mover.location = (0, 2.4, 0); mover.keyframe_insert("location", frame=126)
+mover.location = (0, 2.0, 0); mover.keyframe_insert("location", frame=185)  # şaşırınca hafif geri adım
 def fcurves(obj):
     # Blender 4: action.fcurves; Blender 5: katmanlı (slotted) eylemler
     a = obj.animation_data.action if obj.animation_data else None
@@ -102,7 +104,7 @@ def fcurves(obj):
         for st in layer.strips:
             for cb in st.channelbags: out += list(cb.fcurves)
     return out
-for fc in fcurves(arm):
+for fc in fcurves(mover):
     for kp in fc.keyframe_points:
         kp.interpolation = "BEZIER"
 
@@ -114,11 +116,11 @@ con = cam.constraints.new("TRACK_TO"); con.target = tgt; con.track_axis = "TRACK
 def key(f, cpos, tpos):
     cam.location = cpos; cam.keyframe_insert("location", frame=f)
     tgt.location = tpos; tgt.keyframe_insert("location", frame=f)
-key(1, (4.0, 6.0, 3.2), (0, -5, 1.0))        # önden çapraz geniş plan: karakter bize doğru yürüyor
-key(110, (3.2, 7.0, 2.2), (0, 1.0, 1.0))     # karakteri takip eder, yavaşça yaklaşır
+key(1, (2.2, 5.0, 3.0), (0, -5, 1.0))        # önden çapraz geniş plan: karakter bize doğru yürüyor
+key(110, (2.3, 6.8, 2.1), (0, 1.0, 1.0))     # karakteri takip eder, yavaşça yaklaşır
 key(165, (1.6, 6.4, 1.5), (0, 2.4, 1.1))     # yüz yüze orta plan
 key(210, (1.2, 5.6, 1.45), (0, 2.1, 1.1))    # şaşırma: hafif yaklaşma
-key(300, (2.6, 7.2, 2.1), (0, 2.1, 1.3))     # sevinç: yavaşça açılır
+key(300, (2.3, 7.4, 2.1), (0, 2.1, 1.3))     # sevinç: yavaşça açılır
 for o in (cam, tgt):
     for fc in fcurves(o):
         for kp in fc.keyframe_points:
