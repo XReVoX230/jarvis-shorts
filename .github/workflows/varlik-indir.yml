@@ -21,7 +21,7 @@ jobs:
           set -e
           D=assets/quaternius/universal-animation-library
           mkdir -p $D
-          find /tmp/ual/x -type f \( -iname '*.glb' -o -iname '*.gltf' -o -iname '*.bin' -o -iname '*licen*' -o -iname '*.txt' \) -exec cp {} $D/ \;
+          find /tmp/ual/x -type f \( -iname '*.glb' -o -iname 'AL_Standard.fbx' -o -iname '*.gltf' -o -iname '*.bin' -o -iname '*licen*' -o -iname '*.txt' \) -exec cp {} $D/ \;
           cat > $D/SOURCE.md <<'EOF'
           Universal Animation Library (Standard) by Quaternius
           Source: https://opengameart.org/content/universal-animation-library (also quaternius.com)
