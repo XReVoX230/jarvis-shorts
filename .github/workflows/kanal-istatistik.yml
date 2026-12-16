@@ -3,15 +3,17 @@ on: workflow_dispatch
 jobs:
   stats:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
-      - run: pip install --quiet yt-dlp
       - run: |
           for ch in UCDfw7U8nDbZovrFu_5SfF7g UCs-NFcnGbawbMN-f7rW8QHA; do
-            for tab in shorts videos; do
-              echo "=== $ch $tab"
-              for id in $(yt-dlp --flat-playlist -O "%(id)s" "https://www.youtube.com/channel/$ch/$tab" 2>/dev/null | head -40); do
-                yt-dlp --skip-download -O "%(id)s|%(upload_date)s|%(timestamp)s|%(view_count)s|%(like_count)s|%(comment_count)s|%(duration)s|%(title)s" "https://www.youtube.com/watch?v=$id" 2>&1 | tail -1
-              done
-            done
+            echo "=== $ch"
+            curl -s "https://www.youtube.com/feeds/videos.xml?channel_id=$ch" | python3 -c "
+          import sys, xml.etree.ElementTree as ET
+          ns={'a':'http://www.w3.org/2005/Atom','m':'http://search.yahoo.com/mrss/','y':'http://www.youtube.com/xml/schemas/2015'}
+          r=ET.fromstring(sys.stdin.read())
+          for e in r.findall('a:entry',ns):
+              st=e.find('m:group/m:community/m:statistics',ns); rt=e.find('m:group/m:community/m:starRating',ns)
+              print(e.find('y:videoId',ns).text,'|',e.find('a:published',ns).text,'|',st.get('views') if st is not None else '?','|',rt.get('count') if rt is not None else '?','|',e.find('a:title',ns).text)
+          "
           done
