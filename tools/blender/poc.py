@@ -92,7 +92,17 @@ arm.location = (0, -6, 0); arm.rotation_euler = (0, 0, 0)
 arm.keyframe_insert("location", frame=1)
 arm.location = (0, 2.4, 0); arm.keyframe_insert("location", frame=126)
 arm.location = (0, 2.0, 0); arm.keyframe_insert("location", frame=185)  # şaşırınca hafif geri adım
-for fc in arm.animation_data.action.fcurves if arm.animation_data.action else []:
+def fcurves(obj):
+    # Blender 4: action.fcurves; Blender 5: katmanlı (slotted) eylemler
+    a = obj.animation_data.action if obj.animation_data else None
+    if not a: return []
+    if hasattr(a, "fcurves"): return list(a.fcurves)
+    out = []
+    for layer in a.layers:
+        for st in layer.strips:
+            for cb in st.channelbags: out += list(cb.fcurves)
+    return out
+for fc in fcurves(arm):
     for kp in fc.keyframe_points:
         kp.interpolation = "BEZIER"
 
@@ -110,7 +120,7 @@ key(165, (1.4, 5.2, 1.5), (0, 2.3, 1.15))    # önüne süzülür: yüz yüze
 key(210, (1.0, 4.6, 1.45), (0, 2.1, 1.1))    # şaşırma: hafif yaklaşma
 key(300, (2.2, 6.4, 2.0), (0, 2.1, 1.3))     # sevinç: yavaşça açılır
 for o in (cam, tgt):
-    for fc in o.animation_data.action.fcurves:
+    for fc in fcurves(o):
         for kp in fc.keyframe_points:
             kp.interpolation = "BEZIER"; kp.easing = "AUTO"
 # darbe anı (şaşırma, kare 168): 7 karelik sert titreme
