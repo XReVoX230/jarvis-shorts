@@ -1,0 +1,43 @@
+name: Blender denemesi
+on:
+  workflow_dispatch:
+    inputs:
+      samples: { description: 'Cycles örnek sayısı', required: false, default: '24' }
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Blender kur
+        run: |
+          sudo snap install blender --classic
+          blender --version | head -1
+      - name: Kareler
+        env: { SAMPLES: "${{ inputs.samples }}" }
+        run: |
+          F0=$(( ${{ matrix.part }} * 50 + 1 )); F1=$(( F0 + 49 ))
+          blender -b -P tools/blender/poc.py -- out/frames $F0 $F1 2>&1 | grep -vE "^Fra:|Sample|Synchroniz|Updating|Loading|Rendering|Remaining" | tail -30
+          ls out/frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "kareler-${{ matrix.part }}", path: out/frames, retention-days: 3 }
+  birlestir:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'kareler-*', path: frames, merge-multiple: true }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ffmpeg -y -loglevel error -framerate 30 -i frames/f%04d.jpg -vf "scale=1080:1920:flags=lanczos,format=yuv420p" -c:v libx264 -crf 18 blender-deneme.mp4
+          ls -la blender-deneme.mp4
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete blender-deneme -y --cleanup-tag -R ${{ github.repository }} 2>/dev/null || true
+          gh release create blender-deneme blender-deneme.mp4 -R ${{ github.repository }} --title "Blender denemesi" --notes "KayKit (CC0) karakteri, ekransız Blender, Cycles CPU" --latest=false
