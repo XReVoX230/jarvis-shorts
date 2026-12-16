@@ -1,0 +1,15 @@
+name: Kanal istatistikleri
+on: workflow_dispatch
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: pip install --quiet yt-dlp
+      - run: |
+          for ch in UCDfw7U8nDbZovrFu_5SfF7g UCs-NFcnGbawbMN-f7rW8QHA; do
+            for tab in shorts videos; do
+              echo "=== $ch $tab"
+              yt-dlp --flat-playlist --extractor-args "youtubetab:approximate_date" -O "%(id)s|%(upload_date)s|%(view_count)s|%(duration)s|%(title)s" "https://www.youtube.com/channel/$ch/$tab" 2>&1 | head -80 || true
+            done
+          done
