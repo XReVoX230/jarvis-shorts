@@ -110,6 +110,35 @@ def vl_check(recs):
             print("  görsel kontrol hatası:", str(e)[:160], flush=True); time.sleep(5)
     return []
 
+GRADE = "eq=contrast=1.08:saturation=0.85:gamma=0.97,vignette=PI/5,noise=alls=6:allf=t"
+
+def make_part(rec, dur, idx):
+    src = CORPUS / rec["local_path"]
+    out = WORK / f"p{idx:03d}.mp4"
+    fit = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
+    is_img = rec.get("kind") == "image" or src.suffix.lower() in (".jpg", ".jpeg", ".png", ".gif", ".tif", ".tiff", ".webp", ".bmp")
+    if is_img:
+        # her biçimi düz PNG'ye çevir (tif/gif/webp ffmpeg'de sorun çıkarmasın)
+        from PIL import Image
+        png = WORK / f"img{idx:03d}.png"
+        im = Image.open(src); im.seek(0); im.convert("RGB").save(png)
+        src = png
+        # yavaş yakınlaştırma (Ken Burns), yön sahneye göre değişir
+        z0, z1 = (1.0, 1.12) if idx % 2 == 0 else (1.12, 1.0)
+        n = int(dur * FPS) + 1
+        zexpr = f"{z0}+({z1}-{z0})*on/{n}"
+        run(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2", "-loop", "1", "-i", str(src), "-t", f"{dur:.3f}",
+             "-vf", f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase,crop={W*2}:{H*2},zoompan=z='{zexpr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS},{GRADE},format=yuv420p",
+             "-r", str(FPS), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(out)])
+    else:
+        length = float(rec.get("duration") or 0)
+        start = max(0.0, (length - dur) / 2) if length > dur + 1 else 0.0
+        loop = ["-stream_loop", "-1"] if length and length < dur else []
+        run(["ffmpeg", "-y", "-loglevel", "error", *loop, "-ss", f"{start:.2f}", "-i", str(src), "-t", f"{dur:.3f}",
+             "-vf", f"{fit},fps={FPS},{GRADE},format=yuv420p", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(out)])
+    return out
+
+
 # 1) aday havuzu: olayın adı + tüm sorgular için en benzer görüntüler
 pool, pool_ids = [], set()
 for qt in [spec.get("answer", "")] + [q["query"] for q in queries]:
