@@ -1,0 +1,36 @@
+name: Varlik indir (CC0)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Quaternius Universal Animation Library (OpenGameArt, CC0)
+        run: |
+          set -e
+          mkdir -p /tmp/ual && cd /tmp/ual
+          curl -fsSL -o ual.zip "https://opengameart.org/sites/default/files/universal_animation_librarystandard.zip"
+          ls -la ual.zip && sha256sum ual.zip
+          unzip -q ual.zip -d x
+          find x -type f | head -80
+      - name: Depoya kopyala (sadece glTF/GLB + lisans)
+        run: |
+          set -e
+          D=assets/quaternius/universal-animation-library
+          mkdir -p $D
+          find /tmp/ual/x -type f \( -iname '*.glb' -o -iname '*.gltf' -o -iname '*.bin' -o -iname '*licen*' -o -iname '*.txt' \) -exec cp {} $D/ \;
+          cat > $D/SOURCE.md <<'EOF'
+          Universal Animation Library (Standard) by Quaternius
+          Source: https://opengameart.org/content/universal-animation-library (also quaternius.com)
+          License: CC0 1.0 Universal (public domain)
+          EOF
+          ls -la $D; du -sh $D
+      - name: Commit
+        run: |
+          git config user.name JARVIS; git config user.email jarvis@users.noreply.github.com
+          git add assets/quaternius
+          git commit -m "assets: Quaternius Universal Animation Library (CC0)" || exit 0
+          git pull -q --rebase origin main && git push -q origin main
