@@ -10,6 +10,8 @@ jobs:
           for ch in UCDfw7U8nDbZovrFu_5SfF7g UCs-NFcnGbawbMN-f7rW8QHA; do
             for tab in shorts videos; do
               echo "=== $ch $tab"
-              yt-dlp --flat-playlist --extractor-args "youtubetab:approximate_date" -O "%(id)s|%(upload_date)s|%(view_count)s|%(duration)s|%(title)s" "https://www.youtube.com/channel/$ch/$tab" 2>&1 | head -80 || true
+              for id in $(yt-dlp --flat-playlist -O "%(id)s" "https://www.youtube.com/channel/$ch/$tab" 2>/dev/null | head -40); do
+                yt-dlp --skip-download -O "%(id)s|%(upload_date)s|%(timestamp)s|%(view_count)s|%(like_count)s|%(comment_count)s|%(duration)s|%(title)s" "https://www.youtube.com/watch?v=$id" 2>&1 | tail -1
+              done
             done
           done
