@@ -181,3 +181,6 @@ except Exception: pass
 sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'
 sc.render.film_transparent = False
 bpy.ops.wm.save_as_mainfile(filepath=r"C:\Users\burak\Desktop\Claude\ts2\ts2_ghost.blend")
+
+sc.render.fps = 30; sc.render.fps_base = 1.0  # FBX importu fps degistirebiliyor
+bpy.ops.wm.save_mainfile()
