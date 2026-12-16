@@ -1,0 +1,48 @@
+name: Rocketbox indir (MIT)
+on:
+  workflow_dispatch:
+    inputs:
+      chars: { description: 'karakterler', required: false, default: 'Military_Male_01 Military_Male_02 Business_Male_01' }
+permissions:
+  contents: write
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Indir + donustur
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -e
+          pip install --quiet pillow
+          R=microsoft/Microsoft-Rocketbox; RAW=https://raw.githubusercontent.com/$R/master
+          D=assets/rocketbox; mkdir -p $D
+          curl -fsSL -o $D/LICENSE.md $RAW/LICENSE.md
+          gh api "repos/$R/git/trees/master?recursive=1" --jq '.tree[]|select(.type=="blob")|.path' > /tmp/all.txt
+          for c in ${{ inputs.chars }}; do
+            base=$(grep -m1 "^Assets/Avatars/[^/]*/$c/" /tmp/all.txt | cut -d/ -f1-4)
+            echo "== $c ($base)"; mkdir -p $D/$c
+            curl -fsSL -o $D/$c/$c.png "$RAW/$base/$c.png"
+            curl -fsSL -o $D/$c/${c}_facial.fbx "$RAW/$base/Export/${c}_facial.fbx"
+            grep "^$base/Textures/" /tmp/all.txt | while read p; do
+              f=$(basename "$p"); curl -fsSL -o "/tmp/$f" "$RAW/$p"
+              python3 - "/tmp/$f" "$D/$c" <<'PY'
+          import sys, os
+          from PIL import Image
+          src, out = sys.argv[1], sys.argv[2]; im = Image.open(src); stem = os.path.splitext(os.path.basename(src))[0]
+          im.thumbnail((2048, 2048))
+          if im.mode in ("RGBA", "LA") and ("opacity" in stem): im.save(f"{out}/{stem}.png", optimize=False)
+          else: im.convert("RGB").save(f"{out}/{stem}.jpg", quality=90)
+          print(stem, im.size, im.mode)
+          PY
+              rm -f "/tmp/$f"
+            done
+            ls -la $D/$c
+          done
+          printf 'Microsoft Rocketbox avatars\nSource: https://github.com/microsoft/Microsoft-Rocketbox\nLicense: MIT (see LICENSE.md). Textures converted from TGA to JPG/PNG (2048px max).\n' > $D/SOURCE.md
+          du -sh $D
+      - name: Commit
+        run: |
+          git config user.name JARVIS; git config user.email jarvis@users.noreply.github.com
+          git add assets/rocketbox && git commit -qm "assets: Microsoft Rocketbox (MIT) karakterleri" || exit 0
+          git pull -q --rebase origin main && git push -q origin main
