@@ -318,3 +318,34 @@ def motion_settings(sc):
     try:
         sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
     except Exception: pass
+
+# =================== ELDE TUTULAN EŞYALAR ===================
+def prop(kind, name):
+    """2D eşyalar (kontur + düz renk). Elin merkezine göre çizilir."""
+    if kind == "torch":
+        o = _poly(name, [(-0.025, -0.25), (0.025, -0.25), (0.03, 0.12), (-0.03, 0.12)], (0.45, 0.28, 0.12), 0.02)
+        f = _poly(name + "_f", [(-0.07, 0.12), (0.07, 0.12), (0.03, 0.26), (0, 0.36), (-0.04, 0.24)], (1, 0.55, 0.1), 0.02); f.parent = o; f.rotation_euler = (0, 0, 0); f.location = (0, 0, 0.002)
+        return o
+    if kind == "bag":
+        o = _ellipse(name, 0.1, 1.0, 0.95, (0.72, 0.55, 0.3), 0.022)
+        k = _ellipse(name + "_k", 0.03, 1.4, 0.6, (0.45, 0.3, 0.15), 0.015); k.parent = o; k.rotation_euler = (0, 0, 0); k.location = (0, 0.1, 0.002)
+        return o
+    if kind == "paper":
+        o = _poly(name, [(-0.09, -0.12), (0.09, -0.12), (0.09, 0.12), (-0.09, 0.12)], (0.97, 0.95, 0.86), 0.018)
+        for i, y in enumerate((0.06, 0.02, -0.02, -0.06)):
+            l = _poly(name + "_l%d" % i, [(-0.06, y - 0.006), (0.06, y - 0.006), (0.06, y + 0.006), (-0.06, y + 0.006)], (0.3, 0.3, 0.3), 0); l.parent = o; l.rotation_euler = (0, 0, 0); l.location = (0, 0, 0.002)
+        return o
+    if kind == "coin":
+        return _ellipse(name, 0.06, 1, 1, (1, 0.8, 0.15), 0.018)
+    if kind == "radio":
+        o = _poly(name, [(-0.05, -0.1), (0.05, -0.1), (0.05, 0.1), (-0.05, 0.1)], (0.15, 0.17, 0.12), 0.018)
+        a = _stroke(name + "_a", [(0.03, 0.1), (0.05, 0.28)], 0.008); a.parent = o; a.rotation_euler = (math.radians(-90), 0, 0)
+        return o
+
+def hold(t, side, kind, f_on=1, f_off=None):
+    """Eşyayı karakterin eline bağlar (el nereye giderse eşya da oraya)."""
+    p = prop(kind, t.name + "_" + kind + side); h = t.p["hand" + side]
+    p.parent = h; p.rotation_euler = (0, 0, 0); p.location = (0, 0.08 if kind == "torch" else 0.02, -0.003)
+    if f_on > 1: _vis(p, False, 1); _vis(p, True, f_on)
+    if f_off: _vis(p, False, f_off)
+    return p
