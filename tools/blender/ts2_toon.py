@@ -239,3 +239,82 @@ def campfire(loc=(0, 0, 0), frames=400):
     for f in range(1, frames, 3):
         lt.data.energy = 900 + rr.random() * 500; lt.data.keyframe_insert("energy", frame=f)
     return fl
+
+# =================== AKICILIK (Ricks ölçümüne göre) ===================
+# Ricks ölçümü: ortalama hareket ~16, durgun kare %3, en uzun durgun an 0.8 sn, ~2 sn'de bir kesme.
+def _fcurves(idblock):
+    ad = idblock.animation_data
+    if not ad or not ad.action: return []
+    try: return [fc for l in ad.action.layers for s in l.strips for cb in s.channelbags for fc in cb.fcurves]
+    except Exception: return list(ad.action.fcurves)
+
+def _wave_mod(obj, path, index, amp, period_frames, phase=0.0, offset=0.0):
+    """Anahtar kare olmadan sürekli sinüs hareketi (FModifier)."""
+    obj.keyframe_insert(path, index=index, frame=1)
+    fc = next(f for f in _fcurves(obj) if f.data_path == path and f.array_index == index)
+    m = fc.modifiers.new('FNGENERATOR'); m.function_type = 'SIN'; m.amplitude = amp
+    m.phase_multiplier = 2 * math.pi / period_frames; m.phase_offset = phase; m.value_offset = offset; m.use_additive = True
+    return m
+
+def alive(t, seed=0):
+    """Karakter hiç donmasın: gövde sallanır, nefes alır, kafa hafif oynar."""
+    import random
+    r = random.Random(seed or hash(t.name) & 0xffff)
+    _wave_mod(t.root, "rotation_euler", 1, 0.045, r.randint(44, 60), r.random() * 6)
+    _wave_mod(t.bb, "scale", 2, 0.018, r.randint(36, 48), r.random() * 6)
+    _wave_mod(t.p["head"], "location", 0, 0.012, r.randint(50, 70), r.random() * 6)
+    _wave_mod(t.p["head"], "rotation_euler", 1, 0.06, r.randint(55, 75), r.random() * 6)
+
+def idle_arms(t, f0, f1, every=18):
+    """Kollar boşta bile salınsın (iki hafif farklı 'aşağı' pozu arasında)."""
+    import random
+    r = random.Random(hash(t.name) & 0xfff); f = f0; i = 0
+    while f < f1:
+        for side, sx in (("L", -1), ("R", 1)):
+            sp = t.p["arm" + side].data.splines[0].bezier_points; h = t.p["hand" + side]
+            k = 0.03 * (1 if (i + (side == "R")) % 2 else -1)
+            sp[1].co = (sx * (0.31 + k), 0, 0.8 + k); sp[2].co = (sx * (0.38 + k * 1.6), 0, 0.62 + abs(k))
+            sp[1].keyframe_insert("co", frame=f); sp[2].keyframe_insert("co", frame=f)
+            h.location = (sx * (0.38 + k * 1.6), -0.012, 0.62 + abs(k)); h.keyframe_insert("location", frame=f)
+        f += every + r.randint(-3, 3); i += 1
+
+def pop(t, frame, s=1.14):
+    """İfade değişince kafa 'pıt' diye büyüyüp oturur (squash & stretch)."""
+    hd = t.p["head"]
+    for ff, k in ((frame - 1, 1.0), (frame + 3, s), (frame + 8, 0.97), (frame + 12, 1.0)):
+        hd.scale = (k, 1 / k ** 0.5 if k > 1 else 1, 1); hd.keyframe_insert("scale", frame=ff)
+
+def smooth(objs):
+    """Tüm anahtarlara yumuşak geçiş; poz değişimlerine hafif 'fazla gidip geri gelme' (overshoot)."""
+    for o in objs:
+        targets = [o] + ([o.data] if o.type == 'CURVE' else [])
+        for idb in targets:
+            for fc in _fcurves(idb):
+                if fc.data_path.startswith(("hide_", )): 
+                    for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
+                    continue
+                for k in fc.keyframe_points:
+                    if ".co" in fc.data_path or fc.data_path.endswith("co"):
+                        k.interpolation = 'BACK'; k.easing = 'EASE_OUT'; k.back = 1.2
+                    else:
+                        k.interpolation = 'BEZIER'
+
+def camera_shots(cam, shots, shake=0.012):
+    """shots: [(f0, f1, (pos0), (pos1), (hedef0), (hedef1)), ...]. Her çekim hareketli, ease-in-out; üstüne el kamerası titreşimi."""
+    for f0, f1, p0, p1, t0, t1 in shots:
+        for f, p, tg in ((f0, p0, t0), (f1, p1, t1)):
+            cam.location = p; cam.rotation_euler = (Vector(tg) - Vector(p)).to_track_quat('-Z', 'Y').to_euler()
+            cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f)
+    for fc in _fcurves(cam):
+        pts = fc.keyframe_points
+        for i, k in enumerate(pts):
+            k.interpolation = 'BEZIER'
+            # kesme: bir çekimin son karesi ile sonrakinin ilk karesi arası anında geçsin
+            if i + 1 < len(pts) and pts[i + 1].co.x - k.co.x <= 1.01: k.interpolation = 'CONSTANT'
+        if fc.data_path == "rotation_euler" and shake:
+            n = fc.modifiers.new('NOISE'); n.scale = 22; n.strength = shake; n.phase = fc.array_index * 7.3
+
+def motion_settings(sc):
+    try:
+        sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
+    except Exception: pass
