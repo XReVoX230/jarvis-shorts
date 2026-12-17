@@ -379,8 +379,8 @@ def flash(name, loc, frames, size=0.5):
     o = _star(name, size, (1, 0.85, 0.3)); o.location = loc; _vis(o, False, 1)
     for f in frames: _vis(o, True, f); _vis(o, False, f + 3)
     return o
-def finalize(SHOTS, path):
-    camera_shots(cam, SHOTS, shake=0.01)
+def finalize(SHOTS, path, shake=0.01):
+    camera_shots(cam, SHOTS, shake=shake)
     objs = []
     for t in ALL_TOONS: objs += [t.root, t.bb] + list(t.p.values())
     for d in ALL_DOGS: objs += [d.root, d.bb, d.flip, d.head] + list(d.p.values())
