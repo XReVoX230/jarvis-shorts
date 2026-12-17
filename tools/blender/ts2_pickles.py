@@ -191,6 +191,40 @@ def make_cup(name, loc, s=1.0, parent=None, onhand=False):
     gs(_stroke(name + "_shine", [(-0.09, 0.44), (-0.11, 0.33)], 0.016, (1, 1, 0.9)), g, 0, 0, 0.006)
     return g
 
+# ---------- Jules Rimet Kupası (1930, Abel Lafleur ö.1953 — kamu malı) — 2D stilize ----------
+LAPIS = (0.13, 0.24, 0.66); LAPISD = (0.08, 0.15, 0.45)
+make_cup_generic = make_cup
+def make_cup(name, loc, s=1.0, parent=None, onhand=False):
+    g = G2(name, loc, parent, onhand); g.scale = (s, s, s)
+    # lapis taban + altın plaka
+    gp(_poly(name + "_base", [(-0.14, 0), (0.14, 0), (0.12, 0.14), (-0.12, 0.14)], LAPIS, 0.022), g, 0, 0)
+    gp(_poly(name + "_basef", [(-0.12, 0.0), (-0.06, 0.0), (-0.055, 0.14), (-0.12, 0.14)], LAPISD, 0), g, 0, 0, 0.002)
+    gp(_poly(name + "_plq", [(-0.05, 0.045), (0.05, 0.045), (0.05, 0.095), (-0.05, 0.095)], GOLD, 0.01), g, 0, 0, 0.004)
+    gp(_poly(name + "_band", [(-0.125, 0.14), (0.125, 0.14), (0.11, 0.175), (-0.11, 0.175)], GOLDD, 0.018), g, 0, 0, 0.001)
+    # kanatlar (arkada)
+    for sx in (-1, 1):
+        w = [(sx * 0.02, 0.33), (sx * 0.15, 0.38), (sx * 0.215, 0.5), (sx * 0.2, 0.6), (sx * 0.13, 0.5), (sx * 0.05, 0.43)]
+        gp(_poly(name + "_wing%d" % sx, w, GOLDD, 0.022), g, 0, 0, -0.004)
+        for k, (a0, a1) in enumerate((((0.06, 0.4), (0.17, 0.5)), ((0.08, 0.37), (0.19, 0.44)))):
+            gs(_stroke(name + "_wl%d%d" % (sx, k), [(sx * a0[0], a0[1]), (sx * a1[0], a1[1])], 0.008, (0.7, 0.45, 0.05)), g, 0, 0, -0.002)
+    # tanrıça gövdesi (dökümlü elbise)
+    body = [(-0.06, 0.175), (0.06, 0.175), (0.04, 0.3), (0.05, 0.38), (0.028, 0.45), (-0.028, 0.45), (-0.05, 0.38), (-0.04, 0.3)]
+    gp(_poly(name + "_body", body, GOLD, 0.022), g, 0, 0, 0.002)
+    for k, x in enumerate((-0.02, 0.015)):
+        gs(_stroke(name + "_fold%d" % k, [(x, 0.19), (x * 0.6, 0.3), (x * 0.8, 0.4)], 0.007, (0.85, 0.6, 0.08)), g, 0, 0, 0.004)
+    gp(_ellipse(name + "_headg", 0.026, 1, 1.1, GOLD, 0.014), g, 0, 0.475, 0.003)
+    for sx in (-1, 1):
+        gs(_stroke(name + "_arm%d" % sx, [(sx * 0.03, 0.43), (sx * 0.055, 0.49), (sx * 0.06, 0.535)], 0.016, GOLD), g, 0, 0, 0.002)
+    # başının üstünde sekizgen kupa
+    gp(_poly(name + "_bowl", [(-0.12, 0.64), (0.12, 0.64), (0.085, 0.545), (-0.085, 0.545)], GOLD, 0.022), g, 0, 0, 0.003)
+    gp(_poly(name + "_bfoot", [(-0.035, 0.545), (0.035, 0.545), (0.022, 0.52), (-0.022, 0.52)], GOLDD, 0.014), g, 0, 0, 0.003)
+    gp(_ellipse(name + "_rim", 0.12, 1, 0.14, GOLDD, 0.016), g, 0, 0.64, 0.005)
+    for k, x in enumerate((-0.045, 0.045)):
+        gs(_stroke(name + "_fac%d" % k, [(x * 1.25, 0.635), (x, 0.55)], 0.007, (0.82, 0.55, 0.06)), g, 0, 0, 0.005)
+    gs(_stroke(name + "_shine", [(-0.075, 0.625), (-0.06, 0.56)], 0.012, (1, 1, 0.88)), g, 0, 0, 0.007)
+    gs(_stroke(name + "_shine2", [(-0.03, 0.22), (-0.025, 0.34)], 0.01, (1, 1, 0.88)), g, 0, 0, 0.006)
+    return g
+
 # ---------- Pickles (2D siyah-beyaz çoban köpeği) ----------
 DOGB = (0.07, 0.07, 0.09); DOGW = (0.97, 0.96, 0.92)
 class Dog:
