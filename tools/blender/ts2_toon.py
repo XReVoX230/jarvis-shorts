@@ -318,6 +318,7 @@ def camera_shots(cam, shots, shake=0.012):
 def motion_settings(sc):
     try:
         sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
+        sc.render.motion_blur_position = 'START'  # CENTER kesme karesinde önceki çekimi bulaştırıyor
     except Exception: pass
 
 # =================== ELDE TUTULAN EŞYALAR ===================
