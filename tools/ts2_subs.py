@@ -1,7 +1,8 @@
-# Kelime gruplu büyük altyazı (ASS). python3 tools/ts2_subs.py timing.json durs.json out.ass
+# Kelime gruplu büyük altyazı (ASS). python3 tools/ts2_subs.py timing.json durs.json out.ass [ANAHTAR,KELIMELER]
 import json, re, sys
 T = json.load(open(sys.argv[1])); D = json.load(open(sys.argv[2])); out = sys.argv[3]
 KEY = {"AIR", "RUBBER", "DOZENS", "SPEAKERS", "FAKE", "SKY", "WRONG", "SECRET", "FIFTY", "NAME", "GHOST", "ARMY.", "AIR.", "RUBBER.", "FIGHT.", "YEARS.", "IT?"}
+if len(sys.argv) > 4: KEY = {k.strip().upper() for k in sys.argv[4].split(",")}
 def ts(x):
     h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60
     return f"{h}:{m:02d}:{s:05.2f}"

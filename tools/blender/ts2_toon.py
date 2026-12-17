@@ -308,7 +308,8 @@ def camera_shots(cam, shots, shake=0.012):
     for fc in _fcurves(cam):
         pts = fc.keyframe_points
         for i, k in enumerate(pts):
-            k.interpolation = 'BEZIER'
+            # SINE ease: tutamaçsız yumuşak geçiş; kesmenin öbür tarafındaki çekim eğriyi bozmaz
+            k.interpolation = 'SINE'; k.easing = 'EASE_IN_OUT'
             # kesme: bir çekimin son karesi ile sonrakinin ilk karesi arası anında geçsin
             if i + 1 < len(pts) and pts[i + 1].co.x - k.co.x <= 1.01: k.interpolation = 'CONSTANT'
         if fc.data_path == "rotation_euler" and shake:
