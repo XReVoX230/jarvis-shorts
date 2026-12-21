@@ -394,3 +394,16 @@ def sh(f0, f1, X, p0, p1, t0, t1=None):
     t1 = t1 or t0
     ad = lambda v: (v[0] + X, v[1], v[2])
     return (f0, f1, ad(p0), ad(p1), ad(t0), ad(t1))
+
+# ---------- WhisperX kelime zamanları → kare (ifade/ağız/efekt senkronu) ----------
+WORDS = None; TIMING = None
+def load_words(words_json, timing_json):
+    """words.json (ts2_align) + timing.json (beat başlangıçları) yükle."""
+    global WORDS, TIMING
+    import json as _j
+    WORDS = _j.load(open(words_json, encoding="utf-8"))["words"]; TIMING = _j.load(open(timing_json, encoding="utf-8"))
+def wf(beat, word, fps=30, end=False):
+    """beat'teki kelimenin (indeks ya da metin parçası) söylendiği kare. ex(t,'shock',wf(1,'stolen'))"""
+    ws = WORDS[beat]
+    k = word if isinstance(word, int) else next(i for i, x in enumerate(ws) if word.lower() in x["w"].lower())
+    return int(round((TIMING["starts"][beat] + ws[k]["e" if end else "s"]) * fps)) + 1
