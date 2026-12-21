@@ -25,12 +25,12 @@ def siren(dur):
     tt = np.arange(int(SR * dur)) / SR; f = np.where((tt * 2.5) % 1 < 0.5, 880, 660)
     return (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.06).astype(np.float32)
 GEN = {"pop": M.pop, "boing": M.boing, "kaching": M.kaching, "swoosh": M.swoosh, "whoosh": M.whoosh, "thud": M.thud,
-       "whistle": M.whistle, "swish": M.swish, "knock": M.knock}
-DUR = {"birds": M.birds, "crowd": M.crowd, "ticks": M.ticks, "siren": siren}
+       "whistle": M.whistle_soft, "swish": M.swish, "knock": M.knock}
+DUR = {"birds": M.birds, "crowd": lambda d: M.crowd_soft(d) * 1.6, "ticks": M.ticks, "siren": siren}
 for e in FX["fx"]:
     name, fr, gain = e[0], e[1], e[2]
     if name in DUR: put(DUR[name](e[3]), fr / FPS, gain)
-    elif name == "roar": put(M.roar(e[3] if len(e) > 3 else 3.0), fr / FPS, gain)
+    elif name == "roar": put(M.roar_soft(e[3] if len(e) > 3 else 2.5), fr / FPS, gain)
     else: put(GEN[name](), fr / FPS, gain)
 if FX.get("swoosh_beats", True):
     for st in T['starts'][1:]: put(M.swoosh(), st - 0.12, 0.9)

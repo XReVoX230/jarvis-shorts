@@ -320,3 +320,32 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+# --- yumuşak kalabalık sesleri (21 Ara): beyaz gürültü cızırtısı yerine bant geçiren, grup grup dalgalanan uğultu ---
+def _band(x, lo, hi):
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR) + 1e-3
+    w = (1 / (1 + (f / hi) ** 4)) * ((f / lo) ** 2 / (1 + (f / lo) ** 2))
+    return np.fft.irfft(X * w, len(x)).astype(np.float32)
+def crowd_soft(dur, level=0.05, seed=7):
+    r = np.random.default_rng(seed); n = int(SR * dur); t = np.arange(n) / SR; out = np.zeros(n, np.float32)
+    for k in range(6):
+        g = _band(r.standard_normal(n).astype(np.float32), 140 + k * 30, 700 + k * 90)
+        am = 0.6 + 0.4 * np.sin(2 * np.pi * r.uniform(0.15, 0.9) * t + r.uniform(0, 6))
+        out += g * am
+    chat = _band(r.standard_normal(n).astype(np.float32), 350, 1800) * (0.5 + 0.5 * np.sin(2 * np.pi * 4.3 * t)) * 0.25
+    out += chat
+    fade = np.minimum(1, np.minimum(t / 0.4, (dur - t) / 0.5)).clip(0, 1)
+    out = out / (np.sqrt(np.mean(out ** 2)) + 1e-9) * level * fade
+    return out.astype(np.float32)
+def roar_soft(dur=2.5, seed=11):
+    x = crowd_soft(dur, 0.09, seed); t = np.arange(len(x)) / SR
+    e = np.minimum(1, t / 0.35) * np.exp(-np.maximum(0, t - 0.9) * 1.1)
+    return (x * (0.4 + 0.9 * e)).astype(np.float32)
+def whistle_soft():
+    out = []
+    for d in (0.12, 0.3):
+        tt = np.arange(int(SR * d)) / SR
+        w = np.sin(2 * np.pi * 2300 * tt + 3 * np.sin(2 * np.pi * 28 * tt)) * 0.035
+        e = np.minimum(1, np.minimum(tt / 0.015, (d - tt) / 0.04)).clip(0, 1)
+        out += [(w * e).astype(np.float32), np.zeros(int(SR * 0.07), np.float32)]
+    return np.concatenate(out)
