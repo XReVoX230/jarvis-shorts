@@ -11,6 +11,11 @@ def amp_shots(SH, minmove=0.9, k=1.5):
         if d.length < minmove: d = d + (T0 - P0).normalized() * (minmove - d.length)
         out.append((f0, f1, tuple(P0), tuple(P0 + d), t0, t1))
     return out
+def stext(name, body, f0, f1=None, size=0.3, rgb=(1, 0.85, 0.2), y=1.05):
+    o = T(name, body, (0, 0, 0), size, rgb); o.parent = cam; o.location = (0, y, -3.0); o.rotation_euler = (0, 0, 0)
+    lines = body.split("\n"); w = max(len(l) for l in lines) * size * 0.66
+    s = min(1.0, 1.5 / max(w, 1e-3))
+    return show(o, f0, f1, s)
 def birds(name, X, z, n, seed=1, y=6):
     r = random.Random(seed)
     for i in range(n):
@@ -82,20 +87,20 @@ att = T2("S_att", (X + 4.2, 0.6, 0), "white", skin=0, hair=1)
 ex(bS, "shock", 1, False); bS.arm("R", "hold", 1); bS.arm("L", "down", 1)
 wobble(bS, 1, 224, 0.05, 5); pain("S_pain0", bS, 1, 224)
 sparkles("S_st0", (X, 0.8, 2.0), 0.45, 6, 1, 224, seed=4, size=0.09)
-show(T("S_t_neck", "BROKEN\nNECK", (X, 0.4, 2.55), 0.36, (1, 0.3, 0.25)), 22, 80)
+stext("S_t_neck", "BROKEN\nNECK", 22, 80, 0.37, (1, 0.3, 0.25))
 for t in (m1, m2): ex(t, "shock", 60); t.arms("up", 60)
-show(T("S_t_fans", "100,000\nFANS", (X, 5.8, 4.2), 0.9, (1, 0.85, 0.2)), 92, 170)
+stext("S_t_fans", "100,000\nFANS", 92, 170, 0.42, (1, 0.85, 0.2))
 qmark("S_q0", (X + 0.7, 0.8, 2.3), 175, 0.45, f_off=222)
 ex(bS, "sad", 175)
 # --- b6: Wembley 1956 ---
 ex(bS, "happy", 904); bS.arms("down", 904)
 for t in (m1, m2): ex(t, "happy", 904); t.arms("down", 904)
-show(T("S_t_wem", "WEMBLEY\n1956", (X, 5.6, 3.2), 1.0, (1, 0.85, 0.2)), 929, 974)
-show(T("S_t_fa", "CUP FINAL", (X, 0.9, 2.45), 0.4, (1, 1, 1)), 980, 1024)
+stext("S_t_wem", "WEMBLEY\n1956", 929, 974, 0.42, (1, 0.85, 0.2))
+stext("S_t_fa", "CUP FINAL", 980, 1024, 0.37, (1, 1, 1))
 confetti("S_conf0", X, 6, 18, 904, 1026, 70, seed=8, y=2.0); confetti("S_conf0b", X, 4, 10, 904, 1026, 60, seed=18, y=-3.0)
 for k, f in enumerate(range(910, 1026, 9)): flash(f"S_fw{k}", (X + random.Random(k).uniform(-8, 8), 6, random.Random(k + 1).uniform(5, 7.5)), [f, f + 2], 0.9)
 # --- b7: dalış ve çarpışma ---
-show(T("S_t_min", "75'", (X + 2.2, 0.2, 2.3), 0.5, (1, 1, 1)), 1042, 1076)
+stext("S_t_min", "75'", 1042, 1076, 0.37, (1, 1, 1))
 ballA = make_ball("S_ballA", (X + 3.9, 0.45, 0.17), 1.0)
 att.walk(1027, 1110, -3.05, step=5); ex(att, "angry", 1027)
 keys(ballA, "location", [(1027, (X + 3.9, 0.45, 0.17)), (1110, (X + 0.85, 0.45, 0.17)), (1140, (X + 0.45, 0.45, 0.17)), (1180, (X - 2.5, 0.2, 0.17))])
@@ -105,16 +110,16 @@ keys(bS.root, "location", [(1083, (X, 1.0, 0)), (1100, (X + 0.55, 0.95, 0.25)), 
 keys(bS.root, "rotation_euler", [(1083, 0.0), (1100, -1.35), (1186, -1.35), (1215, 0.0)], index=1)
 bS.arms("up", 1083); tilt_on(bS, 1084, 1214)
 flash("S_crash", (X + 0.7, 0.3, 0.75), [1144, 1150, 1156], 0.7)
-show(T("S_t_crack", "CRACK!", (X + 0.6, 0.2, 1.55), 0.55, (1, 0.3, 0.25)), 1148, 1184)
+stext("S_t_crack", "CRACK!", 1148, 1184, 0.37, (1, 0.3, 0.25))
 ex(bS, "shock", 1144); ex(att, "shock", 1146); att.arms("up", 1146)
 sparkles("S_st1", (X + 0.2, 0.7, 0.5), 0.4, 6, 1150, 1210, seed=6, size=0.09)
 # --- b8: yedek yok, acıyla kurtarışlar ---
-show(T("S_t_nosub", "NO SUBS", (X, 0.9, 2.5), 0.5, (1, 1, 1)), 1196, 1232)
+stext("S_t_nosub", "NO SUBS", 1196, 1232, 0.37, (1, 1, 1))
 xs = S("S_x", [(-0.9, -0.25), (0.9, 0.25)], 0.08, (1, 0.25, 0.2), (X, 0.85, 2.5)); show(xs, 1203, 1232)
 att.walk(1186, 1230, 3.85, step=5)
 ex(bS, "sad", 1215); bS.arm("R", "hold", 1215); bS.arm("L", "down", 1215)
 wobble(bS, 1216, 1290, 0.06, 5); pain("S_pain1", bS, 1216, 1330)
-show(T("S_t_agony", "AGONY", (X - 1.4, 0.5, 2.3), 0.4, (1, 0.3, 0.25)), 1278, 1325)
+stext("S_t_agony", "AGONY", 1278, 1325, 0.37, (1, 0.3, 0.25))
 for k, f in enumerate((1294, 1306, 1318)):
     bl = make_ball(f"S_sv{k}", (X + 2.5 - k * 2.5, -4, 1.0), 1.0)
     keys(bl, "location", [(f - 12, (X + 1.8 - k * 1.8, -3.5, 1.2)), (f, (X + 0.2, 0.7, 1.3)), (f + 10, (X - 1.5 + k * 1.5, -2.0, 2.6))])
@@ -123,7 +128,7 @@ for k, f in enumerate((1294, 1306, 1318)):
     bS.hop(f - 2, 0.2); bS.arms("up", f - 2); bS.arm("R", "hold", f + 6)
     flash(f"S_sf{k}", (X + 0.2, 0.6, 1.4), [f], 0.35)
 # --- b9: 3-1 ---
-show(T("S_t_31", "3 - 1", (X, 1.1, 2.6), 0.75, (1, 0.85, 0.2)), 1352, 1388)
+stext("S_t_31", "3 - 1", 1352, 1388, 0.37, (1, 0.85, 0.2))
 confetti("S_conf1", X, 4, 10, 1333, 1388, 70, seed=11, y=-0.5)
 ex(bS, "happy", 1333); bS.arms("up", 1333)
 m1.walk(1333, 1355, 1.9, 0.2, step=5)
@@ -136,7 +141,7 @@ for ff in range(1345, 1388, 14): bS.hop(ff, 0.15)
 ex(bS, "smug", 1471); bS.arms("down", 1471); ex(bS, "greedy", 1534); bS.arms("up", 1534)
 rays("S_rays", (X, 1.6, 1.3), 4.0, 14, (1, 0.9, 0.55), 1471, 1609, speed=0.012)
 sparkles("S_spk", (X, 0.7, 1.6), 1.1, 14, 1500, 1609, seed=12, size=0.1)
-show(T("S_t_leg", "LEGEND", (X, 0.6, 2.55), 0.6, (1, 0.85, 0.2)), 1534, 1590)
+stext("S_t_leg", "LEGEND", 1534, 1590, 0.37, (1, 0.85, 0.2))
 for t in (m1, m2): ex(t, "happy", 1471); t.arms("wave1", 1520)
 qmark("S_q1", (X + 0.75, 0.7, 2.3), 1562, 0.5)
 
@@ -170,8 +175,8 @@ for k in range(5):
     gx = X + rs.uniform(-7, 7)
     g = chute(f"W_o{k}", (gx, 6 + k, 8), 225 + k * 6, 372, rs.uniform(7, 10), rs.uniform(1, 3), None, 0.6)
     S(f"W_o{k}_m", [(0, 0.3), (0, 1.3)], 0.12, (0.1, 0.1, 0.12), (0, 0, 0), g)
-show(T("W_t_name", "BERT\nTRAUTMANN", (X, 0.0, 3.6), 0.42, (1, 0.85, 0.2)), 238, 300)
-show(T("W_t_ww2", "WW2", (X - 1.1, -0.1, 2.3), 0.5, (1, 1, 1)), 345, 372)
+stext("W_t_name", "BERT\nTRAUTMANN", 238, 300, 0.37, (1, 0.85, 0.2))
+stext("W_t_ww2", "WW2", 345, 372, 0.37, (1, 1, 1))
 for f in (280, 300, 318): flash(f"W_fl{f}", (X + rs.uniform(-6, 6), 10, rs.uniform(1, 3)), [f], 0.9)
 
 # ======================= ESİR KAMPI (X=100) =======================
@@ -193,8 +198,8 @@ gd = T2("C_guard", (X - 1.4, 0.2, 0), "khaki", peaked_cap, skin=1, hair=0)
 ex(bC, "shock", 381); bC.arms("up", 381); ex(gd, "angry", 376); gd.arm("R", "point", 381)
 ex(bC, "sad", 426); bC.arms("down", 426)
 gd.root.location = (X - 2.4, 0.2, 0); gd.walk(373, 395, 1.0, step=5); gd.walk(430, 470, -2.1, step=5)
-show(T("C_t_pow", "PRISONER\nOF WAR", (X + 0.3, -1.0, 2.6), 0.4, (1, 0.85, 0.2)), 427, 478)
-show(T("C_t_eng", "ENGLAND", (X - 0.6, -1.0, 0.45), 0.35, (1, 1, 1)), 462, 478)
+stext("C_t_pow", "PRISONER\nOF WAR", 427, 478, 0.37, (1, 0.85, 0.2))
+stext("C_t_eng", "ENGLAND", 462, 478, 0.37, (1, 1, 1))
 rain = snow("C_rain", X, 0.5, 12, 373, 480, 70, seed=2, y=-1.5)
 
 # ======================= KASABA SAHASI (X=150) =======================
@@ -211,7 +216,7 @@ bL = T2("L_bert", (X - 1.0, 0.6, 0), "keeper", **BERT)
 sign = EM("L_sign", (X - 2.6, 0.0, 0)); S("L_sp", [(0, 0), (0, 1.3)], 0.06, (0.4, 0.3, 0.2), (0, 0, 0), sign)
 PL("L_sb", [(-0.6, 1.1), (0.5, 1.1), (0.7, 1.3), (0.5, 1.5), (-0.6, 1.5)], (0.9, 0.85, 0.7), (0, -0.01, 0), 0.02, sign)
 T("L_st", "HOME", (X - 2.65, -0.05, 1.3), 0.16, (0.2, 0.15, 0.1), ol=False)
-show(T("L_t_end", "WAR\nOVER", (X, 0.0, 2.7), 0.5, (1, 0.85, 0.2)), 497, 548)
+stext("L_t_end", "WAR\nOVER", 497, 548, 0.37, (1, 0.85, 0.2))
 ex(bL, "neutral", 481)
 wobble(bL, 520, 548, 0.1, 4); ex(bL, "smug", 528)
 xh = S("L_x", [(-0.4, 0.9), (0.4, 1.7)], 0.07, (1, 0.25, 0.2), (X - 2.6, -0.05, 0)); show(xh, 528, None)
@@ -226,7 +231,7 @@ for k, gx in enumerate((-3, 3)):
     tm = T2(f"L_tm{k}", (X + gx, 0.2, 0), "red", skin=k, hair=k)
     ex(tm, "happy", 600); tm.arms("up", 600); tm.hop(605); tm.hop(617)
     tm.walk(482 + k * 5, 530, 1.2 if k else -1.2, step=6); tm.wave("R", 540, 600)
-show(T("L_t_goal", "SAVED!", (X, 0.6, 2.4), 0.45, (1, 1, 1)), 590, 622)
+stext("L_t_goal", "SAVED!", 590, 622, 0.37, (1, 1, 1))
 
 # ======================= MAN. CITY KAPISI (X=200) =======================
 X = 200
@@ -235,7 +240,7 @@ R("M_wall", 30, 4, (0.6, 0.38, 0.3), (X, 6, 2), 0.02)
 for k in range(-6, 7): R(f"M_br{k}", 0.08, 4, (0.5, 0.3, 0.24), (X + k * 2.2, 5.99, 2), 0)
 R("M_gate", 3, 2.6, (0.2, 0.2, 0.24), (X, 5.98, 1.3), 0.02)
 floor("M_gnd", X - 20, X + 20, -8, 8, 1, 10, (0.55, 0.55, 0.55), (0.5, 0.5, 0.5))
-show(T("M_t_1949", "1949", (X, 4.5, 3.4), 1.2, (1, 0.85, 0.2)), 628, 700); birds("M_bd", X, 5, 6, 7, 5.5)
+stext("M_t_1949", "1949", 628, 700, 0.42, (1, 0.85, 0.2)); birds("M_bd", X, 5, 6, 7, 5.5)
 bM = T2("M_bert", (X + 0.6, 0.2, 0), "keeper", **BERT)
 mgr = T2("M_mgr", (X + 1.7, 0.3, 0), "coat", flat_cap, skin=0, hair=1)
 ex(bM, "happy", 677); ex(mgr, "happy", 677); mgr.arm("L", "point", 700); bM.arm("R", "point", 700)
@@ -254,7 +259,7 @@ for k in range(5):
         keys(sg, "location", [(f, (0, -0.02, 1.6)), (f + 5, (0, -0.02, 1.85))])
     ex(p, "happy", 878 + k * 2); p.hop(880 + k * 2, 0.2)
     pros.append(p)
-show(T("M_t_k", "THOUSANDS\nPROTESTED", (X - 2.6, -0.4, 2.75), 0.36, (1, 0.3, 0.25)), 760, 836)
+stext("M_t_k", "THOUSANDS\nPROTESTED", 760, 836, 0.37, (1, 0.3, 0.25))
 ex(bM, "sad", 790); bM.arms("down", 790); ex(mgr, "sad", 790)
 for k in range(3):
     dr = C(f"M_sw{k}", 0.05, (0.6, 0.85, 1), (X + 0.35 + k * 0.1, -0.1, 1.6 - k * 0.1), 0.7, 1.2, 0.01); span(dr, 805 + k * 6, 838)
@@ -275,13 +280,13 @@ C("H_skull", 0.42, (0.85, 0.9, 1), (X + 1.0, 2.96, 2.9), 1, 1.05, 0)
 for k in range(7): C(f"H_vt{k}", 0.12, (0.85, 0.9, 1), (X + 1.0, 2.96, 2.38 - k * 0.2), 1.4, 0.65, 0)
 crk = S("H_crack", [(-0.22, 0.05), (-0.08, -0.05), (0.04, 0.06), (0.2, -0.04)], 0.045, (1, 0.15, 0.15), (X + 1.0, 2.94, 2.18))
 show(crk, 1455, None); pulse(crk, 0.2, 8)
-show(T("H_t_x", "X-RAY", (X + 1.0, 2.9, 3.6), 0.3, (1, 1, 1)), 1418, None)
+stext("H_t_x", "X-RAY", 1418, 1452, 0.37, (1, 1, 1))
 bH = T2("H_bert", (X - 0.9, 0.4, 0), "keeper", **BERT)
 brace = C("H_brace", 0.2, (0.97, 0.97, 0.95), (0, -0.07, 1.06), 1.3, 0.5, 0.02); brace.parent = bH.bb
 doc = T2("H_doc", (X - 2.1, 0.6, 0), "labcoat", skin=1, hair=2)
 doc.walk(1389, 1420, 0.9, step=5); ex(doc, "neutral", 1389); pulse(xr, 0.04, 20); doc.arm("R", "point", 1418); ex(doc, "shock", 1452); doc.arms("up", 1456)
 ex(bH, "smug", 1389); ex(bH, "shock", 1455)
-show(T("H_t_br", "BROKEN!", (X + 1.0, 2.6, 0.75), 0.4, (1, 0.25, 0.2)), 1458, None)
+stext("H_t_br", "BROKEN!", 1458, 1467, 0.37, (1, 0.25, 0.2))
 
 # ======================= KAMERA =======================
 SHOTS = [
@@ -295,7 +300,8 @@ SHOTS = [
     sh(321, 372, 50, (-1.0, -3.4, 1.2), (-0.5, -3.0, 1.3), (-0.3, 0.2, 1.4)),
     sh(373, 425, 100, (-0.4, -4.4, 1.4), (0.2, -4.0, 1.5), (-0.4, 0.2, 1.3), (0, 0.2, 1.3)),
     sh(426, 479, 100, (1.5, -3.4, 1.6), (0.6, -3.0, 1.5), (0.3, 0.3, 1.4)),
-    sh(480, 550, 150, (-0.8, -4.8, 1.6), (-0.8, -4.2, 1.8), (-1.2, 0.3, 1.5), (-1.4, 0.3, 1.6)),
+    sh(480, 515, 150, (-0.8, -4.8, 1.6), (-0.8, -4.2, 1.8), (-1.2, 0.3, 1.5), (-1.4, 0.3, 1.6)),
+    sh(516, 550, 150, (-3.6, -3.4, 1.2), (-2.4, -3.0, 1.4), (-2.2, 0.3, 1.2), (-1.2, 0.3, 1.4)),
     sh(551, 623, 150, (-2.0, -4.6, 1.1), (-0.8, -4.0, 1.2), (-0.4, 0.6, 1.0), (0.4, 0.6, 1.1)),
     sh(624, 676, 200, (0, -7.5, 2.6), (0, -6.4, 2.4), (0, 2, 2.4), (0, 2, 2.1)),
     sh(677, 740, 200, (1.4, -3.6, 1.4), (0.9, -3.2, 1.45), (1.1, 0.2, 1.4)),

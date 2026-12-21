@@ -9,9 +9,11 @@ import mix3d as M
 d, tj, sj, out = sys.argv[1:5]
 T = json.load(open(tj)); FX = json.load(open(sj)); FPS = FX.get("fps", 30)
 n = int(SR * (T['end'] + 0.3)); mix = np.zeros(n, np.float32)
-def put(a, at, g=1.0):
+amb = np.zeros(n, np.float32)   # tribün/ortam sesleri: anlatıcı konuşurken kısılır
+def put(a, at, g=1.0, buf=None):
+    buf = mix if buf is None else buf
     i = max(0, int(at * SR)); j = min(n, i + len(a))
-    if j > i: mix[i:j] += a[:j - i] * g
+    if j > i: buf[i:j] += a[:j - i] * g
 voice = np.zeros(n, np.float32)
 for i, st in enumerate(T['starts']):
     v = read_wav(f"{d}/b{i}.wav"); i0 = int(st * SR); j = min(n, i0 + len(v)); voice[i0:j] += v[:j - i0]
@@ -26,12 +28,13 @@ def siren(dur):
     return (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.06).astype(np.float32)
 GEN = {"pop": M.pop, "boing": M.boing, "kaching": M.kaching, "swoosh": M.swoosh, "whoosh": M.whoosh, "thud": M.thud,
        "whistle": M.whistle_soft, "swish": M.swish, "knock": M.knock}
-DUR = {"birds": M.birds, "crowd": lambda d: M.crowd_soft(d) * 1.6, "ticks": M.ticks, "siren": siren}
+DUR = {"birds": M.birds, "crowd": lambda d: M.crowd_voices(d) * 1.5, "ticks": M.ticks, "siren": siren}
 for e in FX["fx"]:
     name, fr, gain = e[0], e[1], e[2]
-    if name in DUR: put(DUR[name](e[3]), fr / FPS, gain)
-    elif name == "roar": put(M.roar_soft(e[3] if len(e) > 3 else 2.5), fr / FPS, gain)
+    if name in DUR: put(DUR[name](e[3]), fr / FPS, gain, amb)
+    elif name == "roar": put(M.roar_voices(e[3] if len(e) > 3 else 2.5), fr / FPS, gain, amb)
     else: put(GEN[name](), fr / FPS, gain)
+mix += amb * (1 - 0.65 * np.clip(envv / 0.05, 0, 1))
 if FX.get("swoosh_beats", True):
     for st in T['starts'][1:]: put(M.swoosh(), st - 0.12, 0.9)
 mix = mix / max(1e-6, np.abs(mix).max()) * 0.92

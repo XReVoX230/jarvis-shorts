@@ -11,6 +11,11 @@ def amp_shots(SH, minmove=0.9, k=1.5):
         if d.length < minmove: d = d + (T0 - P0).normalized() * (minmove - d.length)
         out.append((f0, f1, tuple(P0), tuple(P0 + d), t0, t1))
     return out
+def stext(name, body, f0, f1=None, size=0.3, rgb=(1, 0.85, 0.2), y=1.05):
+    o = T(name, body, (0, 0, 0), size, rgb); o.parent = cam; o.location = (0, y, -3.0); o.rotation_euler = (0, 0, 0)
+    lines = body.split("\n"); w = max(len(l) for l in lines) * size * 0.66
+    s = min(1.0, 1.5 / max(w, 1e-3))
+    return show(o, f0, f1, s)
 def birds(name, X, z, n, seed=1, y=6):
     r = random.Random(seed)
     for i in range(n):
@@ -91,22 +96,22 @@ lus = T2("P_lus", (X + 1.4, 1.0, 0), "suit", top_hat, skin=0, hair=2); mustache(
 bag = money("P_bag", (0, -0.05, 0.85), 0.8, poi.bb)
 ex(poi, "greedy", 1); poi.arm("R", "hold", 1); poi.arm("L", "point", 30)
 ex(lus, "smug", 1); lus.arm("L", "wave1", 40)
-show(T("P_t_1925", "1925", (X + 1.2, 1, 3.6), 0.9, (1, 0.85, 0.2)), 68, 120)
-show(T("P_t_con", "CON MAN", (X + 1.4, 0.4, 2.55), 0.45, (1, 0.3, 0.25)), 155, 230)
+stext("P_t_1925", "1925", 68, 120, 0.42, (1, 0.85, 0.2))
+stext("P_t_con", "CON MAN", 155, 230, 0.37, (1, 0.3, 0.25))
 ex(lus, "greedy", 154); lus.arms("hips", 154)
 ex(poi, "shock", 186); qmark("P_q0", (X - 0.4, 0.2, 2.3), 196, 0.45, f_off=233)
 # b1 kule pahalı
-show(T("P_t_paris", "PARIS", (X + 1.5, 2, 4.2), 0.9, (1, 1, 1)), 236, 300)
+stext("P_t_paris", "PARIS", 236, 300, 0.42, (1, 1, 1))
 for k in range(16):
     co = C(f"P_coin{k}", 0.2, GOLD, (X + 1.5 + (k - 4) * 0.5, 9, 6), 1, 1, 0.03)
     f0 = 380 + k * 4; keys(co, "location", [(f0, (X + 1.5 + (k - 4) * 0.5, 9, 7.5)), (f0 + 30, (X + 1.5 + (k - 4) * 0.7, 9, 0.2))]); span(co, f0, 454)
-show(T("P_t_cost", "$$$", (X + 1.5, 9, 9.6), 1.2, (0.3, 0.85, 0.35)), 402, 452)
+stext("P_t_cost", "$$$", 402, 452, 0.42, (0.3, 0.85, 0.35))
 for f in range(366, 452, 6):
     tw.rotation_euler[1] = 0.012 if (f // 6) % 2 else -0.012; tw.keyframe_insert("rotation_euler", index=1, frame=f)
 tw.rotation_euler[1] = 0; tw.keyframe_insert("rotation_euler", index=1, frame=455)
 for k, f in enumerate((370, 384, 398)): puff(f"P_pf{k}", (X + 1.5 + (k - 1) * 1.2, 9.5, 3 + k * 1.5), f, 6, k)
 # b4 hurdaya
-show(T("P_t_scrap", "FOR SCRAP?!", (X + 1.5, 2, 5.0), 0.8, (1, 0.3, 0.25)), 790, 836)
+stext("P_t_scrap", "FOR SCRAP?!", 790, 836, 0.42, (1, 0.3, 0.25))
 for f in range(780, 836, 4):
     tw.rotation_euler[1] = 0.03 if (f // 4) % 2 else -0.03; tw.keyframe_insert("rotation_euler", index=1, frame=f)
 tw.rotation_euler[1] = 0; tw.keyframe_insert("rotation_euler", index=1, frame=838)
@@ -131,12 +136,12 @@ for k in range(5):
     stm = C(f"N_stm{k}", 0.06, (1, 1, 1), (X + 1.5, 0.2, 1.1), 1, 1, 0); f0 = 305 + k * 40
     keys(stm, "location", [(f0, (X + 1.5, 0.2, 1.1)), (f0 + 40, (X + 1.6, 0.2, 1.7))]); span(stm, f0, f0 + 40)
 ex(lusN, "neutral", 305); lusN.arms("hold", 305)
-show(T("N_t_head", "1925 NEWS", (X + 0.1, -0.2, 2.75), 0.36, (1, 1, 1)), 309, 376)
+stext("N_t_head", "1925 NEWS", 309, 376, 0.37, (1, 1, 1))
 popout(pap, 518, 1.0); ex(lusN, "smug", 508); ex(lusN, "greedy", 536); lusN.arms("up", 536)
 bulb = EM("N_bulb", (X + 0.1, 0.3, 2.45)); C("N_b1", 0.28, (1, 0.95, 0.4), (0, 0, 0), 1, 1.1, 0.03, bulb)
 R("N_b2", 0.18, 0.16, (0.6, 0.6, 0.62), (0, 0, -0.33), 0.02, bulb); show(bulb, 536, None)
 rays("N_rays", (X + 0.1, 0.35, 2.45), 0.9, 10, (1, 0.95, 0.5), 536, 553, speed=0.03)
-show(T("N_t_name", "VICTOR\nLUSTIG", (X + 0.1, -0.2, 2.8), 0.36, (1, 0.85, 0.2)), 476, 530)
+stext("N_t_name", "VICTOR\nLUSTIG", 476, 530, 0.37, (1, 0.85, 0.2))
 
 # ======================= OTEL (X=100) =======================
 X = 100
@@ -153,7 +158,7 @@ R("H_table", 3.2, 0.1, (0.45, 0.28, 0.15), (X + 0.4, 0.2, 0.85), 0.02)
 for k in (-1, 1): S(f"H_tl{k}", [(0, 0), (0, 0.85)], 0.06, (0.3, 0.2, 0.12), (X + 0.4 + k * 1.4, 0.2, 0))
 lusH = T2("H_lus", (X - 1.8, 0.6, 0), "suit", top_hat, skin=0, hair=2); mustache(lusH); sash(lusH)
 for p in ("H_lus_sash", "H_lus_medal"): bpy.data.objects[p].scale = (0.001,) * 3; popin(bpy.data.objects[p], 575, 1.0, 8)
-show(T("H_t_off", "\"OFFICIAL\"", (X - 1.8, -0.2, 2.8), 0.38, (1, 0.85, 0.2)), 580, 616)
+stext("H_t_off", "\"OFFICIAL\"", 580, 616, 0.37, (1, 0.85, 0.2))
 ex(lusH, "smug", 553); lusH.arms("hips", 575)
 dealers = []
 for k in range(4):
@@ -161,22 +166,22 @@ for k in range(4):
     d.walk(620 + k * 6, 660 + k * 6, -2.4 - (k == 0) * 0.0, step=5)
     ex(d, "neutral", 618); dealers.append(d)
 poiH = dealers[0]
-show(T("H_t_hotel", "FANCY HOTEL", (X + 0.4, 3, 3.6), 0.5, (1, 0.85, 0.2)), 680, 705)
+stext("H_t_hotel", "FANCY HOTEL", 680, 705, 0.37, (1, 0.85, 0.2))
 stamp = T("H_t_secret", "TOP\nSECRET", (X - 1.8, -0.3, 2.65), 0.42, (1, 0.2, 0.2))
 stamp.rotation_euler = (math.radians(90), math.radians(-10), 0); show(stamp, 716, 757)
 lusH.arm("R", "point", 716); ex(lusH, "greedy", 760)
 for k, d in enumerate(dealers): ex(d, "shock", 762 + k * 2); ex(d, "greedy", 808 + k * 2)
-show(T("H_t_name", "ANDRÉ\nPOISSON", (X + 1.2, -0.2, 2.7), 0.34, (1, 1, 1)), 860, 916)
+stext("H_t_name", "ANDRÉ\nPOISSON", 860, 916, 0.37, (1, 1, 1))
 poiH.arms("up", 884); poiH.hop(884, 0.2)
 for k in range(8):
     b = bill(f"H_bill{k}", (X + 1.2, 0.0, 1.2))
     f0 = 922 + k * 4; keys(b, "location", [(f0, (X + 1.2, 0.0, 1.2)), (f0 + 8, (X - 0.3, -0.1, 1.9 + (k % 3) * 0.2)), (f0 + 16, (X - 1.6, 0.1, 1.1))])
     keys(b, "rotation_euler", [(f0, 0.0), (f0 + 16, 6.0)], index=1); span(b, f0, f0 + 17)
-show(T("H_t_bribe", "+ BRIBE", (X - 0.5, -0.2, 2.6), 0.45, (0.3, 0.9, 0.4)), 959, 972)
+stext("H_t_bribe", "+ BRIBE", 959, 972, 0.37, (0.3, 0.9, 0.4))
 ex(lusH, "greedy", 922); lusH.arms("up", 930)
 # b7: geri dönüş
 lusH.walk(1133, 1160, 1.2, step=5)
-show(T("H_t_again", "AGAIN?!", (X - 0.4, -0.2, 2.7), 0.5, (1, 0.85, 0.2)), 1174, 1198)
+stext("H_t_again", "AGAIN?!", 1174, 1198, 0.37, (1, 0.85, 0.2))
 ex(lusH, "smug", 1170); lusH.arm("L", "wave1", 1170)
 
 # ======================= İSTASYON (X=150) =======================
@@ -199,7 +204,7 @@ sign = R("T_sign", 2.4, 0.7, (0.12, 0.2, 0.45), (X - 1.8, 2.5, 3.6), 0.03); T("T
 lusT = T2("T_lus", (X - 2.5, 0.4, 0), "suit", top_hat, skin=0, hair=2); mustache(lusT)
 case = R("T_case", 0.5, 0.35, (0.45, 0.28, 0.15), (0.35, -0.05, 0.55), 0.02); case.parent = lusT.bb
 lusT.walk(973, 1040, 4.2, step=4); ex(lusT, "greedy", 973); lusT.arm("R", "hold", 973)
-show(T("T_t_flee", "GONE!", (X + 1.0, 0, 2.6), 0.5, (1, 0.85, 0.2)), 1021, 1050)
+stext("T_t_flee", "GONE!", 1021, 1050, 0.37, (1, 0.85, 0.2))
 
 # ======================= POLİS (X=200) =======================
 X = 200
@@ -210,7 +215,7 @@ R("Q_sb", 3.4, 0.7, (0.1, 0.15, 0.35), (X, 4.96, 3.1), 0.03); T("Q_sbt", "POLICE
 floor("Q_st", X - 20, X + 20, -8, 5, 10, 1, (0.7, 0.68, 0.62), (0.66, 0.64, 0.58))
 poiQ = T2("Q_poi", (X - 0.6, 0.6, 0), "navy", flat_cap, skin=1, hair=1)
 ex(poiQ, "sad", 1053); blush(poiQ, 1078, 1132)
-show(T("Q_t_emb", "TOO\nEMBARRASSED", (X - 1.4, 0.0, 2.7), 0.28, (1, 0.5, 0.6)), 1080, 1130)
+stext("Q_t_emb", "TOO\nEMBARRASSED", 1080, 1130, 0.37, (1, 0.5, 0.6))
 poiQ.walk(1100, 1132, -2.5, step=5)
 bu = T2("Q_buy", (X + 1.6, 0.6, 0), "worker", skin=2, hair=0, scale=0.97)
 cop = T2("Q_cop", (X + 0.5, 0.8, 0), "police", police_hat, skin=0, hair=0)
@@ -224,7 +229,7 @@ lusQ.root.location.x -= 30; lusQ.root.keyframe_insert("location", frame=1); lusQ
 ex(lusQ, "shock", 1268); lusQ.arms("up", 1268)
 lusQ.walk(1275, 1320, -4.5, step=3); cop.walk(1282, 1325, -3.5, step=3)
 for k, f in enumerate(range(1270, 1325, 8)): flash(f"Q_sir{k}", (X - 1 + (k % 2) * 2, 1.5, 3.2), [f], 0.35)
-show(T("Q_t_esc", "ESCAPED!", (X - 1.2, 0, 2.7), 0.5, (1, 0.85, 0.2)), 1290, 1325)
+stext("Q_t_esc", "ESCAPED!", 1290, 1325, 0.37, (1, 0.85, 0.2))
 
 # ======================= ALCATRAZ (X=250) =======================
 X = 250
@@ -238,7 +243,7 @@ for k in range(10): R(f"A_jw{k}", 0.25, 0.4, (0.2, 0.2, 0.25), (X - 2.6 + k * 0.
 R("A_tower", 0.8, 2.6, (0.88, 0.85, 0.78), (X + 3.6, 9.94, 4.0), 0.03)
 lb = PL("A_lb", [(-0.1, 0), (0.1, 0), (2.4, -8), (-2.4, -8)], (1, 1, 0.8), (X + 3.6, 9.9, 5.2), 0)
 _wave_mod(lb, "rotation_euler", 1, 0.6, 70); birds("A_bd", X, 6, 8, 9, 8)
-show(T("A_t_alc", "ALCATRAZ", (X, 8, 6.2), 1.0, (1, 0.85, 0.2)), 1371, 1399)
+stext("A_t_alc", "ALCATRAZ", 1371, 1399, 0.42, (1, 0.85, 0.2))
 lusA = T2("A_lus", (X, -2, 0), "stripes", skin=0, hair=2); mustache(lusA)
 for k in range(9): span(S(f"A_bar{k}", [(0, 0), (0, 3)], 0.06, (0.25, 0.25, 0.28), (X - 1.2 + k * 0.3, -2.6, 0)), 1400, None)
 for k in range(6): R(f"A_st{k}", 0.6, 0.06, (0.15, 0.15, 0.18), (0, -0.075, 0.55 + k * 0.12), 0, lusA.bb)
@@ -253,8 +258,10 @@ SHOTS = [
     sh(186, 233, 0, (-0.9, -2.6, 1.45), (-0.9, -2.2, 1.45), (-0.8, 0.4, 1.4)),
     sh(234, 304, 0, (1.5, -10, 1.5), (1.5, -9, 4.0), (1.5, 8, 3.5), (1.5, 8, 7.5)),
     sh(305, 377, 50, (0.4, -2.8, 1.7), (0.2, -2.3, 1.7), (0.1, 0.4, 1.6)),
-    sh(378, 454, 0, (1.5, -9, 6.5), (1.5, -7.5, 7.5), (1.5, 9, 6.5), (1.5, 9, 8.0)),
-    sh(455, 518, 50, (-1.5, -4.2, 1.5), (-0.6, -3.8, 1.6), (0.4, 0.4, 1.3)),
+    sh(378, 415, 0, (1.5, -9, 6.5), (1.5, -7.5, 7.5), (1.5, 9, 6.5), (1.5, 9, 8.0)),
+    sh(416, 454, 0, (4.5, -6, 2.0), (2.5, -5, 3.5), (1.5, 9, 5.0), (1.5, 9, 7.0)),
+    sh(455, 486, 50, (-1.5, -4.2, 1.5), (-0.6, -3.8, 1.6), (0.4, 0.4, 1.3)),
+    sh(487, 518, 50, (1.4, -2.8, 1.3), (0.6, -2.4, 1.4), (0.3, 0.4, 1.3)),
     sh(519, 552, 50, (0.1, -2.6, 2.0), (0.1, -2.2, 2.1), (0.1, 0.4, 2.0)),
     sh(553, 617, 100, (-2.2, -3.2, 1.6), (-1.6, -2.8, 1.6), (-1.8, 0.6, 1.6)),
     sh(618, 705, 100, (0, -8, 2.6), (1.2, -7.2, 2.4), (0, 2, 2.0), (1.0, 2, 2.0)),
@@ -268,9 +275,11 @@ SHOTS = [
     sh(1053, 1099, 200, (-0.6, -2.8, 1.5), (-0.6, -2.4, 1.5), (-0.6, 0.6, 1.45)),
     sh(1100, 1132, 200, (-1, -6, 2), (-2, -5.5, 2), (-1, 1, 1.6), (-2.5, 1, 1.6)),
     sh(1133, 1198, 100, (-0.8, -4.0, 1.6), (-0.4, -3.4, 1.7), (-0.4, 0.6, 1.6)),
-    sh(1199, 1267, 200, (1.0, -4.6, 1.7), (0.8, -4.0, 1.8), (1.0, 0.7, 1.5)),
+    sh(1199, 1232, 200, (1.0, -4.6, 1.7), (0.8, -4.0, 1.8), (1.0, 0.7, 1.5)),
+    sh(1233, 1267, 200, (-0.6, -2.8, 1.3), (0.2, -2.4, 1.5), (0.4, 0.7, 1.4)),
     sh(1268, 1325, 200, (-0.5, -6.5, 1.8), (-2.5, -6.0, 1.8), (-0.5, 0.6, 1.4), (-3.0, 0.6, 1.4)),
-    sh(1326, 1399, 250, (0, -9, 3.5), (0, -8, 4.2), (0, 9, 3.5), (0, 9, 4.5)),
+    sh(1326, 1362, 250, (0, -9, 3.5), (0, -8, 4.2), (0, 9, 3.5), (0, 9, 4.5)),
+    sh(1363, 1399, 250, (-4, -6, 1.5), (-2, -5.5, 2.5), (0, 9, 3.2), (0, 9, 3.8)),
     sh(1400, 1451, 250, (0.2, -5.2, 1.5), (0.1, -4.6, 1.55), (0.1, -2, 1.45)),
 ]
 

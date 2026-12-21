@@ -349,3 +349,33 @@ def whistle_soft():
         e = np.minimum(1, np.minimum(tt / 0.015, (d - tt) / 0.04)).clip(0, 1)
         out += [(w * e).astype(np.float32), np.zeros(int(SR * 0.07), np.float32)]
     return np.concatenate(out)
+
+# --- insan sesli kalabalık (21 Ara v2): onlarca "ses telinden" (gırtlak darbesi + ünlü formantları) oluşan taraftar sesi ---
+def _formant(x, fc, bw):
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
+    return np.fft.irfft(X * np.exp(-0.5 * ((f - fc) / bw) ** 2), len(x)).astype(np.float32)
+def crowd_voices(dur, level=0.06, seed=5, cheer=0.0, nv=48):
+    r = np.random.default_rng(seed); n = int(SR * dur); t = np.arange(n) / SR
+    src = np.zeros(n, np.float32)
+    for v in range(nv):
+        f0 = r.uniform(95, 260) * (1 + cheer * 0.35)
+        glide = 1 + 0.06 * np.sin(2 * np.pi * r.uniform(0.1, 0.5) * t + r.uniform(0, 6)) + cheer * 0.12 * np.minimum(1, t / 0.6)
+        jit = 1 + 0.01 * np.sin(2 * np.pi * r.uniform(4, 7) * t)
+        ph = np.cumsum(f0 * glide * jit) / SR
+        saw = (2 * (ph % 1) - 1).astype(np.float32)
+        # her ses kendi zamanında bağırıp susar
+        on = np.zeros(n, np.float32); k = int(r.uniform(0, 0.6) * SR)
+        while k < n:
+            L = int(r.uniform(0.25, 1.3) * SR); a = r.uniform(0.4, 1.0)
+            seg = np.sin(np.linspace(0, np.pi, min(L, n - k))) ** 0.7 * a
+            on[k:k + len(seg)] += seg.astype(np.float32); k += L + int(r.uniform(0.0, 0.6) * SR)
+        src += saw * on
+    vow = 0.5 + 0.5 * np.sin(2 * np.pi * 0.23 * t)   # "aaa" ile "ooo" arasında gezinir
+    out = _formant(src, 700, 160) * (0.6 + 0.4 * vow) + _formant(src, 500, 130) * (1 - 0.5 * vow) + _formant(src, 1150, 220) * 0.55 + _formant(src, 2500, 350) * 0.12
+    out += _band(r.standard_normal(n).astype(np.float32), 200, 900) * 0.25 * np.sqrt(np.mean(out ** 2))
+    fade = np.minimum(1, np.minimum(t / 0.3, (dur - t) / 0.5)).clip(0, 1)
+    return (out / (np.sqrt(np.mean(out ** 2)) + 1e-9) * level * fade).astype(np.float32)
+def roar_voices(dur=2.5, seed=13):
+    x = crowd_voices(dur, 0.1, seed, cheer=1.0, nv=64); t = np.arange(len(x)) / SR
+    e = np.minimum(1, t / 0.3) * np.exp(-np.maximum(0, t - 1.0) * 0.9)
+    return (x * (0.35 + 0.9 * e)).astype(np.float32)
