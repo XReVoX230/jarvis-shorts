@@ -1,0 +1,17 @@
+{
+ "id": "ts2-wxtest",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "beats": [
+  "You're a scientist in 2012. This island has been on your maps for 136 years... but it never existed. How?",
+  "Its name was Sandy Island. It sat in the Coral Sea, between Australia and New Caledonia.",
+  "It was on nautical charts, in atlases, even on Google Earth.",
+  "In November 2012, an Australian research ship sailed there to study the seafloor.",
+  "But the instruments showed water fourteen hundred meters deep.",
+  "They sailed right where the island should be... Nothing. Just open ocean.",
+  "France had quietly removed it from its charts back in 1974, but the mistake survived on other maps for decades.",
+  "Scientists even wrote it an obituary. Sandy Island, 1876 to 2012.",
+  "So next time you trust a map... ask yourself: who actually went there?"
+ ],
+ "tempo": 1.07
+}

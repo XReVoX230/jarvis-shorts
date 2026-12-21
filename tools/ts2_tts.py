@@ -4,6 +4,12 @@ durs = []
 for i, line in enumerate(cfg["beats"]):
     f = f"{out}/b{i}.wav"
     subprocess.run([sys.executable, "server/tools/local_tts.py", "kokoro", f, cfg.get("voice", "am_michael"), str(cfg.get("speed", 1.0))], input=line.encode(), check=True)
+    if cfg.get("tempo"):  # sessizlik kırp + hızlandır (eskiden yerelde yapılıyordu)
+        tmp = f + ".tmp.wav"
+        af = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+              f"atempo={cfg['tempo']}")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f, "-af", af, "-ar", "24000", "-ac", "1", tmp], check=True)
+        os.replace(tmp, f)
     with wave.open(f) as w: durs.append(round(w.getnframes() / w.getframerate(), 3))
 json.dump({"beats": cfg["beats"], "durs": durs}, open(f"{out}/durs.json", "w"), indent=1)
 print(durs, sum(durs))

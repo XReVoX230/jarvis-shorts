@@ -2,7 +2,10 @@
 import json, re, sys
 T = json.load(open(sys.argv[1])); D = json.load(open(sys.argv[2])); out = sys.argv[3]
 KEY = {"AIR", "RUBBER", "DOZENS", "SPEAKERS", "FAKE", "SKY", "WRONG", "SECRET", "FIFTY", "NAME", "GHOST", "ARMY.", "AIR.", "RUBBER.", "FIGHT.", "YEARS.", "IT?"}
-if len(sys.argv) > 4: KEY = {k.strip().upper() for k in sys.argv[4].split(",")}
+WJ = next((a[8:] for a in sys.argv if a.startswith("--words=")), None)
+args = [a for a in sys.argv if not a.startswith("--words=")]
+if len(args) > 4: KEY = {k.strip().upper() for k in args[4].split(",")}
+WORDS = json.load(open(WJ))["words"] if WJ else None
 def ts(x):
     h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60
     return f"{h}:{m:02d}:{s:05.2f}"
@@ -25,8 +28,15 @@ for i, (line, st, du) in enumerate(zip(D["beats"], T["starts"], D["durs"])):
             groups.append(cur); cur = []
     if cur: groups.append(cur)
     tot = sum(len(" ".join(g)) + 4 for g in groups); t = st
-    for g in groups:
+    wt = WORDS[i] if WORDS and i < len(WORDS) and len(WORDS[i]) == len(words) else None
+    k0 = 0
+    for gi, g in enumerate(groups):
         d = du * (len(" ".join(g)) + 4) / tot
+        if wt:  # gerçek kelime zamanları: grup ilk kelimesi söylendiğinde çıkar
+            t = st + wt[k0]["s"]
+            k1 = k0 + len(g)
+            d = (st + wt[k1]["s"] - t) if k1 < len(wt) else (wt[-1]["e"] + 0.25 - wt[k0]["s"])
+            k0 = k1
         txt = []
         for w in g:
             W = w.upper()
