@@ -22,6 +22,7 @@ for (let i = 0; i < 4; i++) {
   const weak = Object.entries(h.properties).sort((a, b) => a[1] - b[1])[0][0];
   fb = `Hook scored ${h.verdict}/100, weakest: ${weak}. Use "You/your", a concrete number, a stakes word (never/before/stop) and a question. ${words > 135 ? 'Too long, cut words.' : words < 80 ? 'Too short.' : ''}`;
 }
+best.title = best.title || idea.title; best.description = best.description || '';
 const id = idea.id, cfg = `ci/ts2_${id}.json`;
 fs.writeFileSync(path.join(ROOT, cfg), JSON.stringify({ id: `ts2-${id}`, voice: idea.voice || 'am_michael', speed: 1.05, tempo: 1.07, beats: best.beats }, null, 0));
 fs.writeFileSync(path.join(ROOT, `ci/ts2_${id}-yukleme.txt`), `KANAL: ${idea.channel}\n\nBAŞLIK:\n${best.title}\n\nAÇIKLAMA:\n${best.description}\n\n#shorts #truestory ${idea.channel === 'goallore' ? '#football #footballhistory' : '#history #mystery'}\n\nHOOK PUANI: ${best.h.verdict} (${best.h.band}) | ${best.words} kelime\n\nSAHNE FİKİRLERİ:\n${(best.visuals || []).map((v, i) => `${i + 1}. ${v}`).join('\n')}\n\n⚠️ Bilgileri JARVIS animasyondan önce kontrol edecek.\n`);

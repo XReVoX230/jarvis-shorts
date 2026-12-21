@@ -11,8 +11,10 @@
   "id": "eiffel",
   "channel": "lorebyte",
   "voice": "am_michael",
-  "title": "The Man Who Sold the Eiffel Tower. Twice.",
-  "facts": "Victor Lustig, con artist. In 1925 he posed as a French government official, told scrap metal dealers the Eiffel Tower would be sold for scrap because it was costly to maintain, and took money from a dealer (Andre Poisson) who was too embarrassed to go to the police. Lustig later tried the same scam again. He was eventually arrested in the US for counterfeiting and sent to Alcatraz."
+  "title": "The Man Who Sold the Eiffel Tower",
+  "facts": "Victor Lustig, con artist. In 1925 he posed as a French government official, told scrap metal dealers the Eiffel Tower would be sold for scrap because it was costly to maintain, and took money from a dealer (Andre Poisson) who was too embarrassed to go to the police. Lustig later tried the same scam again. He was eventually arrested in the US for counterfeiting and sent to Alcatraz. Note: the second attempt failed - the new buyer went to the police and Lustig fled. Do NOT say he sold it twice.",
+  "done": "2026-12-21",
+  "cfg": "ci/ts2_eiffel.json"
  },
  {
   "id": "leicester",
