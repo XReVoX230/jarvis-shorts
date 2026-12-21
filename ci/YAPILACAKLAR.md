@@ -8,4 +8,4 @@
 2. **Hafta sonu kontrolü:** 20 Ara Lorebyte + 21 Ara Goal Lore boşlukları, izlenmeler (dil/kategori düzeltmesinin etkisi), 2D videoların performansı
 3. **Otomatik üretim kuralları:** aynı konu tekrarı engeli (ör. "Goalkeeper With 131 Goals" tekrar üretildi), aynı format en fazla 2 gün üst üste, hook ≥62 + motion_qa zorunlu
 4. Lorebyte günlük Short'un 14 ve 17 Aralık'ta neden atlandığını araştır
-5. Otomatik üretim: motion_qa'dan geçmeyen videoyu gönderme; "A TRUE STORY" etiketi sadece gerçek hikayelerde (18 Ara korku Short'u: durgun %90, 'A TRUE STORY?' yazıyordu)
+5. Otomatik üretim: motion_qa'dan geçmeyen videoyu gönderme; "A TRUE STORY" etiketi sadece gerçek hikayelerde (18 Ara korku Short'u: durgun %90, 'A TRUE STORY?' yazıyordu) ✅ (21 Ara: kapı + konu tekrarı kapısı eklendi)

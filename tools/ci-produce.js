@@ -53,7 +53,31 @@ function fixHashtags(text, ch, fmt) {
 let CUR_FMT = 'story';
 
 // Videoyu doğrudan telefona gönderir (ntfy eki, en fazla ~15 MB, 3 saat saklanır)
+// Akıcılık kapısı: motion_qa geçmeyen video "_QA_KALDI" adıyla işaretlenir, yüklenmez
+function motionGate(file) {
+  const r = spawnSync(process.env.PYTHON_BIN || 'python3', [path.join(ROOT, 'tools/motion_qa.py'), file], { encoding: 'utf8' });
+  const rep = (r.stdout || '').trim().split('\n')[0] || 'motion_qa çalışmadı';
+  if (r.status === 0) return { ok: true, rep };
+  const bad = file.replace(/\.mp4$/, '_QA_KALDI.mp4');
+  try { fs.renameSync(file, bad); const t = file.replace(/\.mp4$/, '.txt'); if (fs.existsSync(t)) fs.appendFileSync(t, `\n⛔ AKICILIK KONTROLÜ GEÇMEDİ — YÜKLEME!\n${rep}\n`); } catch {}
+  return { ok: false, rep, bad };
+}
+
+// Konu tekrarı kapısı: son 30 başlıkla anahtar kelime/sayı örtüşmesi yüksekse yükleme
+const STOP = new Set('the a an of and to in on for vs is was who that this with how why what his her their your you shorts surprise'.split(' '));
+const keys = (t) => new Set(String(t).toLowerCase().replace(/#\w+/g, '').match(/[a-z0-9']+/g)?.filter((w) => w.length > 2 && !STOP.has(w)) || []);
+function dupOf(ch, title) {
+  const k = keys(title); const prev = (hist[ch.id] || []).slice(0, -1).slice(-30);
+  for (const p of prev) { const q = keys(p); const inter = [...k].filter((w) => q.has(w)).length; const num = [...k].some((w) => /^\d{2,}$/.test(w) && q.has(w));
+    if (inter / Math.max(1, Math.min(k.size, q.size)) >= 0.6 || (num && inter >= 2)) return p; }
+  return null;
+}
+
 async function sendVideo(file, fname, ch, plan, duration) {
+  const dup = dupOf(ch, plan.title);
+  if (dup) { const bad = file.replace(/\.mp4$/, '_TEKRAR.mp4'); try { fs.renameSync(file, bad); } catch {} await ntfy(`JARVIS · ${ch.name} KONU TEKRARI ⛔`, `${plan.title}\n≈ "${dup}"\nYÜKLEME.`, 4, ['no_entry']); return; }
+  const qa = motionGate(file); console.log(`[motion_qa] ${qa.rep} → ${qa.ok ? 'GEÇTİ' : 'KALDI'}`);
+  if (!qa.ok) { await ntfy(`JARVIS · ${ch.name} videosu KALİTEDEN KALDI ⛔`, `${plan.title}\n\nAkıcılık kontrolü geçmedi, YÜKLEME.\n${qa.rep}`, 4, ['no_entry']); return; }
   const topic = process.env.NTFY_TOPIC; if (!topic) return;
   const server = (process.env.NTFY_SERVER || 'https://ntfy.sh').replace(/\/$/, '');
   const msg = `${plan.title}\n\n${plan.description}\n\n(${Math.round(duration)} sn)`;
@@ -169,7 +193,7 @@ async function pixelStoryOne(ch, n) {
   const name = `${today}_${ch.id}_${n}`;
   const file = path.join(OUT, `${name}.mp4`);
   const c = (ch.color || '#aa6eff').replace('#', '');
-  const spec = { series: ch.name.toUpperCase(), sub: ch.storyLabel || 'TRUE STORY', host: ch.host || 'hero', host_talks: true, color: [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16)), out: file, beats };
+  const spec = { series: ch.name.toUpperCase(), sub: ch.storyLabel || (plan.true_story ? 'TRUE STORY' : 'STORY'), host: ch.host || 'hero', host_talks: true, color: [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16)), out: file, beats };
   fs.writeFileSync(path.join(dir, 'spec.json'), JSON.stringify(spec));
   const r = spawnSync(process.env.PYTHON_BIN || 'python3', [path.join(ROOT, 'server/tools/rpg.py'), path.join(dir, 'spec.json')], { encoding: 'utf8' });
   if (r.status !== 0) throw new Error('piksel hikâye: ' + (r.stderr || r.stdout || '').trim().split('\n').slice(-3).join(' | '));
@@ -397,7 +421,7 @@ async function horrorShortOne(ch, n, series, sf, key) {
   const { beats, lines, t } = await h3dVoice(ch, dir, src);
   const name = `${today}_${ch.id}_${n}`;
   const file = path.join(OUT, `${name}.mp4`);
-  await h3dRender(dir, { series: label, episode: series.oneshots.length + 1, subtitle: 'A TRUE STORY?', accent: ch.color || '#a26eff', clock: '3:00', w: 720, h: 1280, fps: 30, beats }, lines, file);
+  await h3dRender(dir, { series: label, episode: series.oneshots.length + 1, subtitle: 'A HORROR STORY', accent: ch.color || '#a26eff', clock: '3:00', w: 720, h: 1280, fps: 30, beats }, lines, file);
   fs.rmSync(dir, { recursive: true, force: true });
   series.oneshots.push({ date: today, title: ep.title, genre });
   fs.writeFileSync(sf, JSON.stringify(series, null, 1));
