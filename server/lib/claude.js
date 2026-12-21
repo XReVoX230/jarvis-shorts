@@ -862,3 +862,19 @@ ${avoid}`;
   { const hk = await boostHook(plan.beats[0].line, { context: plan.beats.slice(0, 4).map((b) => b.line).join(' '), voice: 'mysterious football storyteller' }); plan.beats[0].line = hk.line; plan.hookScore = hk.score; }
   return plan;
 }
+
+// TS2 yarı otomatik: 2D video için anlatım senaryosu (animasyonu JARVIS Blender'da elle yapar)
+export async function ts2Script(idea, { channel, feedback = '' } = {}) {
+  const prompt = `You write narration for a 35-50 second animated YouTube Short on the channel "${channel}".
+Story: ${idea.title}. Facts to build on: ${idea.facts}
+Rules:
+- 8 to 10 beats, each one short spoken sentence or two (max 22 words). Total 90-125 words.
+- Beat 1 is the hook: under 20 words, start with "You" or a shocking concrete detail, include a number or year if the facts have one, end with a question or "but". Put the most extreme moment FIRST.
+- Story arc: doubted/impossible -> turning point -> payoff. Make the viewer feel something.
+- ONLY use facts that are well documented. Never invent names, numbers, quotes or dates. If unsure, leave the detail out.
+- No real player faces or club logos are shown, so do not say "look at his face" etc.
+- Last beat: one-line payoff plus a direct question to the viewer (for comments).
+- Plain spoken English, no hashtags, no emojis inside beats.
+${feedback ? 'Fix this from the previous attempt: ' + feedback : ''}`;
+  return nimJSON(prompt, { beats: ['string'], title: 'YouTube title under 60 chars with one emoji, curiosity, no hashtags', description: '2-3 sentence description with the key facts', visuals: ['one short scene idea per beat for the animator'] }, { temperature: 0.8 });
+}

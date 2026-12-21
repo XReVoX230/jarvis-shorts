@@ -1,8 +1,7 @@
 name: Günlük video üretimi
 
 on:
-  schedule:
-    - cron: '23 5 * * *'   # her gün 08:23 (Türkiye saati)
+  # schedule kapatıldı (21 Ara): eski formatlar kaliteden kalıyordu, yerine ts2-paket.yml
   workflow_dispatch:
     inputs:
       channel:

@@ -1,0 +1,69 @@
+name: TS2 senaryo paketi (yarı otomatik)
+on:
+  schedule:
+    - cron: '23 5 * * *'   # her gün 08:23 TR
+  workflow_dispatch:
+    inputs:
+      channel: { description: 'goallore / lorebyte (boş = sıradaki)', required: false, default: '' }
+permissions:
+  contents: write
+concurrency: { group: ts2-paket, cancel-in-progress: false }
+jobs:
+  paket:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Senaryo yaz + hook puanla
+        id: p
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          JARVIS_MODEL: ${{ vars.JARVIS_MODEL }}
+          SCRIPT_MODEL: ${{ vars.SCRIPT_MODEL }}
+        run: |
+          npm ci --omit=dev --no-audit --no-fund
+          node tools/ts2_pack.mjs "${{ inputs.channel }}"
+      - name: Kaydet
+        if: steps.p.outputs.cfg != ''
+        run: |
+          git config user.name "JARVIS"; git config user.email "jarvis@users.noreply.github.com"
+          git add ci/ && git commit -qm "TS2 paket: ${{ steps.p.outputs.cfg }} [skip ci]" && (git push || (git pull --rebase origin main && git push))
+      - uses: actions/cache@v4
+        if: steps.p.outputs.cfg != ''
+        with: { path: ~/kokoro, key: kokoro-v1.0 }
+      - name: Ses (Kokoro)
+        if: steps.p.outputs.cfg != ''
+        env: { KOKORO_DIR: /home/runner/kokoro }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --quiet numpy scipy kokoro-onnx
+          mkdir -p ~/kokoro && cd ~/kokoro
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -s kokoro-v1.0.onnx ] || curl -sSfL -o kokoro-v1.0.onnx "$base/kokoro-v1.0.onnx"
+          [ -s voices-v1.0.bin ] || curl -sSfL -o voices-v1.0.bin "$base/voices-v1.0.bin"
+          cd $GITHUB_WORKSPACE && python3 tools/ts2_tts.py "${{ steps.p.outputs.cfg }}" out
+      - uses: actions/cache@v4
+        if: steps.p.outputs.cfg != ''
+        with: { path: ~/.cache, key: whisperx-align-v1 }
+      - name: Kelime zamanları (WhisperX)
+        if: steps.p.outputs.cfg != ''
+        continue-on-error: true
+        run: |
+          pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet whisperx num2words
+          python3 tools/ts2_align.py out
+      - name: Release + bildirim
+        if: steps.p.outputs.cfg != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          CFG="${{ steps.p.outputs.cfg }}"; TAG=$(basename "$CFG" .json | tr _ -)
+          cp "${CFG%.json}-yukleme.txt" out/ 2>/dev/null || true
+          gh release delete "$TAG" -y --cleanup-tag || true
+          gh release create "$TAG" out/* -t "TS2 paket $TAG" -n "Senaryo + ses + kelime zamanları. Animasyon JARVIS'te." --prerelease
+          [ -z "$NTFY_TOPIC" ] || curl -s -H "Title: JARVIS · Yeni 2D senaryo paketi" -H "Tags: clapper" \
+            -d "${{ steps.p.outputs.title }} (hook ${{ steps.p.outputs.hook }}). Ses hazır; animasyon için JARVIS'e 'paketi yap' de." "https://ntfy.sh/$NTFY_TOPIC"
