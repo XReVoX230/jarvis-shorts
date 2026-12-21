@@ -1,8 +1,41 @@
 [
- {"id":"trautmann","channel":"goallore","title":"He Played the Final With a Broken Neck","facts":"Bert Trautmann, German paratrooper captured in WWII, held in a POW camp in England, stayed after the war and became Manchester City goalkeeper in 1949 despite protests. 1956 FA Cup final vs Birmingham City: around the 75th minute he dived at an opponent's feet and was injured, kept playing (no substitutes then), City won 3-1. Days later an X-ray showed a broken bone in his neck. Footballer of the Year 1956."},
- {"id":"eiffel","channel":"lorebyte","voice":"am_michael","title":"The Man Who Sold the Eiffel Tower. Twice.","facts":"Victor Lustig, con artist. In 1925 he posed as a French government official, told scrap metal dealers the Eiffel Tower would be sold for scrap because it was costly to maintain, and took money from a dealer (Andre Poisson) who was too embarrassed to go to the police. Lustig later tried the same scam again. He was eventually arrested in the US for counterfeiting and sent to Alcatraz."},
- {"id":"leicester","channel":"goallore","title":"5000 to 1: Nobody Believed Them","facts":"Leicester City nearly got relegated in 2014-15, escaping with a late run. Bookmakers offered 5000-1 odds on them winning the 2015-16 Premier League. They won the title in May 2016, finishing 10 points clear. Manager Claudio Ranieri. Often called one of the greatest upsets in sports history."},
- {"id":"onoda","channel":"lorebyte","title":"He Kept Fighting WWII for 29 Years","facts":"Hiroo Onoda, Japanese intelligence officer, sent to Lubang Island in the Philippines in 1944 with orders never to surrender. He refused to believe leaflets saying the war had ended and stayed in the jungle. In 1974 a young Japanese traveler, Norio Suzuki, found him. Onoda only surrendered after his former commanding officer flew to the island and formally relieved him of duty. He came out in his uniform with his sword."},
- {"id":"maracanazo","channel":"goallore","title":"200,000 Fans Went Silent","facts":"1950 World Cup in Brazil, final group match at the Maracana in Rio, crowd officially around 173,000 and estimated near 200,000. Brazil only needed a draw and newspapers had already celebrated. Brazil scored first, then Uruguay scored twice (Schiaffino, then Ghiggia) and won 2-1. The stadium went silent. Brazilians call it the Maracanazo."},
- {"id":"mincemeat","channel":"lorebyte","title":"The Corpse That Fooled Hitler","facts":"Operation Mincemeat, 1943. British intelligence dressed a dead man as a fictional Royal Marines officer, Major William Martin, with fake letters suggesting the Allies would invade Greece and Sardinia instead of Sicily. A submarine released the body off the coast of Spain. The documents reached German intelligence; Germany moved forces, and the Allied invasion of Sicily followed in July 1943."}
+ {
+  "id": "trautmann",
+  "channel": "goallore",
+  "title": "He Played the Final With a Broken Neck",
+  "facts": "Bert Trautmann, German paratrooper captured in WWII, held in a POW camp in England, stayed after the war and became Manchester City goalkeeper in 1949 despite protests. 1956 FA Cup final vs Birmingham City: around the 75th minute he dived at an opponent's feet and was injured, kept playing (no substitutes then), City won 3-1. Days later an X-ray showed a broken bone in his neck. Footballer of the Year 1956.",
+  "done": "2026-12-21",
+  "cfg": "ci/ts2_trautmann.json"
+ },
+ {
+  "id": "eiffel",
+  "channel": "lorebyte",
+  "voice": "am_michael",
+  "title": "The Man Who Sold the Eiffel Tower. Twice.",
+  "facts": "Victor Lustig, con artist. In 1925 he posed as a French government official, told scrap metal dealers the Eiffel Tower would be sold for scrap because it was costly to maintain, and took money from a dealer (Andre Poisson) who was too embarrassed to go to the police. Lustig later tried the same scam again. He was eventually arrested in the US for counterfeiting and sent to Alcatraz."
+ },
+ {
+  "id": "leicester",
+  "channel": "goallore",
+  "title": "5000 to 1: Nobody Believed Them",
+  "facts": "Leicester City nearly got relegated in 2014-15, escaping with a late run. Bookmakers offered 5000-1 odds on them winning the 2015-16 Premier League. They won the title in May 2016, finishing 10 points clear. Manager Claudio Ranieri. Often called one of the greatest upsets in sports history."
+ },
+ {
+  "id": "onoda",
+  "channel": "lorebyte",
+  "title": "He Kept Fighting WWII for 29 Years",
+  "facts": "Hiroo Onoda, Japanese intelligence officer, sent to Lubang Island in the Philippines in 1944 with orders never to surrender. He refused to believe leaflets saying the war had ended and stayed in the jungle. In 1974 a young Japanese traveler, Norio Suzuki, found him. Onoda only surrendered after his former commanding officer flew to the island and formally relieved him of duty. He came out in his uniform with his sword."
+ },
+ {
+  "id": "maracanazo",
+  "channel": "goallore",
+  "title": "200,000 Fans Went Silent",
+  "facts": "1950 World Cup in Brazil, final group match at the Maracana in Rio, crowd officially around 173,000 and estimated near 200,000. Brazil only needed a draw and newspapers had already celebrated. Brazil scored first, then Uruguay scored twice (Schiaffino, then Ghiggia) and won 2-1. The stadium went silent. Brazilians call it the Maracanazo."
+ },
+ {
+  "id": "mincemeat",
+  "channel": "lorebyte",
+  "title": "The Corpse That Fooled Hitler",
+  "facts": "Operation Mincemeat, 1943. British intelligence dressed a dead man as a fictional Royal Marines officer, Major William Martin, with fake letters suggesting the Allies would invade Greece and Sardinia instead of Sicily. A submarine released the body off the coast of Spain. The documents reached German intelligence; Germany moved forces, and the Allied invasion of Sicily followed in July 1943."
+ }
 ]
