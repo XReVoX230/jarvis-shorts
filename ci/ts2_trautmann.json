@@ -1,1 +1,13 @@
-{"id":"ts2-trautmann","voice":"am_michael","speed":1.05,"tempo":1.07,"beats":["You played the 1956 FA Cup final with a broken neck. Would you keep going?","A German prisoner of war stayed in England after World War Two.","He signed for Manchester City in 1949 despite angry protests.","In the final he dived at an opponent's feet and broke a bone in his neck.","No substitutes existed, so he stayed on and helped his team win three one.","Days later an X ray revealed the break.","He was named Footballer of the Year in 1956.","Would you have played on through that pain?"]}
+{"id":"ts2-trautmann","voice":"am_michael","speed":1.05,"tempo":1.07,"beats":[
+"Your neck is broken, you can't be replaced, and 100,000 fans are watching. Would you stop before the final whistle?",
+"This is Bert Trautmann. His story starts as a German paratrooper in World War Two.",
+"He was captured, and sent to a prisoner of war camp in England.",
+"When the war ended, he didn't go home. He stayed, and played in goal for a local team.",
+"In 1949, Manchester City signed him. Thousands protested against a former German soldier.",
+"He won them over, one save at a time.",
+"Then came the 1956 FA Cup final at Wembley.",
+"With about fifteen minutes left, he dived at an attacker's feet, and a knee crashed into his neck.",
+"There were no substitutes. So he stayed in goal, in agony, and kept making saves.",
+"City won, three, one. Days later, an X-ray showed his neck was broken.",
+"The man they protested against became a legend. Would you have kept playing?"
+]}
