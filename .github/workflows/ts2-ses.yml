@@ -31,7 +31,7 @@ jobs:
         continue-on-error: true
         run: |
           pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install --quiet whisperx
+          pip install --quiet whisperx num2words
           python3 tools/ts2_align.py out
       - name: Release
         env: { GH_TOKEN: "${{ github.token }}" }
