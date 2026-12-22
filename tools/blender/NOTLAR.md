@@ -10,3 +10,8 @@
 - Işık: gündüz sıcak ışık + soğuk gölge; gün batımı alçak arka ışık + mor-mavi gölge. Duvar/zemin renkleri soluk, karakter canlı.
 - Karakter: göz kırpma 0.5-2.3 sn'de bir, 4 kare. Ayak altında temas gölgesi. Görsel tepki kelimeden 0-3 kare önce.
 - Çekimlerin ~1/3'ünde kameraya yakın ön plan nesnesi.
+
+## 2026-12-22 Goal Lore izleyici tutma (vidIQ)
+- Christmas Enemies (42 sn): 8,4 sn %100 -> 11,3 sn %66. Sonra 38. sn'ye kadar sadece %47'ye iniyor (benzer uzunluktakilerden iyi).
+- Dog/World Cup (47 sn, az örnek): 8,9 sn %80 -> 12,7 sn %44.
+- Ortak nokta: düşüş, kancadan sonraki "tarih + yer" cümlesine denk geliyor (varsayım). 2. cümle tarihle BAŞLAMASIN, 10. saniyeden önce yeni olay olsun, kanca sonu söylemesin.

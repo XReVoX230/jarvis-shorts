@@ -870,6 +870,8 @@ Story: ${idea.title}. Facts to build on: ${idea.facts}
 Rules:
 - 8 to 10 beats, each one short spoken sentence or two (max 22 words). Total 90-125 words.
 - Beat 1 is the hook: under 20 words, start with "You" or a shocking concrete detail, include a number or year if the facts have one, end with a question or "but". Put the most extreme moment FIRST.
+- Beats 2 and 3 (seconds 6-13) are where most viewers leave. NEVER start beat 2 with a date, a place or background ("20 December 1914...", "This is X..."). Beat 2 must continue the hook with an action or a new problem; slip the year in later as a few words. Something surprising must happen before second 10.
+- The hook must NOT reveal how the story ends.
 - Story arc: doubted/impossible -> turning point -> payoff. Make the viewer feel something.
 - ONLY use facts that are well documented. Never invent names, numbers, quotes or dates. If unsure, leave the detail out.
 - No real player faces or club logos are shown, so do not say "look at his face" etc.
