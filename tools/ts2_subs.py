@@ -3,8 +3,9 @@ import json, re, sys
 T = json.load(open(sys.argv[1])); D = json.load(open(sys.argv[2])); out = sys.argv[3]
 KEY = {"AIR", "RUBBER", "DOZENS", "SPEAKERS", "FAKE", "SKY", "WRONG", "SECRET", "FIFTY", "NAME", "GHOST", "ARMY.", "AIR.", "RUBBER.", "FIGHT.", "YEARS.", "IT?"}
 WJ = next((a[8:] for a in sys.argv if a.startswith("--words=")), None)
-args = [a for a in sys.argv if not a.startswith("--words=")]
+args = [a for a in sys.argv if not a.startswith("--")]
 if len(args) > 4: KEY = {k.strip().upper() for k in args[4].split(",")}
+MAXW = next((int(a[6:]) for a in sys.argv if a.startswith("--max=")), 3)
 WORDS = json.load(open(WJ))["words"] if WJ else None
 def ts(x):
     h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60
@@ -24,7 +25,7 @@ for i, (line, st, du) in enumerate(zip(D["beats"], T["starts"], D["durs"])):
     groups, cur = [], []
     for w in words:
         cur.append(w)
-        if len(cur) >= 3 or w.endswith((".", ",", "…", "?")):
+        if len(cur) >= MAXW or w.endswith((".", ",", "…", "?")):
             groups.append(cur); cur = []
     if cur: groups.append(cur)
     tot = sum(len(" ".join(g)) + 4 for g in groups); t = st
