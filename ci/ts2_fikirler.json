@@ -20,7 +20,9 @@
   "id": "leicester",
   "channel": "goallore",
   "title": "5000 to 1: Nobody Believed Them",
-  "facts": "Leicester City nearly got relegated in 2014-15, escaping with a late run. Bookmakers offered 5000-1 odds on them winning the 2015-16 Premier League. They won the title in May 2016, finishing 10 points clear. Manager Claudio Ranieri. Often called one of the greatest upsets in sports history."
+  "facts": "Leicester City nearly got relegated in 2014-15, escaping with a late run. Bookmakers offered 5000-1 odds on them winning the 2015-16 Premier League. They won the title in May 2016, finishing 10 points clear. Manager Claudio Ranieri. Often called one of the greatest upsets in sports history.",
+  "done": "2026-12-22",
+  "cfg": "ci/ts2_leicester.json"
  },
  {
   "id": "onoda",
