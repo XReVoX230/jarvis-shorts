@@ -38,14 +38,18 @@
   "voice": "bm_george",
   "publish": "2026-12-25",
   "title": "Why He Guarded an Empty Goal for 15 Minutes",
-  "facts": "Christmas Day, 25 December 1937, Stamford Bridge, London: Chelsea vs Charlton Athletic. Score 1-1. Thick fog rolled in and the referee abandoned the match around the 61st minute (sources differ slightly: say 'in the second half'). Charlton goalkeeper Sam Bartram did not realise and stayed at his goal, thinking his team was attacking at the other end. About 15 minutes later a policeman came out of the fog and told him the game had been stopped a quarter of an hour ago. Bartram holds Charlton's appearance record. Do NOT use the 'how sad my friends forgot me' quote (unreliable). The viral photo is of another goalkeeper."
+  "facts": "Christmas Day, 25 December 1937, Stamford Bridge, London: Chelsea vs Charlton Athletic. Score 1-1. Thick fog rolled in and the referee abandoned the match around the 61st minute (sources differ slightly: say 'in the second half'). Charlton goalkeeper Sam Bartram did not realise and stayed at his goal, thinking his team was attacking at the other end. About 15 minutes later a policeman came out of the fog and told him the game had been stopped a quarter of an hour ago. Bartram holds Charlton's appearance record. Do NOT use the 'how sad my friends forgot me' quote (unreliable). The viral photo is of another goalkeeper.",
+  "done": "2026-12-22",
+  "cfg": "ci/ts2_bartram.json"
  },
  {
   "id": "pudding",
   "channel": "lorebyte",
   "voice": "bm_fable",
   "title": "Why He Bought 12,000 Puddings",
-  "facts": "1999, California. David Phillips, civil engineer at UC Davis, noticed a Healthy Choice promotion: 500 airline miles for every 10 bar codes, doubled to 1,000 for early entries. He found the cheapest product, pudding cups at about 25 cents each, so the miles were worth more than the pudding. He bought about 12,000 cups, spent about 3,140 dollars in total, donated pudding to charity, and received about 1.25 million frequent flyer miles. Nicknamed the Pudding Guy. Say 'a food company', show no logos or real packaging."
+  "facts": "1999, California. David Phillips, civil engineer at UC Davis, noticed a Healthy Choice promotion: 500 airline miles for every 10 bar codes, doubled to 1,000 for early entries. He found the cheapest product, pudding cups at about 25 cents each, so the miles were worth more than the pudding. He bought about 12,000 cups, spent about 3,140 dollars in total, donated pudding to charity, and received about 1.25 million frequent flyer miles. Nicknamed the Pudding Guy. Say 'a food company', show no logos or real packaging.",
+  "done": "2026-12-22",
+  "cfg": "ci/ts2_pudding.json"
  },
  {
   "id": "barbados",

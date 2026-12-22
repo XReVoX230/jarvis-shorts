@@ -19,3 +19,6 @@
 ## Bartram (v2 karakterler)
 - ts2_plus.py: V2() karakter, fog(), soft(); renkler sRGB. QA 17.8. Tam render ~36 dk (BLENDED sis yavaş). Altyazı --max=2 + 118pt. Son adım ts2_grade.py.
 - Berat onayı: hazır kit karakterleri yok, benzer kalitede kendi karakterlerimiz.
+
+## Pudding (Lorebyte, am_puck)
+- QA 21.9, render ~12 dk. Lorebyte sesi artık am_puck. PC açıkken CS2/FACEIT çalışıyorsa Blender ve bilgisayar kontrolüne DOKUNMA.
