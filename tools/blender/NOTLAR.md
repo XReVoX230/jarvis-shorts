@@ -2,3 +2,11 @@
 ## 2026-12-22 Berat geri bildirimi
 - Mincemeat: kamera sarsıntısı (shake 0.03) yüzünden sabit ekran yazıları kayıyormuş gibi algılandı.
 - Sonraki videolarda: shake <= 0.015, hareketi arka plan nesnelerinden (motes, kuşlar, yürüyen karakterler) al; stext pop-in zıplamasını yumuşat.
+
+## 2026-12-22 claude-animated-shorts (mromidev, MIT) incelemesi - Blender'a taşınacak teknikler
+- Kod temiz: ağ/anahtar yok, sadece ffmpeg. Remotion+three.js; kurmuyoruz, teknikleri alıyoruz. Kanalın görünümünü KOPYALAMA.
+- Kamera: elde sallanma YOK. 18-40 karelik yumuşak süzülme; her sabit planda %0.15-0.35/kare yavaş yaklaşma. Sarsıntı sadece çarpma anında, 7 karede söner.
+- Derinlik: yakın/orta planlarda arka plan bulanık (sürenin ~1/3'ü), genel planlar net. Sis rengi = ufuk rengi.
+- Işık: gündüz sıcak ışık + soğuk gölge; gün batımı alçak arka ışık + mor-mavi gölge. Duvar/zemin renkleri soluk, karakter canlı.
+- Karakter: göz kırpma 0.5-2.3 sn'de bir, 4 kare. Ayak altında temas gölgesi. Görsel tepki kelimeden 0-3 kare önce.
+- Çekimlerin ~1/3'ünde kameraya yakın ön plan nesnesi.
