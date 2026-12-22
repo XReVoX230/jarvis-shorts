@@ -15,3 +15,7 @@
 - Christmas Enemies (42 sn): 8,4 sn %100 -> 11,3 sn %66. Sonra 38. sn'ye kadar sadece %47'ye iniyor (benzer uzunluktakilerden iyi).
 - Dog/World Cup (47 sn, az örnek): 8,9 sn %80 -> 12,7 sn %44.
 - Ortak nokta: düşüş, kancadan sonraki "tarih + yer" cümlesine denk geliyor (varsayım). 2. cümle tarihle BAŞLAMASIN, 10. saniyeden önce yeni olay olsun, kanca sonu söylemesin.
+
+## Bartram (v2 karakterler)
+- ts2_plus.py: V2() karakter, fog(), soft(); renkler sRGB. QA 17.8. Tam render ~36 dk (BLENDED sis yavaş). Altyazı --max=2 + 118pt. Son adım ts2_grade.py.
+- Berat onayı: hazır kit karakterleri yok, benzer kalitede kendi karakterlerimiz.
