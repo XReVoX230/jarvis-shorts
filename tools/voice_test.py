@@ -9,6 +9,10 @@ LINES = [('calm', "I was home alone that night. The house was quiet... too quiet
          ('shock', "Then someone knocked. Three times."),
          ('panic', "I ran. I didn't look back. I just ran!")]
 voice = sys.argv[1] if len(sys.argv) > 1 else 'am_michael'
+if voice.startswith('anlat:'):  # sakin, düz anlatıcı örneği (efektsiz)
+    v = voice.split(':', 1)[1]; o = os.path.join(ROOT, f'ci/test/anlat_{v}.wav'); os.makedirs(os.path.dirname(o), exist_ok=True)
+    t = "He bought twelve thousand cups of pudding. And no, he wasn't hungry. You see, the company had made one tiny mistake. On the label. And he was the only man in the store, doing the math."
+    subprocess.run([sys.executable, os.path.join(ROOT, 'server/tools/local_tts.py'), 'kokoro', o, v, '1.08'], input=t, text=True, check=True); sys.exit(0)
 if voice == 'fb':  # Goal Lore anlatıcısı: gizemli -> merak -> heyecan -> sakin
     voice = 'bm_george'; SPEED = {'mystery': 0.9, 'build': 0.96, 'hype': 1.06, 'calm': 0.98}
     LINES = [('mystery', "Nobody talks about this goalkeeper... but they should."),
