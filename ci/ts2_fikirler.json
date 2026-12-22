@@ -25,6 +25,57 @@
   "cfg": "ci/ts2_leicester.json"
  },
  {
+  "id": "mincemeat",
+  "channel": "lorebyte",
+  "title": "The Corpse That Fooled Hitler",
+  "facts": "Operation Mincemeat, 1943. British intelligence dressed a dead man as a fictional Royal Marines officer, Major William Martin, with fake letters suggesting the Allies would invade Greece and Sardinia instead of Sicily. A submarine released the body off the coast of Spain. The documents reached German intelligence; Germany moved forces, and the Allied invasion of Sicily followed in July 1943.",
+  "done": "2026-12-22",
+  "cfg": "ci/ts2_mincemeat.json"
+ },
+ {
+  "id": "bartram",
+  "channel": "goallore",
+  "voice": "bm_george",
+  "publish": "2026-12-25",
+  "title": "Why He Guarded an Empty Goal for 15 Minutes",
+  "facts": "Christmas Day, 25 December 1937, Stamford Bridge, London: Chelsea vs Charlton Athletic. Score 1-1. Thick fog rolled in and the referee abandoned the match around the 61st minute (sources differ slightly: say 'in the second half'). Charlton goalkeeper Sam Bartram did not realise and stayed at his goal, thinking his team was attacking at the other end. About 15 minutes later a policeman came out of the fog and told him the game had been stopped a quarter of an hour ago. Bartram holds Charlton's appearance record. Do NOT use the 'how sad my friends forgot me' quote (unreliable). The viral photo is of another goalkeeper."
+ },
+ {
+  "id": "pudding",
+  "channel": "lorebyte",
+  "voice": "bm_fable",
+  "title": "Why He Bought 12,000 Puddings",
+  "facts": "1999, California. David Phillips, civil engineer at UC Davis, noticed a Healthy Choice promotion: 500 airline miles for every 10 bar codes, doubled to 1,000 for early entries. He found the cheapest product, pudding cups at about 25 cents each, so the miles were worth more than the pudding. He bought about 12,000 cups, spent about 3,140 dollars in total, donated pudding to charity, and received about 1.25 million frequent flyer miles. Nicknamed the Pudding Guy. Say 'a food company', show no logos or real packaging."
+ },
+ {
+  "id": "barbados",
+  "channel": "goallore",
+  "voice": "bm_george",
+  "title": "Why They Scored Against Themselves on Purpose",
+  "facts": "27 January 1994, Caribbean Cup qualifying, Barbados vs Grenada, in Barbados. Barbados had to win by two goals to advance. Special rule: a golden goal in extra time counted as TWO goals. Barbados led 2-0, Grenada made it 2-1 in the 83rd minute. Barbados then deliberately scored an own goal (2-2) to force extra time. Grenada realised and tried to score at EITHER end, so Barbados had to defend both goals. Extra time came, Barbados scored the golden goal, 4-2, and advanced. FIFA cleared them: no rule was broken. The rule was scrapped afterwards."
+ },
+ {
+  "id": "spiers",
+  "channel": "lorebyte",
+  "voice": "bm_fable",
+  "title": "Why He Mailed Himself Home in a Box",
+  "facts": "1964. Reg Spiers, Australian javelin thrower, was stranded in London without money for a ticket and wanted to be home for his daughter's birthday. His friend John McSorley built a wooden crate that opened from the inside, with straps. He was sent as air freight, cash on delivery, London to Perth via Paris and Mumbai. Fog delayed the flight about a day. Trip took about three days (63 hours). In Perth he let himself out, cut a hole in the wall of the airport building and left. The friend, worried, told a journalist and the story became news. Do not mention his later life. Must end with a line making clear it nearly went badly; never present as something to try."
+ },
+ {
+  "id": "emyrne",
+  "channel": "goallore",
+  "voice": "bm_george",
+  "title": "Why They Lost 149-0 on Purpose",
+  "facts": "31 October 2002, Toamasina, Madagascar. SO l'Emyrne vs AS Adema, last game of the championship playoff. In the previous match a refereeing decision had cost SOE the title. In protest they scored own goal after own goal from every kick-off while Adema players just watched. Final score 149-0, all own goals, a Guinness World Record. Fans went to the ticket booths asking for refunds. Coach banned for three years."
+ },
+ {
+  "id": "kaiser",
+  "channel": "goallore",
+  "voice": "bm_george",
+  "title": "The Footballer Who Never Played",
+  "facts": "Carlos Henrique Raposo, 'Carlos Kaiser', Brazil, 1980s. Signed for club after club but avoided playing by faking injuries, befriending star players, and faking calls from foreign clubs on a toy phone. By his own account, at Bangu he was told to warm up, climbed into a row with fans, got a red card before entering, told the club president he was defending him, and got his contract extended. IMPORTANT: much of it is his own telling, so say 'he says' / 'the story goes'."
+ },
+ {
   "id": "onoda",
   "channel": "lorebyte",
   "title": "He Kept Fighting WWII for 29 Years",
@@ -35,11 +86,5 @@
   "channel": "goallore",
   "title": "200,000 Fans Went Silent",
   "facts": "1950 World Cup in Brazil, final group match at the Maracana in Rio, crowd officially around 173,000 and estimated near 200,000. Brazil only needed a draw and newspapers had already celebrated. Brazil scored first, then Uruguay scored twice (Schiaffino, then Ghiggia) and won 2-1. The stadium went silent. Brazilians call it the Maracanazo."
- },
- {
-  "id": "mincemeat",
-  "channel": "lorebyte",
-  "title": "The Corpse That Fooled Hitler",
-  "facts": "Operation Mincemeat, 1943. British intelligence dressed a dead man as a fictional Royal Marines officer, Major William Martin, with fake letters suggesting the Allies would invade Greece and Sardinia instead of Sicily. A submarine released the body off the coast of Spain. The documents reached German intelligence; Germany moved forces, and the Allied invasion of Sicily followed in July 1943."
  }
 ]
