@@ -215,3 +215,9 @@ def finalize(SHOTS, path, shake=0.012):
         for sd in "LR":
             pass
     bpy.ops.wm.save_as_mainfile(filepath=path)
+def motes(name, cx, cz, w, h, n, seed, rgb=(1, 1, 0.92), y0=-1.2, y1=1.4):
+    r = random.Random(seed)
+    for i in range(n):
+        m = C(f"{name}{i}", r.uniform(0.02, 0.045), rgb, (cx + r.uniform(-w / 2, w / 2), r.uniform(y0, y1), cz + r.uniform(-h / 2, h / 2)), ol=0)
+        _wave_mod(m, "location", 0, r.uniform(0.2, 0.4), r.randint(30, 60), r.random() * 6)
+        _wave_mod(m, "location", 2, r.uniform(0.2, 0.4), r.randint(40, 70), r.random() * 6)
