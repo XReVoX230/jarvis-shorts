@@ -145,3 +145,12 @@ def duck(n, loc, s=1.0, rgb=(.95, .95, .92), v=0.0):
 
 def xs(n, loc, f, f1):
     g = EM(n, loc); [S(f"{n}{k}", [(-.1, -.1 * k), (.1, .1 * k)], .035, (.9, .15, .15), (0, 0, 0), g) for k in (-1, 1)]; return show(g, f, f1, 1, 4)
+def scribble(n, x0, x1, z, f0, f1, parent, rgb=(.25, .3, .5), w=.014, seed=1, y=-.035, amp=.045, pen=None, pen_y=-.12):
+    """El yazısı gibi karalama: f0-f1 arasında çizilerek belirir. pen verilirse kalem ucu yazıyı takip eder (aynı parent)."""
+    r = random.Random(seed); pts = []; x = x0; up = 1; gap = 0
+    while x < x1: pts.append((x, z + up * amp * r.uniform(.4, 1.0))); up = -up; x += r.uniform(.028, .05); gap += 1
+    o = S(n, pts, w, rgb, (0, y, 0), parent); cu = o.data
+    for f, v in ((f0, 0.0), (f1, 1.0)): cu.bevel_factor_end = v; cu.keyframe_insert("bevel_factor_end", frame=f)
+    show(o, f0, None, 1, 1)
+    if pen: keys(pen, "location", [(f0 + (f1 - f0) * k / 6, (x0 + (x1 - x0) * k / 6, pen_y, z + (.03 if k % 2 else -.03))) for k in range(7)])
+    return o

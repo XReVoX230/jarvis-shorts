@@ -137,6 +137,8 @@ def _walk1(self, f0, f1, dx, dy=0, step=8):
     r = self.root; start = r.location.copy(); r.keyframe_insert("location", frame=f0)
     r.location = start + Vector((dx, dy, 0)); r.keyframe_insert("location", frame=f1)
     d = 1 if dx >= 0 else -1; side = abs(dx) > abs(dy); f = f0; i = 0
+    if f0 > 6 and not getattr(self, "_walked", False): self._leg("L", (-0.1, 0.27), (-0.12, 0.03), f0 - 4); self._leg("R", (0.1, 0.27), (0.12, 0.03), f0 - 4)   # yürüyüşten önce düz dur
+    self._walked = True
     while f <= f1:
         a = 1 if i % 2 == 0 else -1
         for sd, sx, s_ in (("L", -1, a), ("R", 1, -a)):
