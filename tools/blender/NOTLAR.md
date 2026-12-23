@@ -32,3 +32,5 @@
 - tools/ts2_hud.py: can barı + yıl/yaş katmanı + yatay altyazı (ci/uk_hudN.json).
 - Zamanlama: bölüm sonlarında 0.75 sn, diğer satırlarda 0.28 sn boşluk. Bölüm 1 = satır 0-10 = kare 1-1864.
 - Yere düşen karakterde lie(t) çağır (yoksa kameraya yan döner, çizgi gibi görünür).
+- Uzun bölümde (>3000 obje) render_parts.py kullan: sahneleri harf önekine göre bölüp gereksiz objeleri siler.
+- _poly/PL/C/R objeleri 90° dönük: bunlara çocuk BAĞLAMA (çizgi gibi görünür). Çocuklar için EM ya da onhand() kullan.
