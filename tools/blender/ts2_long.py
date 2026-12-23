@@ -154,3 +154,52 @@ def scribble(n, x0, x1, z, f0, f1, parent, rgb=(.25, .3, .5), w=.014, seed=1, y=
     show(o, f0, None, 1, 1)
     if pen: keys(pen, "location", [(f0 + (f1 - f0) * k / 6, (x0 + (x1 - x0) * k / 6, pen_y, z + (.03 if k % 2 else -.03))) for k in range(7)])
     return o
+
+GREY = (.72, .72, .75)
+def me(n, loc, f, face="smug", hat=cap_o, outfit="hero", hair=0, kit="coat", **kw):
+    t = hero(n, loc, outfit, kit, hair=hair, m=hair == 0, p=True, hand=False, hat=hat, **kw)
+    if hair != 0: mous(t, None, (.8, .8, .82))
+    ex(t, face, f, False); return t
+def field(p, X, sky=(.62, .66, .74), g1=(.5, .42, .32)):
+    R(p + "sk", 60, 30, sky, (X, 14, 8)); [C(f"{p}hl{k}", 3, _mix(g1, sky, .25 + .12 * (k % 2)), (X - 9 + k * 4.4, 10 - k % 2, -1.5), 1.4, .75, .04) for k in range(5)]
+    floor(p + "fl", X - 16, X + 16, -9, 9, 1, 9, g1, tuple(c * .92 for c in g1)); r = random.Random(3)
+    for k in range(9): C(f"{p}cr{k}", .5, tuple(c * .72 for c in g1), (X - 6 + r.uniform(0, 12), 1.5 + r.uniform(0, 5), .02), 1.3, .3, 0)
+def house(n, loc, s=1.0, c=(.86, .74, .6), rf=(.66, .32, .26), broke=False, parent=None):
+    g = EM(n, loc, parent); g.scale = (s,) * 3; o = R(n + "_b", 1.5, 1.1, c, (0, 0, .55), .04, g); reshade(o, c, .75); PL(n + "_r", [(-.9, 0), (.9, 0), (.1 if broke else 0, .75), (-.12 if broke else 0, .45 if broke else .75)] if broke else [(-.9, 0), (.9, 0), (0, .75)], rf, (0, -.01, 1.1), .04, g)
+    R(n + "_d", .32, .6, (.38, .25, .18), (-.3, -.02, .3), .025, g); R(n + "_w", .34, .34, (.55, .75, .85), (.35, -.02, .65), .03, g); return g
+
+def swamp(p, X, sky, water, f0, f1, dusk=0):
+    R(p + "sk", 60, 30, sky, (X, 14, 8)); C(p + "sn", 1.3, (1, .95, .7), (X - 2.6, 13.4, 4.0), 1, 1, 0); g_ = soft(p + "sg", 7, 7, (1, .9, .6), .6, (X - 2.6, 13.45, 4.0)); pulse(g_, .06, 30)
+    for k in range(14): PL(f"{p}tl{k}", [(-.6, 0), (.6, 0), (.3, .7), (.42, .7), (0, 2.1), (-.42, .7), (-.3, .7)], _mix((.22, .42, .36), sky, .2 + .2 * (k % 2)), (X - 9 + k * 1.4, 10 + k % 2, .3), .035)
+    floor(p + "wt", X - 18, X + 18, -9, 10, 1, 14, water, tuple(c * .93 for c in water)); r = random.Random(4)
+    for k in range(26): w_ = S(f"{p}rp{k}", [(-.3, 0), (.3, 0)], .018, tuple(min(1, c * 1.35) for c in water), (X - 6 + r.uniform(0, 12), r.uniform(-1, 7), .03)); _wave_mod(w_, "location", 0, .25, 30 + k, k)
+    for k in range(18):
+        x = X - 6.5 + r.uniform(0, 13); y = r.uniform(1.5, 6); g = EM(f"{p}rd{k}", (x, y, 0)); [S(f"{p}ra{k}{i}", [(0, 0), (i * .06, .5), (i * .16, 1.0)], .025, (.35, .55, .3), (0, 0, 0), g) for i in (-1, 0, 1)]; C(f"{p}rb{k}", .06, (.5, .32, .2), (.0, -.01, 1.0), .8, 2.2, .012, g); _wave_mod(g, "rotation_euler", 1, .06, 26 + k, k)
+    for k in range(6): b_ = S(f"{p}bi{k}", [(-.18, .09), (0, 0), (.18, .09)], .028, (.2, .25, .3), (X - 7 - k * .5, 9, 3.4 + (k % 3) * .4)); linear(b_, "location", 0, .035); b_.location[0] -= f0 * 0; pulse(b_, .25, 9, k)
+
+def old(n, loc, f, face="smug", hat=cap_o, outfit="hero", **kw): return me(n, loc, f, face, hat, outfit, GREY, **kw)
+def noeye(t, f=None, rgb=(.98, .8, .7)):      # bant yok, sol göz kapalı
+    a = C(t.name + "_ne", .115, rgb, (0, 0, 0), 1, 1.05, 0); _bb(t, a, (-.115, -.052, H + .03)); b = S(t.name + "_nl", [(-.07, .015), (0, -.015), (.07, .015)], .012, (.1, .08, .08)); _bb(t, b, (-.115, -.058, H + .02))
+    if f: show(a, f, None, 1, 1); show(b, f, None, 1, 1)
+def wave_strip(n, X, y, z, rgb, amp=.12, per=1.1, sp=.02, w=15, deep=4, ol=.03):
+    k = int(2 * w / per * 6); pts = [(-w + i * 2 * w / k, amp * math.sin((-w + i * 2 * w / k) * 2 * math.pi / per)) for i in range(k + 1)]
+    o = PL(n, pts + [(w, -deep), (-w, -deep)], rgb, (X, y, z), 0); S(n + "_f", pts, .025, _mix(rgb, (1, 1, 1), .6), (0, 0, 0)).parent = None
+    f = bpy.data.objects[n + "_f"]; f.location = (X, y - .01, z)
+    for q in (o, f): _wave_mod(q, "location", 0, per * .5, 34 if sp > 0 else 41, y); _wave_mod(q, "location", 2, .04, 23, y * 2)
+    return o
+def ondeath(t, f, side=1, z=.32):      # vurulup düşme
+    for q in t.bb.constraints:
+        for ff, v in ((f - 1, 1.0), (f, 0.0)): q.influence = v; q.keyframe_insert("influence", frame=ff)
+    turn(t.root, [(f, 0), (f + 5, .7 * side), (f + 11, 1.5 * side)]); keys(t.root, "location", [(f, 0), (f + 5, .5), (f + 11, z)], 2)
+def bomber(n, loc, s=1.0, rgb=(.38, .42, .36), props=True):
+    g = EM(n, loc); g.scale = (s,) * 3; o = PL(n + "_b", [(-1.9, .12), (-1.75, .2), (.6, .34), (1.3, .26), (1.75, .02), (1.5, -.2), (.4, -.28), (-1.2, -.06)], rgb, (0, 0, 0), .045, g); reshade(o, rgb, .7)
+    PL(n + "_t", [(-1.85, .15), (-1.35, .18), (-1.6, .85), (-1.95, .85)], rgb, (0, .02, 0), .04, g); PL(n + "_c", [(.75, .28), (1.25, .24), (1.1, .5), (.8, .5)], (.65, .85, .95), (0, -.01, 0), .03, g); [R(f"{n}_w{k}", .2, .16, (.65, .85, .95), (-.6 + k * .4, -.02, .1), .02, g) for k in range(3)]
+    ps = []
+    for k, (x, y, z) in enumerate(((.42, -.13, -.28), (.12, -.15, -.58))): PL(f"{n}_e{k}", [(-.5, -.1), (.35, -.12), (.45, 0), (.35, .12), (-.5, .08)], tuple(c * .8 for c in rgb), (x, y, z), .035, g); p = R(f"{n}_p{k}", .06, .85, (.15, .15, .17), (x + .5, y - .01, z), .01, g); ps.append(p)
+    PL(n + "_wg", [(-.55, 0), (.5, 0), (.05, -.62), (-.45, -.62)], tuple(c * .9 for c in rgb), (.1, -.1, -.12), .04, g); return g, ps
+def enemy(n, loc, f=1, face="neutral", skin=0, hair=1, gun=True):
+    t = V2(n, loc, "enemy", "coat", None, skin=skin, hair=hair); hat_poly(t, "hel", [(-.34, 0), (.34, 0), (.3, .14), (.16, .27), (-.16, .27), (-.3, .14)], (.36, .4, .36), .13); ex(t, face, f, False); t.arms("hold", f)
+    if gun: g = EM(n + "_gn", (.1, -.09, .92), t.bb); S(n + "_g1", [(-.4, -.12), (.5, .16)], .035, (.35, .24, .16), (0, 0, 0), g); S(n + "_g2", [(.2, .07), (.72, .23)], .02, (.3, .32, .35), (0, -.01, 0), g)
+    return t
+OUTFITS["enemy"] = dict(shirt=(.42, .46, .44), hat=None, hatc=None, belt=(.2, .16, .13)); OUTFITS["farm"] = dict(shirt=(.62, .4, .26), hat=None, hatc=None, belt=(.3, .2, .12))
+def straw(t): return hat_poly(t, "cap", [(-.52, 0), (.52, 0), (.46, .06), (.22, .08), (.18, .26), (-.18, .26), (-.22, .08), (-.46, .06)], (.93, .78, .42), .17)
