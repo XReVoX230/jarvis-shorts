@@ -23,5 +23,5 @@ beat = "".join(f"\\t({k*900},{k*900+120},\\fscx112\\fscy112)\\t({k*900+120},{k*9
 add(8, a, b, f"\\an5\\pos(84,{Y+HH//2})\\bord4\\3c&H000000&\\1c&H4030F0&{beat}\\p1", heart)
 for i, (f, t) in enumerate(H["age"]):
     e = H["age"][i + 1][0] if i + 1 < len(H["age"]) else b
-    add(8, f, e, f"\\an7\\pos({X-4},{Y+HH+12})\\fs40\\bord4\\1c&HFFFFFF&\\fad(150,0)", t)
+    add(8, f, e, f"\\an7\\pos({X-4},{Y+HH+12})\\fs58\\bord4\\1c&HFFFFFF&\\fad(150,0)", t)
 open(sys.argv[3], "w").write(L.rstrip("\n") + "\n" + "\n".join(ev) + "\n")

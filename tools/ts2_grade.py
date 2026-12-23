@@ -1,6 +1,6 @@
 # Son renk: parlama (bloom) + hafif sıcak ton + doygunluk + vinyet. python3 tools/ts2_grade.py girdi.mp4 cikti.mp4
 import subprocess, sys, cv2, numpy as np
-src, out = sys.argv[1:3]; W, H = 1080, 1920
+src, out = sys.argv[1:3]; _c = cv2.VideoCapture(src); W, H = (1920, 1080) if _c.get(3) > _c.get(4) else (1080, 1920); _c.release()   # yön girdiden
 yy, xx = np.mgrid[0:H, 0:W]
 vig = np.clip(1 - 0.16 * (((xx - W/2)/(W/2))**2 * .6 + ((yy - H/2)/(H/2))**2 * .5), 0, 1); vig3 = cv2.merge([(vig * 255).astype(np.uint8)] * 3)
 x = np.arange(256) / 255.; s = np.clip(x + 0.10 * (x - .5) * (1 - np.abs(2*x - 1)) * 2, 0, 1)
