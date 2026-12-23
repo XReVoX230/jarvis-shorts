@@ -45,3 +45,8 @@ def make_ball(name, loc, s=1.0, parent=None, onhand=False, rgb=(0.98, 0.98, 0.98
         S(f"{name}_l{k}", [(0.06 * ca, 0.06 * sa), (0.115 * ca, 0.115 * sa)], 0.012, patch, (0, -0.012, 0), g)
         PL(f"{name}_q{k}", [(0.112 * math.cos(a - .28), 0.112 * math.sin(a - .28)), (0.112 * math.cos(a + .28), 0.112 * math.sin(a + .28)), (0.166 * math.cos(a + .2), 0.166 * math.sin(a + .2)), (0.17 * ca, 0.17 * sa), (0.166 * math.cos(a - .2), 0.166 * math.sin(a - .2))], patch, (0, -0.011, 0), 0, g)
     return g
+
+def palm(n, X, y, s=1.0, lean=0.4):
+    g = EM(n, (X, y, 0)); g.scale = (s,) * 3; S(n + "_t", [(0, 0), (lean * .3, 1.6), (lean, 3.2)], 0.17, (0.62, 0.45, 0.28), (0, 0, 0), g); h = EM(n + "_h", (lean, -0.02, 3.2), g)
+    for k in range(7): a = math.radians(-20 + k * 37); PL(f"{n}_l{k}", [(0, 0), (0.6 * math.cos(a), 0.6 * math.sin(a) + .18), (1.35 * math.cos(a), 1.2 * math.sin(a) - .12), (0.6 * math.cos(a), 0.6 * math.sin(a) - .1)], (0.2, 0.62 + .04 * (k % 2), 0.32), (0, -k * .004, 0), 0.03, h)
+    _wave_mod(h, "rotation_euler", 1, 0.08, 34, X); return g
