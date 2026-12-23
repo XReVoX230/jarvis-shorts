@@ -34,3 +34,4 @@
 - Yere düşen karakterde lie(t) çağır (yoksa kameraya yan döner, çizgi gibi görünür).
 - Uzun bölümde (>3000 obje) render_parts.py kullan: sahneleri harf önekine göre bölüp gereksiz objeleri siler.
 - _poly/PL/C/R objeleri 90° dönük: bunlara çocuk BAĞLAMA (çizgi gibi görünür). Çocuklar için EM ya da onhand() kullan.
+- Berat'ın uzun video notları (uygulandı, sonrakilerde baştan yap): koltukta karakter GERÇEKTEN otursun (armchair + sit), araçta sadece kafa görünsün, "içeride" olan sahne içeride görünsün (tünel/kale: ön katman + arka plan), kurtarma/çekme gibi fiilleri göster, yazan kalem iz bıraksın (scribble), vurulan karakter hücumda vurulsun. Deniz kumsalda yatay çokgen olmalı (dik dalga kumun altından çıkıyor).
