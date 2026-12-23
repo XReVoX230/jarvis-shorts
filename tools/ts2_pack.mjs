@@ -11,7 +11,9 @@ if (!idea) { console.log('Sırada fikir yok'); fs.writeFileSync(process.env.GITH
 const score = (h) => JSON.parse(spawnSync('python3', [path.join(ROOT, 'server/tools/hookscore/hookscore.py'), '--json', '--hook', h], { encoding: 'utf8' }).stdout)[0];
 let best = null, fb = '';
 for (let i = 0; i < 4; i++) {
-  const s = await ts2Script(idea, { channel: idea.channel === 'goallore' ? 'Goal Lore' : 'Lorebyte', feedback: fb });
+  let s;
+  try { s = await ts2Script(idea, { channel: idea.channel === 'goallore' ? 'Goal Lore' : 'Lorebyte', feedback: fb }); }
+  catch (e) { console.log(`deneme ${i + 1}: cevap bozuk, atlandı (${String(e.message).slice(0, 80)})`); continue; }
   if (!Array.isArray(s.beats) || s.beats.length < 6) { fb = 'Need 8-10 beats.'; continue; }
   const words = s.beats.join(' ').split(/\s+/).length;
   const h = score(s.beats[0]);
@@ -22,6 +24,7 @@ for (let i = 0; i < 4; i++) {
   const weak = Object.entries(h.properties).sort((a, b) => a[1] - b[1])[0][0];
   fb = `Hook scored ${h.verdict}/100, weakest: ${weak}. Use "You/your", a concrete number, a stakes word (never/before/stop) and a question. ${words > 135 ? 'Too long, cut words.' : words < 80 ? 'Too short.' : ''}`;
 }
+if (!best) { console.log('Bugün geçerli senaryo çıkmadı, fikir sırada kalıyor'); fs.writeFileSync(process.env.GITHUB_OUTPUT || '/dev/null', 'cfg=\n', { flag: 'a' }); process.exit(0); }
 best.title = best.title || idea.title; best.description = best.description || '';
 const id = idea.id, cfg = `ci/ts2_${id}.json`;
 fs.writeFileSync(path.join(ROOT, cfg), JSON.stringify({ id: `ts2-${id}`, voice: idea.voice || 'am_michael', speed: 1.05, tempo: 1.07, beats: best.beats }, null, 0));

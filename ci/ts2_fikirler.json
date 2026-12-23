@@ -56,7 +56,9 @@
   "channel": "goallore",
   "voice": "bm_george",
   "title": "Why They Scored Against Themselves on Purpose",
-  "facts": "27 January 1994, Caribbean Cup qualifying, Barbados vs Grenada, in Barbados. Barbados had to win by two goals to advance. Special rule: a golden goal in extra time counted as TWO goals. Barbados led 2-0, Grenada made it 2-1 in the 83rd minute. Barbados then deliberately scored an own goal (2-2) to force extra time. Grenada realised and tried to score at EITHER end, so Barbados had to defend both goals. Extra time came, Barbados scored the golden goal, 4-2, and advanced. FIFA cleared them: no rule was broken. The rule was scrapped afterwards."
+  "facts": "27 January 1994, Caribbean Cup qualifying, Barbados vs Grenada, in Barbados. Barbados had to win by two goals to advance. Special rule: a golden goal in extra time counted as TWO goals. Barbados led 2-0, Grenada made it 2-1 in the 83rd minute. Barbados then deliberately scored an own goal (2-2) to force extra time. Grenada realised and tried to score at EITHER end, so Barbados had to defend both goals. Extra time came, Barbados scored the golden goal, 4-2, and advanced. FIFA cleared them: no rule was broken. The rule was scrapped afterwards.",
+  "done": "2026-12-23",
+  "cfg": "ci/ts2_barbados.json"
  },
  {
   "id": "spiers",
