@@ -65,7 +65,9 @@
   "channel": "lorebyte",
   "voice": "bm_fable",
   "title": "Why He Mailed Himself Home in a Box",
-  "facts": "1964. Reg Spiers, Australian javelin thrower, was stranded in London without money for a ticket and wanted to be home for his daughter's birthday. His friend John McSorley built a wooden crate that opened from the inside, with straps. He was sent as air freight, cash on delivery, London to Perth via Paris and Mumbai. Fog delayed the flight about a day. Trip took about three days (63 hours). In Perth he let himself out, cut a hole in the wall of the airport building and left. The friend, worried, told a journalist and the story became news. Do not mention his later life. Must end with a line making clear it nearly went badly; never present as something to try."
+  "facts": "1964. Reg Spiers, Australian javelin thrower, was stranded in London without money for a ticket and wanted to be home for his daughter's birthday. His friend John McSorley built a wooden crate that opened from the inside, with straps. He was sent as air freight, cash on delivery, London to Perth via Paris and Mumbai. Fog delayed the flight about a day. Trip took about three days (63 hours). In Perth he let himself out, cut a hole in the wall of the airport building and left. The friend, worried, told a journalist and the story became news. Do not mention his later life. Must end with a line making clear it nearly went badly; never present as something to try.",
+  "done": "2026-12-23",
+  "cfg": "ci/ts2_spiers.json"
  },
  {
   "id": "emyrne",
