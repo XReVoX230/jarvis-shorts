@@ -22,3 +22,6 @@
 
 ## Pudding (Lorebyte, am_puck)
 - QA 21.9, render ~12 dk. Lorebyte sesi artık am_puck. PC açıkken CS2/FACEIT çalışıyorsa Blender ve bilgisayar kontrolüne DOKUNMA.
+
+## Barbados (Goal Lore)
+- QA 21.7, render ~9 dk (cull + seyirci birleştirme). Kalabalık sahnede finalize sonrası cull(SHOTS) çağır; ortak futbol parçaları ts2_football.py.
