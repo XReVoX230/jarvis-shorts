@@ -25,3 +25,10 @@
 
 ## Barbados (Goal Lore)
 - QA 21.7, render ~9 dk (cull + seyirci birleştirme). Kalabalık sahnede finalize sonrası cull(SHOTS) çağır; ortak futbol parçaları ts2_football.py.
+
+## Uzun video (16:9) — "What If You Were Born as..." serisi
+- Örnek: Born in Lore (oyun karakterleri, 7-15 dk, "sen" anlatımı). Biz gerçek, ölmüş tarihî kişilerle yapıyoruz.
+- ts2_long.py: yatay ayar, hero/patch/nohand/sign/bang/aeroplane, split_wide, yan yazı (stext x=). Bölümler ts2_uk1.py, uk2...
+- tools/ts2_hud.py: can barı + yıl/yaş katmanı + yatay altyazı (ci/uk_hudN.json).
+- Zamanlama: bölüm sonlarında 0.75 sn, diğer satırlarda 0.28 sn boşluk. Bölüm 1 = satır 0-10 = kare 1-1864.
+- Yere düşen karakterde lie(t) çağır (yoksa kameraya yan döner, çizgi gibi görünür).
