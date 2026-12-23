@@ -203,3 +203,11 @@ def enemy(n, loc, f=1, face="neutral", skin=0, hair=1, gun=True):
     return t
 OUTFITS["enemy"] = dict(shirt=(.42, .46, .44), hat=None, hatc=None, belt=(.2, .16, .13)); OUTFITS["farm"] = dict(shirt=(.62, .4, .26), hat=None, hatc=None, belt=(.3, .2, .12))
 def straw(t): return hat_poly(t, "cap", [(-.52, 0), (.52, 0), (.46, .06), (.22, .08), (.18, .26), (-.18, .26), (-.22, .08), (-.46, .06)], (.93, .78, .42), .17)
+def sit(t, f, drop=.2, lift=.0):      # oturma: gövde iner, dizler yana-öne, ayaklar yerde
+    t.root.location.z -= drop
+    for s_, sx in (("L", -1), ("R", 1)): t._leg(s_, (sx * .27, .5 + lift), (sx * .25, .03 + drop), f)
+def armchair(n, loc, c=(.42, .36, .58)):
+    X, y, z = loc; dk = tuple(v * .8 for v in c); g = EM(n, loc)
+    o = PL(n + "_bk", [(-.62, .3), (.62, .3), (.66, 1.35), (.45, 1.6), (-.45, 1.6), (-.66, 1.35)], dk, (0, .3, 0), .05, g); reshade(o, dk, .75); R(n + "_fr", 1.15, .42, dk, (0, -.02, .23), .04, g); o = R(n + "_st", 1.2, .2, c, (0, .0, .5), .05, g); reshade(o, c, .8)
+    for sx in (-1, 1): o = PL(f"{n}_a{sx}", [(-.16, 0), (.16, 0), (.17, .74), (.1, .84), (-.1, .84), (-.17, .74)], c, (sx * .72, -.12, 0), .045, g); reshade(o, c, .75)
+    return g
