@@ -79,3 +79,17 @@ def smoke(n, loc, f0, f1, d=(0, 0, 1.4), k=10, rgb=(.35, .35, .4), s=.2, y=0.05)
     for i in range(k):
         q = s * r.uniform(3.2, 5); o = soft(f"{n}{i}", q, q, rgb, .75, loc); f = f0 + int(i * (f1 - f0) / k)
         keys(o, "location", [(f, loc), (f + 24, (loc[0] + d[0] + r.uniform(-.3, .3), loc[1] + d[1], loc[2] + d[2] + r.uniform(-.2, .3)))]); show(o, f, f + 20, 1, 6)
+def title_screen(X, f0, f1, press, top, big, hero_t):
+    """Serinin oyun açılış ekranı: büyük ad + yanıp sönen PRESS START. press = basılma karesi."""
+    R("TS_bg", 40, 24, (0.13, 0.12, 0.24), (X, 5, 5)); rays("TS_ry", (X, 4.9, 1.0), 14, 18, (0.2, 0.17, 0.36), 1, None, .03)
+    floor("TS_fl", X - 14, X + 14, -9, 5, 14, 7, (0.24, 0.2, 0.42), (0.19, 0.16, 0.35)); g_ = soft("TS_gl", 6, 5, (1, .55, .2), .55, (X, 3.5, 1.2)); pulse(g_, .1, 20)
+    motes("TS_mo", X, 1.8, 8, 4, 40, 5, (1, .8, .4))
+    a = T("TS_t1", top, (0, 0, 0), .4, (1, 1, 1)); b = T("TS_t2", big, (0, 0, 0), .4, (1, .8, .1)); p = T("TS_t3", "PRESS START", (0, 0, 0), .4, (1, 1, 1))
+    for o, y, s, f in ((a, .265, .17, f0), (b, .165, .37, f0 + 2), (p, -.2, .15, f0 + 9)):
+        o.parent = cam; o.location = (0, y, -1.0); o.rotation_euler = (0, 0, 0)
+        show(o, f, f1, s, 5)
+    k = f0 + 15; on = True
+    while k < f1:      # yanıp sönme; basınca hızlanır
+        on = not on; o = p; s = .15 if on else .001
+        o.scale = (s,) * 3; o.keyframe_insert("scale", frame=k); k += 6 if k < press else 2
+        o.keyframe_insert("scale", frame=min(k - 1, f1))
