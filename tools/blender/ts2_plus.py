@@ -221,3 +221,28 @@ def motes(name, cx, cz, w, h, n, seed, rgb=(1, 1, 0.92), y0=-1.2, y1=1.4):
         m = C(f"{name}{i}", r.uniform(0.02, 0.045), rgb, (cx + r.uniform(-w / 2, w / 2), r.uniform(y0, y1), cz + r.uniform(-h / 2, h / 2)), ol=0)
         _wave_mod(m, "location", 0, r.uniform(0.2, 0.4), r.randint(30, 60), r.random() * 6)
         _wave_mod(m, "location", 2, r.uniform(0.2, 0.4), r.randint(40, 70), r.random() * 6)
+def cull(SHOTS, step=60):
+    """Ekranda olmayan sahneleri render'dan gizle. X'leri step katı olan sahneler için; finalize'dan sonra çağır."""
+    segs = {}
+    for s_ in sorted(SHOTS):
+        L = segs.setdefault(round(s_[4][0] / step), [])
+        if L and s_[0] <= L[-1][1] + 2: L[-1][1] = max(L[-1][1], s_[1])     # bitişik çekimler tek aralık
+        else: L.append([s_[0], s_[1]])
+    sc.frame_set(1); bpy.context.view_layer.update(); n = 0
+    for o in list(bpy.data.objects):
+        if o.type not in ('MESH', 'CURVE', 'FONT'): continue
+        p = o
+        while p.parent: p = p.parent
+        if p == cam or p.type == 'CAMERA': continue
+        ad = o.animation_data
+        if ad and ad.action and any(fc.data_path == "hide_render" for fc in _fcurves(o)): continue
+        if p == o: x = sum((o.matrix_world @ Vector(c)).x for c in o.bound_box) / 8     # zemin gibi orijini 0'da olanlar
+        else: x = p.location.x
+        k = round(x / step)
+        if k not in segs: continue
+        ks = {0: True}
+        for a, b in segs[k]: ks[b + 1] = True
+        for a, b in segs[k]: ks[max(1, a - 1)] = False
+        for f in sorted(ks): o.hide_render = ks[f]; o.keyframe_insert("hide_render", frame=f)
+        n += 1
+    return n

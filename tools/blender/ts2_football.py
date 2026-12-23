@@ -1,4 +1,15 @@
 # Ortak futbol parçaları: kale, seyirci, tribün. ts2_plus.py'den sonra exec et.
+def merge_kids(g):
+    """g'nin bütün çocuk mesh'lerini tek nesnede birleştir (hız)."""
+    bpy.context.view_layer.update(); L = []; st = list(g.children)
+    while st:
+        o = st.pop(); st += list(o.children)
+        if o.type == 'MESH': L.append(o)
+    if len(L) < 2: return
+    for o in L: m = o.matrix_world.copy(); o.parent = None; o.matrix_world = m
+    bpy.context.view_layer.update()
+    with bpy.context.temp_override(active_object=L[0], object=L[0], selected_objects=L, selected_editable_objects=L): bpy.ops.object.join()
+    o = L[0]; m = o.matrix_world.copy(); o.parent = g; o.matrix_parent_inverse = g.matrix_world.inverted(); o.matrix_world = m
 def goal(name, X, y, w=1.9, h=1.75):
     for i in range(13): S(f"{name}nv{i}", [(-w + i * w / 6, 0), (-w + i * w / 6, h)], 0.012, (0.86, 0.88, 0.9), (X, y + 0.35, 0))
     for i in range(7): S(f"{name}nh{i}", [(-w, i * h / 6), (w, i * h / 6)], 0.012, (0.86, 0.88, 0.9), (X, y + 0.35, 0))
@@ -12,6 +23,7 @@ def crowd(name, X, y, x0, x1, rows, z0, seed, dz=0.42, cols=None):
             x = x0 + k * 0.4 + r.uniform(-0.06, 0.06) + (0.2 if row % 2 else 0)
             C(f"{name}{row}_b{k}", 0.18, r.choice(cols), (x, 0, 0), 1, 0.8, 0.02, g); C(f"{name}{row}_h{k}", 0.115, r.choice(SKINS[:2]), (x, -0.01, 0.2), 1, 1, 0.02, g)
             if r.random() < 0.6: C(f"{name}{row}_c{k}", 0.12, (0.3, 0.27, 0.24), (x + 0.02, -0.02, 0.29), 1.15, 0.45, 0.015, g)
+        merge_kids(g)
         _wave_mod(g, "location", 2, 0.08, 14 + row, row * 1.3); _wave_mod(g, "location", 0, 0.05, 29 + row, row)
 def stand(pfx, X, empty=False, sky=(0.62, 0.74, 0.86)):
     R(pfx + "sky", 80, 34, sky, (X, 18, 9)); R(pfx + "st", 44, 6.4, (0.34, 0.3, 0.32), (X, 8.6, 2.6), 0.02)
@@ -22,3 +34,14 @@ def stand(pfx, X, empty=False, sky=(0.62, 0.74, 0.86)):
     if not empty: crowd(pfx + "cr", X, 7.0, -14, 14, 7, 0.95, 3)
 G1, G2_ = (0.36, 0.62, 0.34), (0.31, 0.55, 0.3)
 
+
+def make_ball(name, loc, s=1.0, parent=None, onhand=False, rgb=(0.98, 0.98, 0.98), patch=(0.12, 0.12, 0.16)):
+    """Beş köşeli yamalı futbol topu."""
+    g = EM(name, loc, parent); g.scale = (s,) * 3; b = C(name + "_b", 0.17, rgb, (0, 0, 0), 1, 1, 0.025, g); reshade(b, rgb, 0.72)
+    P5 = lambda r, a0=90: [(r * math.cos(math.radians(a0 + k * 72)), r * math.sin(math.radians(a0 + k * 72))) for k in range(5)]
+    PL(name + "_p", P5(0.062), patch, (0, -0.012, 0), 0, g)
+    for k in range(5):
+        a = math.radians(90 + k * 72); ca, sa = math.cos(a), math.sin(a)
+        S(f"{name}_l{k}", [(0.06 * ca, 0.06 * sa), (0.115 * ca, 0.115 * sa)], 0.012, patch, (0, -0.012, 0), g)
+        PL(f"{name}_q{k}", [(0.112 * math.cos(a - .28), 0.112 * math.sin(a - .28)), (0.112 * math.cos(a + .28), 0.112 * math.sin(a + .28)), (0.166 * math.cos(a + .2), 0.166 * math.sin(a + .2)), (0.17 * ca, 0.17 * sa), (0.166 * math.cos(a - .2), 0.166 * math.sin(a - .2))], patch, (0, -0.011, 0), 0, g)
+    return g
