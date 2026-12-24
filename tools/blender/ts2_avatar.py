@@ -14,7 +14,7 @@ def shot(i, d=2.35, dz=.07): X = i * 60; SH.append(sh(1 + i * 10, 10 + i * 10, X
 # 1 Lorebyte: kaşif, şaşkın + soru işareti
 bg("a", 0, (.36, .18, .62), (.44, .24, .74)); t = V2("a_h", (0, 0, 0), "exp", "coat", slouch, skin=0, hair=1); ex(t, "shock", 1, False); t.arms("hips", 1)
 # 2 Lorebyte: kaşif + omzunun arkasından bakan hayalet
-X = 60; bg("b", X, (.36, .18, .62), (.44, .24, .74)); t = V2("b_h", (X - .12, 0, -.02), "exp", "coat", slouch, skin=0, hair=1); ex(t, "shock", 1, False); t.arms("hips", 1); ghost("b_g", (X + .36, .5, H + .02), 1.0)
+X = 60; bg("b", X, (.36, .18, .62), (.44, .24, .74)); t = V2("b_h", (X - .17, 0, -.05), "exp", "coat", slouch, skin=0, hair=1); ex(t, "shock", 1, False); t.arms("hips", 1); ghost("b_g", (X + .4, .5, H + .16), .95)
 # 3 Lorebyte: göz bantlı kahraman
 X = 120; bg("c", X, (.95, .36, .2), (1, .48, .28)); t = me("c_h", (X, 0, 0), 1, "smug", cap_o); t.arms("hips", 1)
 # 4 Goal Lore: saç bantlı futbolcu, şaşkın
@@ -23,7 +23,7 @@ X = 180; bg("d", X, (.16, .62, .36), (.22, .72, .44)); t = V2("d_h", (X, 0, 0), 
 X = 240; bg("e", X, (.12, .42, .8), (.18, .52, .92)); t = V2("e_h", (X, 0, 0), "kk", "knit", cap_o, skin=0, hair=1); mous(t); ex(t, "neutral", 1, False); t.arms("hips", 1)
 # 6 Goal Lore: top kafasında, muzip
 X = 300; bg("f", X, (.98, .72, .16), (1, .8, .32)); t = V2("f_h", (X, 0, -.12), "kr", None, None, skin=3, hair=0); hb = R("f_hb", .62, .075, (1, 1, 1), (0, 0, 0), .014); _bb(t, hb, (0, -.05, H + .19)); ex(t, "greedy", 1, False); t.arms("hips", 1); make_ball("f_b", (X, -.15, H + .33), .95, **BL)
-for i in range(6): shot(i, (2.35, 2.5, 2.3, 2.2, 2.3, 2.6)[i], .07 if i != 5 else .1)
+for i in range(6): shot(i, (2.35, 2.95, 2.3, 2.2, 2.3, 2.6)[i], .07 if i != 5 else .1)
 cam.data.lens = 76
 finalize(SH, D + r"\avatar\avatar.blend", shake=0.0)
 cam.data.lens = 76; sc.render.resolution_x = sc.render.resolution_y = 800; sc.render.image_settings.media_type = 'IMAGE'; sc.render.image_settings.file_format = 'PNG'; sc.render.use_file_extension = True; sc.render.resolution_percentage = 100; sc.eevee.taa_render_samples = 32; sc.render.use_motion_blur = False
