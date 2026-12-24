@@ -35,3 +35,8 @@
 - Uzun bölümde (>3000 obje) render_parts.py kullan: sahneleri harf önekine göre bölüp gereksiz objeleri siler.
 - _poly/PL/C/R objeleri 90° dönük: bunlara çocuk BAĞLAMA (çizgi gibi görünür). Çocuklar için EM ya da onhand() kullan.
 - Berat'ın uzun video notları (uygulandı, sonrakilerde baştan yap): koltukta karakter GERÇEKTEN otursun (armchair + sit), araçta sadece kafa görünsün, "içeride" olan sahne içeride görünsün (tünel/kale: ön katman + arka plan), kurtarma/çekme gibi fiilleri göster, yazan kalem iz bıraksın (scribble), vurulan karakter hücumda vurulsun. Deniz kumsalda yatay çokgen olmalı (dik dalga kumun altından çıkıyor).
+
+## 24 Aralık: 149 Own Goals (ts2_emyrne.py)
+- stext y en fazla ±0.47 (üstü kesiliyor); hızlı sayaçta show yerine span(o, f0, f1).
+- Plan: uzun videodan (unkillable) 2-3 dikey Short, sonunda "Full story on the channel". Sahneler dikey yeniden çekilir, kırpılmaz.
+- Goal Lore uzun video adayı: "What If You Were Born as the Goalkeeper Who Broke His Neck?" (Trautmann). Kapak B tarzı (Lorebyte) ileride denenecek.

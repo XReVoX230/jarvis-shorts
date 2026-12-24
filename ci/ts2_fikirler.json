@@ -74,7 +74,9 @@
   "channel": "goallore",
   "voice": "bm_george",
   "title": "Why They Lost 149-0 on Purpose",
-  "facts": "31 October 2002, Toamasina, Madagascar. SO l'Emyrne vs AS Adema, last game of the championship playoff. In the previous match a refereeing decision had cost SOE the title. In protest they scored own goal after own goal from every kick-off while Adema players just watched. Final score 149-0, all own goals, a Guinness World Record. Fans went to the ticket booths asking for refunds. Coach banned for three years."
+  "facts": "31 October 2002, Toamasina, Madagascar. SO l'Emyrne vs AS Adema, last game of the championship playoff. In the previous match a refereeing decision had cost SOE the title. In protest they scored own goal after own goal from every kick-off while Adema players just watched. Final score 149-0, all own goals, a Guinness World Record. Fans went to the ticket booths asking for refunds. Coach banned for three years.",
+  "done": "2026-12-24",
+  "cfg": "ci/ts2_emyrne.json"
  },
  {
   "id": "kaiser",
