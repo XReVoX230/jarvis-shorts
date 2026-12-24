@@ -44,3 +44,8 @@
 ## Uzun videodan dikey Short (ts2_tunnel.py, örnek)
 - Uzun bölümün kaynağı dilimlenip exec edilir, stext kapatılır, dikey kamera + SEG listesi; aynı kareler iki açıdan gerekirse PASS 1/2. render_segs(100, 16, "full", only=(...)) sadece bozuk parçaları yeniler. Parçalar concat edilir.
 - 16:9'dan gelen sakin sahneler dikeyde testi geçmez: zıplama, kamera itişi ve parça başına 2 çekim ekle. Ek kod bloğunda X'i yeniden ata.
+
+## 24 Aralık: prens (ts2_prince.py), ayı (ts2_bear.py), profil/banner (ts2_avatar.py, ts2_banner.py)
+- İlk kare kuralı: ses kapalıyken tuhaflık 1. karede görünmeli (yazı f0=-12, ifadeler f=1; ex negatif kare kabul etmiyor).
+- Bear sınıfı: ifade değiştirirken children_recursive gizlenmeli (konturlar ayrı obje). prince(): elbise + örtü.
+- Profil: L2 (kaşif + hayalet) ve G3 (kafasında top). Uzun video sesi Goal Lore için bm_fable (Berat'ın tercihi).
