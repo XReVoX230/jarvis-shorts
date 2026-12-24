@@ -49,3 +49,4 @@
 - İlk kare kuralı: ses kapalıyken tuhaflık 1. karede görünmeli (yazı f0=-12, ifadeler f=1; ex negatif kare kabul etmiyor).
 - Bear sınıfı: ifade değiştirirken children_recursive gizlenmeli (konturlar ayrı obje). prince(): elbise + örtü.
 - Profil: L2 (kaşif + hayalet) ve G3 (kafasında top). Uzun video sesi Goal Lore için bm_fable (Berat'ın tercihi).
+- Goal Lore sesi 24 Aralık'tan itibaren bm_fable (Berat seçti). Ses değişince görüntü bozulmasın: her cümle atempo ile eski süresine çekilir, words.json oranlanır.

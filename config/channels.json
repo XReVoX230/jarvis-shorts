@@ -76,7 +76,7 @@
     "style": "Energetic storyteller, like a friend telling a legendary football story. Simple English, short sentences, no emojis.",
     "instructions": "VIRAL RULES: 1) First sentence = the most surprising fact or a question. No greeting, no intro, no channel name. 2) 20-35 seconds total, every scene 2-4 seconds, no dead moments. 3) Every scene has short, big on_screen_text (max 5 words) for muted viewers. 4) Last line loops back to the first line or reveals the answer at the very end. 5) End with ONE easy question for comments. 6) Title 40-60 characters, curiosity gap, honest, no clickbait lies. 7) Keep the same format; vary the player, club and era. 8) Description: 1-2 short sentences + max 3 hashtags.\nCHANNEL HOOK: Open with a line like 'This goalkeeper scored more goals than most strikers.' Only use verified records and numbers; if unsure, pick another story. Visuals: stat cards, pitch diagrams, scoreboards, timelines, silhouettes. Never use match footage, player photos, realistic player faces, club crests or league logos.",
     "handle": "@goalloretales",
-    "localVoice": "bm_george",
+    "localVoice": "bm_fable",
     "formats": [
       "goat",
       "arcade",
