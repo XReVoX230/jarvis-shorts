@@ -40,3 +40,7 @@
 - stext y en fazla ±0.47 (üstü kesiliyor); hızlı sayaçta show yerine span(o, f0, f1).
 - Plan: uzun videodan (unkillable) 2-3 dikey Short, sonunda "Full story on the channel". Sahneler dikey yeniden çekilir, kırpılmaz.
 - Goal Lore uzun video adayı: "What If You Were Born as the Goalkeeper Who Broke His Neck?" (Trautmann). Kapak B tarzı (Lorebyte) ileride denenecek.
+
+## Uzun videodan dikey Short (ts2_tunnel.py, örnek)
+- Uzun bölümün kaynağı dilimlenip exec edilir, stext kapatılır, dikey kamera + SEG listesi; aynı kareler iki açıdan gerekirse PASS 1/2. render_segs(100, 16, "full", only=(...)) sadece bozuk parçaları yeniler. Parçalar concat edilir.
+- 16:9'dan gelen sakin sahneler dikeyde testi geçmez: zıplama, kamera itişi ve parça başına 2 çekim ekle. Ek kod bloğunda X'i yeniden ata.
