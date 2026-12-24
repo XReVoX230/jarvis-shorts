@@ -19,6 +19,25 @@ rp('show(wp, 1850); show(ch_, 1666, 1848)', 'show(wp, 9000); show(ch_, 1666, 184
 rp('1987, 2150, 1, 2)', '1987, 2020, 1, 2)')
 rp('show(ts, 2104, 2146)', 'show(ts, 9000)')
 rp('o1.walk(1932, 1984, 5.2, 0, 6)', 'o1.walk(1932, 2003, 6.6, 0, 6)')
+# Generaller birbirinden farklı: renk, şapka, saç, bıyık, sakal, gözlük (K, L, M sahnelerinde aynı kişi aynı görünür)
+OUTFITS["g1"] = dict(shirt=(.3, .42, .66), hat=None, hatc=None, belt=(.2, .16, .13)); OUTFITS["g2"] = dict(shirt=(.68, .3, .28), hat=None, hatc=None, belt=(.2, .16, .13)); OUTFITS["g3"] = dict(shirt=(.5, .38, .62), hat=None, hatc=None, belt=(.2, .16, .13)); OUTFITS["g4"] = dict(shirt=(.2, .52, .52), hat=None, hatc=None, belt=(.2, .16, .13)); OUTFITS["g5"] = dict(shirt=(.82, .62, .28), hat=None, hatc=None, belt=(.2, .16, .13))
+def capr(t): return cap_o(t, (.5, .18, .18))
+def beret(t): return hat_poly(t, "cap", [(-.3, 0), (.3, 0), (.44, .1), (.3, .22), (-.1, .26), (-.32, .14)], (.16, .3, .26), .17)
+GENS = [("g1", None, (.95, .95, .96)), ("g2", capr, (.35, .22, .14)), ("g3", None, (.72, .36, .16)), ("g4", beret, (.2, .17, .18)), ("g5", None, (.62, .64, .7))]
+_V2g, _mousg = V2, mous
+def _gi(n): return (int(n[3]) - (1 if n[0] == "M" else 0)) if len(n) == 4 and n[0] in "KLM" and n[1:3] == "_g" and n[3].isdigit() else None
+def V2(name, loc, outfit, kit=None, hat=None, skin=0, hair=0, **kw):
+    i = _gi(name)
+    if i is None: return _V2g(name, loc, outfit, kit, hat, skin=skin, hair=hair, **kw)
+    o_, h_, c_ = GENS[i]; t = _V2g(name, loc, o_, kit, h_, skin=(0, 1, 0, 1, 0)[i], hair=c_, **kw)
+    if i == 2: _bb(t, _poly(name + "_brd", [(-.27, .02), (.27, .02), (.2, -.2), (0, -.3), (-.2, -.2)], c_, .02), (0, -.028, H - .13))      # sakal
+    if i in (0, 4):      # gözlük
+        for sx in (-1, 1): _bb(t, _stroke(f"{name}_gl{sx}", [(.1 * math.cos(a * math.pi / 8), .1 * math.sin(a * math.pi / 8)) for a in range(17)], .016, (.15, .13, .16)), (sx * .115, -.06, H + .03))
+    return t
+def mous(t, f=None, rgb=MS):
+    i = _gi(t.name)
+    if i in (0, 3): return None                       # bıyıksız
+    return _mousg(t, f, GENS[i][2] if i is not None else rgb)
 exec(src, globals())
 # N ek: yerli adam selam veriyor, bizimki anlamıyor
 X = 780; vl = V2("N_v", (X + 1.15, .1, 0), "farm", None, slouch, skin=1, hair=2); show(vl.root, 1846, None, 1, 4); ex(vl, "happy", 1640, False); vl.arm("L", "wave2", 1850); [vl.hop(f, .12) for f in range(1850, 1884, 10)]
