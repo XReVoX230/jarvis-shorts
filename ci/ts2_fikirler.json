@@ -83,7 +83,9 @@
   "channel": "goallore",
   "voice": "bm_george",
   "title": "The Footballer Who Never Played",
-  "facts": "Carlos Henrique Raposo, 'Carlos Kaiser', Brazil, 1980s. Signed for club after club but avoided playing by faking injuries, befriending star players, and faking calls from foreign clubs on a toy phone. By his own account, at Bangu he was told to warm up, climbed into a row with fans, got a red card before entering, told the club president he was defending him, and got his contract extended. IMPORTANT: much of it is his own telling, so say 'he says' / 'the story goes'."
+  "facts": "Carlos Henrique Raposo, 'Carlos Kaiser', Brazil, 1980s. Signed for club after club but avoided playing by faking injuries, befriending star players, and faking calls from foreign clubs on a toy phone. By his own account, at Bangu he was told to warm up, climbed into a row with fans, got a red card before entering, told the club president he was defending him, and got his contract extended. IMPORTANT: much of it is his own telling, so say 'he says' / 'the story goes'.",
+  "done": "2026-12-24",
+  "cfg": "ci/ts2_kaiser.json"
  },
  {
   "id": "onoda",
