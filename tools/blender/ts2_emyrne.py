@@ -45,18 +45,18 @@ def counter(n, loc, vals, size, rgb, parent=None):   # hızlı sayaç
 # ================= A: KENDİ KALENE, TEKRAR (X=0) =================
 X = 0
 tstand("A_", X); pitch("A_", X); goal("A_g", X, 1.6)
-kp = V2("A_k", (X - 1.0, 1.1, 0), "kb", "knit", skin=3, hair=2); ex(kp, "neutral", 1, False); kp.arms("hips", 1)
-h0 = hero("A_h", (X + 0.1, -0.6, 0)); ex(h0, "angry", 1, False); h0.arms("hips", 1)
-ball = make_ball("A_b", (X + 0.45, -0.85, 0.19), 1.0, **BL); spin(ball, 0.24); K = []
-for f, tx, tz in ((8, 1.1, 1.2), (62, -0.1, 1.35), (92, 1.25, 0.6)): K += [(f - 1 if f > 8 else 1, (X + 0.45, -0.85, 0.19)), (f + 4, (X + 0.6 + tx * .15, 0.3, 0.9)), (f + 10, (X + tx, 1.85, tz)), (f + 16, (X + tx * .9, 1.8, 0.19)), (f + 17, (X + 0.45, -0.95, 1.7)), (f + 22, (X + 0.45, -0.85, 0.19))]
-keys(ball, "location", K); [kleg(h0, f) for f in (13, 62, 92)]
-for f in (12, 61, 91): h0.hop(f, 0.14); kp.hop(f + 10, 0.05)
-sb = scoreb("A_sb", (X, 1.0, 2.85), [(1, 18, "0 - 0", (1, 1, 1)), (19, 72, "1 - 0", (1, 0.85, 0.2)), (73, 102, "2 - 0", (1, 0.65, 0.2)), (103, None, "3 - 0", (1, 0.4, 0.3))], 0.95); pulse(sb, 0.04, 14)
+kp = V2("A_k", (X - 1.0, 1.1, 0), "kb", "knit", skin=3, hair=2); kp.arms("hips", 1)
+ex(kp, "shock", -5, False); ex(kp, "neutral", 50); h0 = hero("A_h", (X + 0.1, -0.6, 0)); ex(h0, "angry", 1, False); h0.arms("hips", 1)
+ball = make_ball("A_b", (X + 0.45, -0.85, 0.19), 1.0, **BL); spin(ball, 0.24); K = [(-3, (X + 0.75, 0.3, 1.0)), (1, (X + 1.0, 1.0, 1.3)), (6, (X + 1.2, 1.85, 1.25)), (13, (X + 1.1, 1.8, 0.19)), (15, (X + 0.45, -0.95, 1.7)), (21, (X + 0.45, -0.85, 0.19))]
+for f, tx, tz in ((62, -0.1, 1.35), (92, 1.25, 0.6)): K += [(f - 1 if f > 8 else 1, (X + 0.45, -0.85, 0.19)), (f + 4, (X + 0.6 + tx * .15, 0.3, 0.9)), (f + 10, (X + tx, 1.85, tz)), (f + 16, (X + tx * .9, 1.8, 0.19)), (f + 17, (X + 0.45, -0.95, 1.7)), (f + 22, (X + 0.45, -0.85, 0.19))]
+keys(ball, "location", K); [kleg(h0, f) for f in (0, 62, 92)]
+for f in (-1, 61, 91): h0.hop(f, 0.14); kp.hop(f + 10, 0.05)
+sb = scoreb("A_sb", (X, 1.0, 2.85), [(-12, 11, "57 - 0", (1, 0.85, 0.2)), (12, 72, "58 - 0", (1, 0.85, 0.2)), (73, 102, "59 - 0", (1, 0.65, 0.2)), (103, None, "60 - 0", (1, 0.4, 0.3))], 0.95); pulse(sb, 0.04, 14)
 ex(h0, "smug", 112); h0.arms("shrug", 116); ex(kp, "shock", 104); kp.arms("shrug", 124); ex(h0, "neutral", 158); qmark("A_q", (X + 0.72, -0.8, 1.75), 160, 0.55, f_off=176)
 for k, (x, y) in enumerate(((-1.7, -0.3), (1.65, -0.2))):
-    t = pl(f"A_e{k}", (X + x, y, 0), "gre", 2 + k, 2 * k); ex(t, "neutral", 1, False); ex(t, "shock", 24 + k * 6); t.arms("shrug", 26 + k * 6); ex(t, "neutral", 110); t.arms("hips", 114 + k * 4)
+    t = pl(f"A_e{k}", (X + x, y, 0), "gre", 2 + k, 2 * k); ex(t, "shock", -5, False); t.arms("shrug", 26 + k * 6); ex(t, "neutral", 110); t.arms("hips", 114 + k * 4)
     for f in range(30 + k * 7, 176, 34): t.hop(f, 0.07)
-stext("A_t1", "OWN GOAL!", 16, 46, 0.44, (1, 0.35, 0.28), y=0.42); stext("A_t2", "AGAIN!", 68, 86, 0.46, y=0.42); stext("A_t3", "AND AGAIN!", 98, 118, 0.42, y=0.42)
+stext("A_t1", "HIS OWN GOAL!", -12, 46, 0.44, (1, 0.35, 0.28), y=0.47); stext("A_t2", "AGAIN!", 68, 86, 0.46, y=0.42); stext("A_t3", "AND AGAIN!", 98, 118, 0.42, y=0.42)
 
 # ================= B: RAKİP SEYREDİYOR (X=60) =================
 X = 60
