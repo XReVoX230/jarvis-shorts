@@ -1,0 +1,19 @@
+{
+ "id": "ts2-pigeon",
+ "voice": "am_puck",
+ "speed": 1.05,
+ "tempo": 1.05,
+ "beats": [
+  "You're 1 of 3 pigeons locked inside a bomb. Peck the wrong spot, and you lose the target. Who put you in here?",
+  "It's World War Two. Bombs keep missing. Nobody can steer them.",
+  "So a scientist shows you a picture of a ship. You peck it, you get food. Again. And again.",
+  "Then he straps you into the nose. A little screen shows the target. Peck left, and the bomb turns left.",
+  "But what if you get it wrong? That's why there are three of you. Every turn needs two votes.",
+  "America, 1944. This is real. And today is the big test.",
+  "The top scientists walk in. The target moves. You peck. It moves again. You stay right on it.",
+  "It works. And then, they try not to laugh.",
+  "A bomb, flown by pigeons? They cancel it.",
+  "You never fly a single mission. But six years later, he shows you the target again. And you still remember.",
+  "So tell me. Would you trust a pigeon with a bomb?"
+ ]
+}
