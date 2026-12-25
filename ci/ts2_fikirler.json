@@ -91,7 +91,9 @@
   "id": "onoda",
   "channel": "lorebyte",
   "title": "He Kept Fighting WWII for 29 Years",
-  "facts": "Hiroo Onoda, Japanese intelligence officer, sent to Lubang Island in the Philippines in 1944 with orders never to surrender. He refused to believe leaflets saying the war had ended and stayed in the jungle. In 1974 a young Japanese traveler, Norio Suzuki, found him. Onoda only surrendered after his former commanding officer flew to the island and formally relieved him of duty. He came out in his uniform with his sword."
+  "facts": "Hiroo Onoda, Japanese intelligence officer, sent to Lubang Island in the Philippines in 1944 with orders never to surrender. He refused to believe leaflets saying the war had ended and stayed in the jungle. In 1974 a young Japanese traveler, Norio Suzuki, found him. Onoda only surrendered after his former commanding officer flew to the island and formally relieved him of duty. He came out in his uniform with his sword.",
+  "done": "2026-12-25",
+  "cfg": "ci/ts2_onoda.json"
  },
  {
   "id": "maracanazo",
