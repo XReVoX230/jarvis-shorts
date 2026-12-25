@@ -42,7 +42,7 @@ def referee(n, loc):
 def counter(n, loc, vals, size, rgb, parent=None):   # hızlı sayaç
     for i, (f0, f1, tx) in enumerate(vals): o = T(f"{n}{i}", tx, loc, size, rgb, parent, False); span(o, f0, f1)
 
-OUTFITS["zai"] = dict(shirt=(.12, .62, .32), hat=None, hatc=None, belt=None); OUTFITS["bra"] = dict(shirt=(1, .84, .16), hat=None, hatc=None, belt=None); OUTFITS["pres"] = dict(shirt=(.3, .3, .36), hat=None, hatc=None, belt=(.8, .65, .2))
+OUTFITS["zai"] = dict(shirt=(.12, .62, .32), hat=None, hatc=None, belt=None); OUTFITS["zgk"] = dict(shirt=(.2, .45, .85), hat=None, hatc=None, belt=None); OUTFITS["bra"] = dict(shirt=(1, .84, .16), hat=None, hatc=None, belt=None); OUTFITS["pres"] = dict(shirt=(.3, .3, .36), hat=None, hatc=None, belt=(.8, .65, .2))
 def hero(n, loc): t = pl(n, loc, "zai", 3, 0, 2); _bb(t, _stroke(n + "_band", [(-.33, H + .15), (-.12, H + .185), (.12, H + .185), (.33, H + .15)], .035, (1, .82, .15)), (0, -.05, 0)); return t
 def zai(n, loc, k=0): return pl(n, loc, "zai", 3 if k % 2 else 2, k % 2, 4 + k)
 def bra(n, loc, k=0): return pl(n, loc, "bra", (2, 0, 3)[k % 3], (0, 1, 2)[k % 3], 10 + k)
@@ -59,6 +59,9 @@ def car(n, loc, s=1.0):
     return g
 V = stext
 
+def hit(n, loc, f, s=1.0):      # vuruş yıldızı
+    g = EM(n, loc); [PL(f"{n}{k}", [((r1 if a % 2 else r0) * math.cos(a * math.pi / 9), (r1 if a % 2 else r0) * math.sin(a * math.pi / 9)) for a in range(18)], c, (0, -.01 * k, 0), .03 * (k == 0), g) for k, (r0, r1, c) in enumerate(((.62, .32, (1, .82, .15)), (.36, .2, (1, 1, .9))))]
+    return show(g, f, f + 8, s, 2)
 # ===== A: onların topu (X=0) =====
 X = 0
 tstand("A_", X); pitch("A_", X); goal("A_g", X - .2, 3.0)
@@ -82,6 +85,7 @@ for k in range(2): t = bra(f"B_r{k}", (X + (1.2, 1.85)[k], (-.1, .5)[k], 0), k);
 bB = make_ball("B_b", (X + .5, -.6, .19), 1.05, **BL); keys(bB, "location", [(243, (X + .5, -.6, .19)), (252, (X + 1.1, 0, 2.0)), (268, (X + 1.6, 3, 4.4)), (291, (X + 2, 6, 6))]); spin(bB, .3)
 V("B_t1", "WAIT...", 212, 238, .44, (1, 1, 1), y=.47); V("B_t2", "BOOT!", 243, 272, .6, (1, .85, .2), y=.47)
 
+hit("B_ht", (X + .5, -.75, .4), 243, .55)
 # ===== C: dünya gülüyor (X=120) =====
 X = 120
 R("C_bg", 40, 30, (.16, .2, .46), (X, 5, 5)); rays("C_ry", (X, 4.9, 1.8), 14, 16, (.21, .26, .56), 1, None, .03)
@@ -96,8 +100,8 @@ R("D_bg", 40, 30, (.12, .5, .34), (X, 5, 5)); rays("D_ry", (X, 4.9, 1.7), 14, 16
 hD = hero("D_h", (X, 0, 0)); ex(hD, "neutral", 380, False); hD.arms("hips", 381); ex(hD, "smug", 394); hD.arm("R", "up", 395); hops(hD, 390, 448, 11, .16); ex(hD, "happy", 424); sparkles("D_sp", (X, -.3, 1.6), .9, 14, 400, 448, seed=5, size=.09); V("D_t1", "HE KNEW", 398, 447, .52, (.5, 1, .55), y=.47)
 # ===== E: gerçek (X=240) =====
 X = 240
-R("E_bg", 40, 30, (.95, .5, .2), (X, 5, 5)); C("E_sun", 1.9, (1, .85, .3), (X, 4.9, 2.4), 1, 1, .05); rays("E_ry", (X, 4.95, 2.4), 16, 18, (1, .62, .28), 1, None, .025); floor("E_fl", X - 12, X + 12, -9, 5, 12, 7, (.86, .62, .36), (.8, .56, .32))
-hE = hero("E_h", (X - .85, 0, 0)); bE = bra("E_b", (X + .85, 0, 0), 0); tE = trophy("E_t", (X, -.1, 1.0), 1.15); _wave_mod(tE, "rotation_euler", 1, .14, 10); sparkles("E_sp", (X, -.3, 1.1), .8, 16, 450, 568, seed=6, size=.09)
+R("E_bg", 40, 30, (.95, .5, .2), (X, 5, 5)); C("E_sun", 1.9, (1, .95, .8), (X, 4.9, 2.4), 1, 1, .05); rays("E_ry", (X, 4.95, 2.4), 16, 18, (1, .62, .28), 1, None, .025); floor("E_fl", X - 12, X + 12, -9, 5, 12, 7, (.86, .62, .36), (.8, .56, .32))
+hE = hero("E_h", (X - .85, 0, 0)); bE = bra("E_b", (X + .85, 0, 0), 0); tE = trophy("E_t", (X, -.1, 1.0), 1.15); _wave_mod(tE, "rotation_euler", 1, .14, 10); None
 for k, t in enumerate((hE, bE)): ex(t, ("smug", "neutral")[k], 442, False); t.arms("hips", 444); hops(t, 452 + k * 6, 569, 13, .15); ex(t, ("happy", "shock")[k], 505); t.arms(("up", "shrug")[k], 507)
 V("E_t1", "TRUE STORY", 456, 482, .42, (1, 1, 1), y=.47); V("E_t2", "ZAIRE 1974", 485, 568, .46, (1, .9, .3), y=.47)
 
@@ -105,7 +109,7 @@ V("E_t1", "TRUE STORY", 456, 482, .42, (1, 1, 1), y=.47); V("E_t2", "ZAIRE 1974"
 X = 300
 R("F_sky", 60, 30, (.55, .82, .96), (X, 12, 6)); [palm(f"F_p{k}", X + (-3.0, 2.6)[k], 6, 1.3, .4 * (-1) ** k) for k in range(2)]; floor("F_fl", X - 14, X + 14, -9, 6, 16, 8, (.8, .66, .42), (.75, .61, .38)); R("F_cp", 1.2, 14, (.8, .16, .2), (X, 0, .012), 0).rotation_euler = (0, 0, 0)
 pF = V2("F_p", (X + .65, .1, 0), "pres", "coat", None, skin=3, hair=0); ex(pF, "smug", 564, False); pF.arms("hips", 566); hops(pF, 576, 670, 14, .1); ex(pF, "happy", 588); pF.arms("up", 589); pF.arm("L", "point", 612); hF = hero("F_h", (X - .75, 0, 0)); ex(hF, "neutral", 564, False); hF.arms("hips", 566); ex(hF, "shock", 614); hF.arms("up", 638); ex(hF, "greedy", 640); hops(hF, 578, 636, 14, .1); hops(hF, 640, 674, 9, .24)
-h1 = home("F_hm", (X - 1.15, 3.0, .1), 1.5); show(h1, 638, None, 1.5); c1 = car("F_cr", (X + 1.1, 2.4, 0), 1.1); show(c1, 650, None, 1.1); keys(c1, "location", [(650, (X + 3.4, 2.4, 0)), (664, (X + 1.1, 2.4, 0))])
+h1 = home("F_hm", (X - 1.15, 3.0, .1), 1.5); show(h1, 638, None, 1.5); c1 = car("F_cr", (X + .1, -1.1, 0), .85); show(c1, 643, None, .85); keys(c1, "location", [(643, (X + 3.0, -1.1, 0)), (656, (X + .1, -1.1, 0))])
 V("F_t1", "HE LOVED YOU", 590, 622, .4, (1, .6, .7), y=.47); V("F_t2", "HOUSE + CAR", 640, 670, .42, y=.47)
 # ===== G: 9-0 (X=360) =====
 X = 360
@@ -117,7 +121,7 @@ V("G_t1", "9 - 0?!", 700, 741, .5, (1, .35, .28), y=.47)
 # ===== H: muhafızlar (X=420) =====
 X = 420
 R("H_bg", 40, 30, (.36, .42, .4), (X, 5, 5)); floor("H_fl", X - 12, X + 12, -9, 5, 14, 8, (.62, .6, .58), (.56, .54, .53)); [R(f"H_lk{k}", 1.0, 2.6, ((.3, .62, .42), (.26, .55, .37))[k % 2], (X + k * 1.04, 4.6, 1.35), .035) for k in range(-4, 5)]
-for k in range(2): t = guard(f"H_g{k}", (X + (2.7, 3.4)[k], (.2, -.1)[k], 0), k); ex(t, "angry", 736, False); t.walk(744 + k * 3, 778 + k * 3, -1.95, 0, 5); t.arms("hips", 786); hops(t, 790 + k * 7, 889, 17, .07); [t.hop(f, .22) for f in (835, 862)]
+for k in range(2): t = guard(f"H_g{k}", (X + (1.75, 2.45)[k], (.2, -.1)[k], 0), k); ex(t, "angry", 736, False); t.walk(738 + k * 3, 766 + k * 3, -1.0, 0, 4); t.arms("hips", 786); hops(t, 790 + k * 7, 889, 17, .07); [t.hop(f, .22) for f in (835, 862)]
 for k in range(3): t = hero("H_h", (X - .75, -.3, 0)) if k == 2 else zai(f"H_z{k}", (X + (-2.0, -1.4)[k], .2, 0), k); ex(t, "neutral", 736, False); t.arms("hips", 738); ex(t, "shock", 764 + k * 3); t.arms("up", 766 + k * 3); hops(t, 768 + k * 4, 889, 12, .1); ex(t, "sad", 850 + k * 3); t.arms("shrug", 852 + k * 3)
 pp = EM("H_pp", (X, 1.2, 2.55)); R("H_p1", 1.7, 1.15, (.99, .97, .9), (0, 0, 0), .055, pp); T("H_p2", "LOSE BY 4", (0, -.03, .24), .28, (.2, .2, .3), pp, False); o = T("H_p3", "NO HOME", (0, -.03, -.2), .34, (.88, .15, .15), pp, False); show(o, 847); show(pp, 779); _wave_mod(pp, "rotation_euler", 1, .07, 11)
 V("H_t1", "THE GUARDS", 762, 780, .42, (1, .35, .28), y=.47); V("H_t2", "DON'T COME HOME", 852, 888, .36, (1, .35, .28), y=.47)
@@ -125,13 +129,14 @@ V("H_t1", "THE GUARDS", 762, 780, .42, (1, .35, .28), y=.47); V("H_t2", "DON'T C
 # ===== I: zaman lazım (X=480) =====
 X = 480
 tstand("I_", X, 9); pitch("I_", X); goal("I_g", X - .5, 3.0)
-sI = scoreb("I_sb", (X, 1.0, 2.8), [(885, None, "2 - 0", (1, .4, .3))], .95); show(sI, 886, 938); ck = EM("I_ck", (X, .6, 2.4)); C("I_c1", .62, (.97, .96, .92), (0, 0, 0), 1, 1, .07, ck); T("I_c2", "10:00", (0, -.03, -.02), .3, (.85, .15, .15), ck, False); show(ck, 922, 980); pulse(ck, .1, 8)
+sI = scoreb("I_sb", (X, 1.0, 2.8), [(885, None, "2 - 0", (1, .4, .3))], .95); show(sI, 886, 938); ckw = EM("I_ckw", (X, .6, 2.4)); ck = EM("I_ck", (0, 0, 0), ckw); C("I_c1", .62, (.97, .96, .92), (0, 0, 0), 1, 1, .07, ck); T("I_c2", "10:00", (0, -.03, -.02), .3, (.85, .15, .15), ck, False); show(ckw, 922, 980); pulse(ck, .1, 8)
 hI = hero("I_h", (X - .55, -.4, 0)); ex(hI, "shock", 884, False); hI.arms("shrug", 886); hops(hI, 894, 950, 12, .1); ex(hI, "angry", 956); hI.arms("hips", 957); hI.walk(966, 982, .5, 0, 3); kleg(hI, 988); hI.hop(987, .28); hI.arms("up", 988); ex(hI, "smug", 1000); hI.arms("hips", 1010); hops(hI, 1002, 1048, 10, .16)
 bI = make_ball("I_b", (X + .4, -.7, .19), 1.05, **BL); keys(bI, "location", [(988, (X + .4, -.7, .19)), (998, (X + .6, -.2, 2.4)), (1014, (X + .5, 1.5, 4.6)), (1048, (X + .2, 9, 8))]); spin(bI, .3)
 for k in range(2): t = bra(f"I_r{k}", (X + (1.15, 1.85)[k], (-.1, .5)[k], 0), k); ex(t, "smug", 884, False); t.arms("hips", 886); hops(t, 892 + k * 7, 986, 15, .08); ex(t, "shock", 990 + k * 3); t.arms("up", 992 + k * 3); hops(t, 994 + k * 3, 1048, 10, .2)
 for k in range(2): t = zai(f"I_z{k}", (X + (-1.9, -1.35)[k], .5, 0), k); ex(t, "sad", 884, False); t.arms("hips", 886); hops(t, 896 + k * 5, 986, 16, .07); ex(t, "shock", 991); hops(t, 994, 1048, 11, .12)
 V("I_t1", "10 MINUTES", 921, 950, .42, y=.47); V("I_t2", "BUY TIME!", 962, 986, .46, (1, .85, .2), y=.47); V("I_t3", "BOOOOT!", 988, 1040, .52, (1, .85, .2), y=.47)
 
+hit("I_ht", (X + .4, -.85, .4), 988, .55)
 # ===== J: sarı kart + bir gol (X=540) =====
 X = 540
 R("J_bg", 40, 30, (.2, .52, .34), (X, 5, 5)); rays("J_ry", (X, 4.9, 1.7), 14, 16, (.25, .6, .4), 1, None, .03); floor("J_fl", X - 12, X + 12, -9, 5, 12, 7, G1, G2_)
@@ -139,7 +144,7 @@ rJ = referee("J_r", (X + .65, 0, 0)); ex(rJ, "angry", 1044, False); rJ.arm("L", 
 yc = R("J_yc", .42, .58, (1, .86, .12), (X + .98, -.3, 1.95), .04); show(yc, 1057); _wave_mod(yc, "rotation_euler", 1, .15, 7); V("J_t1", "YELLOW!", 1058, 1083, .5, (1, .86, .15), y=.47)
 X = 600
 tstand("K_", X, 13); pitch("K_", X); goal("K_g", X, 1.8); bK = bra("K_b", (X - .7, -.8, 0), 0); ex(bK, "angry", 1080, False); kleg(bK, 1095); bK.hop(1094, .14); ex(bK, "happy", 1106); bK.arms("up", 1107); hops(bK, 1108, 1157, 10, .18)
-kK = V2("K_k", (X + .1, 1.4, 0), "kb", "knit", skin=3, hair=0); ex(kK, "shock", 1080, False); kK.arms("up", 1082); keys(kK.root, "location", [(1095, (X + .1, 1.4, 0)), (1102, (X - .5, 1.4, .15)), (1112, (X - .5, 1.4, 0))]); hK = hero("K_h", (X + 1.25, -.4, 0)); ex(hK, "shock", 1080, False); hK.arms("up", 1082); ex(hK, "sad", 1104); hK.arms("shrug", 1106); ex(hK, "happy", 1122); hK.arms("up", 1123); hops(hK, 1124, 1157, 8, .24)
+kK = V2("K_k", (X + .1, 1.4, 0), "zgk", "knit", skin=3, hair=0); ex(kK, "shock", 1080, False); kK.arms("up", 1082); keys(kK.root, "location", [(1095, (X + .1, 1.4, 0)), (1102, (X - .5, 1.4, .15)), (1112, (X - .5, 1.4, 0))]); hK = hero("K_h", (X + 1.25, -.4, 0)); ex(hK, "shock", 1080, False); hK.arms("up", 1082); ex(hK, "sad", 1104); hK.arms("shrug", 1106); ex(hK, "happy", 1122); hK.arms("up", 1123); hops(hK, 1124, 1157, 8, .24)
 b2 = make_ball("K_bl", (X - .25, -1.0, .19), 1.05, **BL); keys(b2, "location", [(1095, (X - .25, -1.0, .19)), (1101, (X + .4, .6, 1.0)), (1107, (X + .7, 1.95, 1.2)), (1115, (X + .7, 1.9, .19))]); spin(b2, .2); sK = scoreb("K_sb", (X, 1.0, 2.8), [(1080, 1106, "2 - 0", (1, .85, .2)), (1107, None, "3 - 0", (1, .85, .2))], .95); pulse(sK, .05, 10)
 V("K_t1", "ONLY ONE!", 1120, 1156, .46, (.5, 1, .55), y=.47)
 # ===== L: eve (X=660) =====
@@ -150,6 +155,7 @@ V("L_t1", "3 - 0", 1159, 1176, .56, (1, .85, .2), y=.47); V("L_t2", "GOING HOME!
 # ===== M: soru (X=720) =====
 X = 720
 R("M_l", 10, 30, (.9, .32, .3), (X - 5, 5, 5)); R("M_r", 10, 30, (.2, .62, .42), (X + 5, 5.01, 5)); S("M_m", [(0, -6), (0, 12)], .08, (1, 1, 1), (X, 4.8, 0)); hM = hero("M_h", (X, .2, 0)); ex(hM, "neutral", 1218, False); hM.arms("shrug", 1220); hops(hM, 1228, END - 2, 11, .15); ex(hM, "shock", 1257); ex(hM, "smug", 1279); hM.arms("hips", 1280); bM = make_ball("M_b", (X + .55, -.2, .19), 1.1, **BL); spin(bM, .1)
+yq = R("M_yc", .42, .6, (1, .86, .12), (X - 1.0, .6, 1.95), .04); show(yq, 1254); _wave_mod(yq, "rotation_euler", 1, .16, 9); lb = EM("M_lb", (X + 1.0, .6, 2.0)); C("M_l1", .3, (1, .9, .3), (0, 0, 0), 1, 1, .045, lb); R("M_l2", .24, .2, (.6, .62, .68), (0, .01, -.35), .035, lb); [S(f"M_l{k + 3}", [(.42 * math.cos(k * .785), .42 * math.sin(k * .785)), (.58 * math.cos(k * .785), .58 * math.sin(k * .785))], .04, (1, .95, .6), (0, 0, 0), lb) for k in range(-1, 6)]; show(lb, 1278); _wave_mod(lb, "rotation_euler", 1, .12, 8)
 V("M_t1", "STUPID?", 1254, 1276, .5, (1, 1, 1), y=.47); V("M_t2", "GENIUS?", 1278, None, .52, (1, .85, .2), y=.47); V("M_t3", "A TRUE FOOTBALL\nSTORY EVERY DAY", 1262, None, .17, (1, 1, 1), y=.35)
 
 SHOTS = [
