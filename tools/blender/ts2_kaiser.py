@@ -75,7 +75,12 @@ def toyphone(n, loc, s=1.0):      # renkli oyuncak telefon
     g = EM(n, loc); g.scale = (s,) * 3; R(n + "b", .62, 1.15, (.98, .36, .5), (0, 0, 0), .05, g); R(n + "a", .12, .42, (.3, .75, .95), (.2, .01, .75), .035, g); R(n + "s", .44, .26, (.7, .95, .75), (0, -.02, .34), .025, g)
     for k in range(9): C(f"{n}k{k}", .065, ((1, .85, .2), (.35, .8, .45), (.35, .6, .98))[k % 3], (-.17 + .17 * (k % 3), -.02, .06 - .17 * (k // 3)), 1, 1, .012, g)
     return g
-def fallover(t, f, x, y, d=1): keys(t.root, "location", [(f - 1, (x, y, 0)), (f + 4, (x, y, .35)), (f + 7, (x, y, .3))]); keys(t.flip, "rotation_euler", [(f - 1, (0, 0, 0)), (f + 6, (0, 1.45 * d, 0)), (f + 9, (0, 1.32 * d, 0))])
+def pivot(t):      # tüm gövdeyi (bb altını) döndürebilmek için ara eksen
+    if not hasattr(t, "pv"):
+        ch = list(t.bb.children); t.pv = EM(t.root.name + "_pv", (0, 0, 0), t.bb)
+        for c in ch: c.parent = t.pv
+    return t.pv
+def fallover(t, f, x, y, d=1): keys(t.root, "location", [(f - 1, (x, y, 0)), (f + 4, (x, y, .35)), (f + 7, (x, y, .3))]); keys(pivot(t), "rotation_euler", [(f - 1, (0, 0, 0)), (f + 6, (0, 1.45 * d, 0)), (f + 9, (0, 1.32 * d, 0))])
 def bubble(n, loc, w, h, tx, size, rgb, f0, f1, d=1): g = EM(n, loc); R(n + "b", w, h, (1, 1, 1), (0, 0, 0), .05, g); PL(n + "p", [(-.12, 0), (.12, 0), (-.1 * d, -.3)], (1, 1, 1), (-.25 * d, -.01, -h / 2 + .02), 0, g); T(n + "t", tx, (0, -.03, -.03), size, rgb, g, False); show(g, f0, f1); return g
 def sweat(n, X, f0, f1):
     for k in range(6): o = PL(f"{n}{k}", [(-.05, 0), (0, .13), (.05, 0), (0, -.06)], (.55, .85, 1), (0, 0, 0), .012); sx = (-1) ** k; keys(o, "location", [(f0 + k * 3 + j * 18 + q, (X + sx * (.3 + .35 * q / 17), -.5, 1.75 + .3 * math.sin(q / 17 * 3.14) - .5 * q / 17)) for j in range((f1 - f0) // 18) for q in (0, 6, 17)]); show(o, f0 + k * 3, f1)
@@ -87,7 +92,7 @@ S("A_rp", [(-3.2, 3.2), (-1.5, 3.02), (0, 2.96), (1.5, 3.02), (3.2, 3.2)], .035,
 for k in range(10): q_ = tee(f"A_te{k}", (X + (-1.6 + (k % 5) * .8), .95 - .02 * (k // 5), 2.72 - .56 * (k // 5)), TC[k], .82); _wave_mod(q_, "rotation_euler", 1, .12, 9 + k % 3, k); keys(q_, "location", [(124 + k, q_.location[:]), (134 + k, (q_.location[0], .95, -1.2))])
 hA = kai("A_h", (X - .5, -.45, 0)); ex(hA, "shock", 1, False); hA.arms("up", -6); hops(hA, 1, 46, 9, .24)
 ball = make_ball("A_b", (X + .55, -.8, .19), 1.15, **BL); spin(ball, .3); keys(ball, "location", [(-3, (X + 1.0, -.8, .19)), (22, (X + .15, -.8, .19)), (44, (X + .6, -.8, .19)), (62, (X + .1, -.8, .19)), (74, (X + .1, -.8, .19)), (88, (X + .75, -.8, .19)), (100, (X + .25, -.85, .19))])
-ex(hA, "smug", 50); hA.arms("hips", 50); kleg(hA, 71); ex(hA, "shock", 74); hA.arms("up", 73); fallover(hA, 76, X - .5, -.45, -1); keys(hA.flip, "rotation_euler", [(96, (0, -1.32, 0)), (102, (0, 0, 0))]); keys(hA.root, "location", [(96, (X - .5, -.45, .3)), (102, (X - .55, -.45, 0))])
+ex(hA, "smug", 50); hA.arms("hips", 50); kleg(hA, 71); ex(hA, "shock", 74); hA.arms("up", 73); keys(hA.root, "location", [(71, (X - .5, -.45, 0))]); fallover(hA, 76, X + .45, -.45, -1); keys(hA.pv, "rotation_euler", [(96, (0, -1.32, 0)), (102, (0, 0, 0))]); keys(hA.root, "location", [(96, (X + .45, -.45, .3)), (102, (X - .55, -.45, 0))])
 hA.arms("shrug", 104); hops(hA, 104, 150, 9, .16); ex(hA, "sad", 126); ex(hA, "smug", 153); hA.arm("R", "up", 158); hops(hA, 154, 195, 10, .16)
 for k in range(3): t = mate(f"A_m{k}", (X + (-1.75, 1.25, 1.85)[k], (.3, .25, -.05)[k], 0), k); ex(t, "happy", 1, False); t.arms("up", -6); hops(t, 3 + k * 4, 72, 11, .15); ex(t, "neutral", 78 + k * 2); t.arms("hips", 78 + k * 2); hops(t, 84 + k * 4, 195, 14, .08); ex(t, "smug", 150 + k * 3)
 dg = EM("A_dg", (X + .25, -.95, .95)); PL("A_d1", [(-.34, -.26), (.34, -.26), (0, .34)], (1, .82, .15), (0, 0, 0), .05, dg); T("A_d2", "!", (0, -.03, -.03), .4, (.1, .1, .14), dg, False); show(dg, 98, 150); _wave_mod(dg, "location", 2, .06, 7); qmark("A_q", (X + .45, -.8, 2.05), 153, .5, f_off=195)
@@ -96,7 +101,7 @@ V("A_t1", "10 CLUBS!", -12, 48, .5, (1, .85, .2), y=.47); V("A_t2", "CAN'T PLAY!
 # ===== B: ilk antrenman (X=60) =====
 X = 60
 R("B_sk", 60, 30, (.5, .82, .96), (X, 14, 8)); [palm(f"B_p{k}", X + (-3.2, 2.9)[k], 9, 1.6, .4 * (-1) ** k) for k in range(2)]; pitch("B_", X); [PL(f"B_c{k}", [(-.16, 0), (.16, 0), (.03, .4), (-.03, .4)], (1, .5, .12), (X - 1.7 + k * .85, 1.0, 0), .03) for k in range(5)]
-hB = kai("B_h", (X - 1.5, -.4, 0)); ex(hB, "smug", 190, False); hB.arms("hips", 191); hops(hB, 197, 218, 9, .14); ex(hB, "angry", 220); hB.walk(221, 256, 1.45, 0, 5); ex(hB, "shock", 260); hB.arms("up", 261); hB.hop(261, .3); ex(hB, "sad", 270); hB.arms("shrug", 271); hB.hop(273, .12); fallover(hB, 282, X - .05, -.4, 1); hit("B_ht", (X + .2, -.9, .45), 260, .5)
+hB = kai("B_h", (X - 1.5, -.4, 0)); ex(hB, "smug", 190, False); hB.arms("hips", 191); hops(hB, 197, 218, 9, .14); ex(hB, "angry", 220); hB.walk(221, 256, 1.45, 0, 5); ex(hB, "shock", 260); hB.arms("up", 261); hB.hop(261, .3); ex(hB, "sad", 270); hB.arms("shrug", 271); hB.hop(273, .12); keys(hB.root, "location", [(276, (X - .05, -.4, 0))]); fallover(hB, 282, X - .7, -.4, 1); hit("B_ht", (X + .2, -.9, .45), 260, .5)
 for k in range(3): t = mate(f"B_m{k}", (X + (-.9, .75, 1.55)[k], (1.5, 1.4, 1.1)[k], 0), k); ex(t, "neutral", 190, False); t.arms("hips", 191); hops(t, 196 + k * 3, 260, 9, .14); ex(t, "shock", 262 + k * 2); t.arms("up", 263 + k * 2); hops(t, 285 + k * 4, 334, 11, .14); ex(t, "sad", 296)
 tl = EM("B_tl", (X, .6, 2.45)); R("B_t0", 2.3, .72, (.97, .96, .92), (0, 0, 0), .055, tl); T("B_tx", "INJURED", (-.35, -.03, -.02), .3, (.85, .16, .16), tl, False); show(tl, 286); counter("B_n", (.78, -.03, -.02), [(286 + i * 6, 292 + i * 6 if i < 6 else 334, f"x{i + 1}") for i in range(7)], .34, (.15, .15, .2), tl)
 V("B_t1", "FIRST DAY", 204, 232, .44, y=.47); V("B_t2", "OWWW!", 261, 284, .56, (1, .35, .28), y=.47); V("B_t3", "EVERY TIME", 298, 333, .44, (1, .85, .2), y=.47)
