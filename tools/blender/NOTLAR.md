@@ -50,3 +50,10 @@
 - Bear sınıfı: ifade değiştirirken children_recursive gizlenmeli (konturlar ayrı obje). prince(): elbise + örtü.
 - Profil: L2 (kaşif + hayalet) ve G3 (kafasında top). Uzun video sesi Goal Lore için bm_fable (Berat'ın tercihi).
 - Goal Lore sesi 24 Aralık'tan itibaren bm_fable (Berat seçti). Ses değişince görüntü bozulmasın: her cümle atempo ile eski süresine çekilir, words.json oranlanır.
+
+## 26 Aralık 2026
+- KANAL SESLERİ KİLİTLİ (Berat seçti, en az 20 video değişmez): Goal Lore = bm_fable (aksiyonlu, 1.06-1.2 hız), Lorebyte = bm_lewis (gizemli, .9-1.06 hız, duraklı, v/ klasöründe bass+hafif yankı).
+- Senaryo json: speeds / pitches / gaps / voices listeleri cümle bazında çalışır.
+- Bozuk sahne: tüm video yerine sadece kare aralığını render et (seg_a.mp4), ffmpeg trim+concat ile tak.
+- Karakter düşürme: ts2_kaiser.py pivot()/fallover(). Güvercin: ts2_pigeon.py class Pig.
+- Hook dersleri: ilk cümle "sen + tehlike", cevap son 10 saniyede, "gerçek oldu" 1-2 sn. Hedef izlemeye kalan %70.
