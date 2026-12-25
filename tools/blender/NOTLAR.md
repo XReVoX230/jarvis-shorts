@@ -57,3 +57,6 @@
 - Bozuk sahne: tüm video yerine sadece kare aralığını render et (seg_a.mp4), ffmpeg trim+concat ile tak.
 - Karakter düşürme: ts2_kaiser.py pivot()/fallover(). Güvercin: ts2_pigeon.py class Pig.
 - Hook dersleri: ilk cümle "sen + tehlike", cevap son 10 saniyede, "gerçek oldu" 1-2 sn. Hedef izlemeye kalan %70.
+- HIZ (Berat 26 Aralık): Lewis yankısız, yavaş değil. Hedef 210-225 kelime/dk, 35-40 sn (rakipler 200-243). speeds ~1.12-1.28, tempo 1.1, gaps en fazla .06.
+- Ses değişince yeniden render yok: tools/ts2_warp.py cümle cümle zaman oturtur.
+- YouTube transkripti kredi yemeden: /watch?v=ID sayfasında "Transkripti göster" (her videoda düğme çıkmıyor).
