@@ -1,0 +1,58 @@
+{
+ "id": "ts2-pigeon4",
+ "voice": "am_puck",
+ "speed": 1.05,
+ "tempo": 1.07,
+ "beats": [
+  "You're 1 of 3 pigeons locked inside a bomb. Peck wrong, and you lose the war. So why did they pick you?",
+  "World War Two. Bombs keep missing. Nobody can steer them.",
+  "So a scientist shows you a ship. You peck it, you get food. Again. And again.",
+  "Then he straps you into the nose. Peck left, the bomb turns left.",
+  "And if you're wrong? Every turn needs two votes.",
+  "America, 1944. This is real. And today is the big test.",
+  "The target moves. You peck. It moves again. You stay right on it.",
+  "It works. But they just stare. A bomb, flown by pigeons?",
+  "Cancelled. You never fly a single mission.",
+  "But six years later, he shows you the target again. And you still remember.",
+  "So tell me. Would you trust a pigeon?"
+ ],
+ "speeds": [
+  1.06,
+  1.04,
+  1.06,
+  1.04,
+  1.06,
+  1.0,
+  1.06,
+  1.03,
+  0.98,
+  1.0,
+  1.03
+ ],
+ "pitches": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "gaps": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0.05,
+  0.04,
+  0.02,
+  0
+ ]
+}
