@@ -99,6 +99,8 @@
   "id": "maracanazo",
   "channel": "goallore",
   "title": "200,000 Fans Went Silent",
-  "facts": "1950 World Cup in Brazil, final group match at the Maracana in Rio, crowd officially around 173,000 and estimated near 200,000. Brazil only needed a draw and newspapers had already celebrated. Brazil scored first, then Uruguay scored twice (Schiaffino, then Ghiggia) and won 2-1. The stadium went silent. Brazilians call it the Maracanazo."
+  "facts": "1950 World Cup in Brazil, final group match at the Maracana in Rio, crowd officially around 173,000 and estimated near 200,000. Brazil only needed a draw and newspapers had already celebrated. Brazil scored first, then Uruguay scored twice (Schiaffino, then Ghiggia) and won 2-1. The stadium went silent. Brazilians call it the Maracanazo.",
+  "done": "2026-12-26",
+  "cfg": "ci/ts2_maracanazo.json"
  }
 ]
