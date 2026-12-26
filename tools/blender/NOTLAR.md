@@ -52,7 +52,7 @@
 - Goal Lore sesi 24 Aralık'tan itibaren bm_fable (Berat seçti). Ses değişince görüntü bozulmasın: her cümle atempo ile eski süresine çekilir, words.json oranlanır.
 
 ## 26 Aralık 2026
-- KANAL SESLERİ KİLİTLİ (Berat seçti, en az 20 video değişmez): Goal Lore = bm_fable (aksiyonlu, 1.06-1.2 hız), Lorebyte = am_puck (26 Aralık: Lewis denendi, Puck kaldı).
+- KANAL SESLERİ KİLİTLİ (Berat seçti, en az 20 video değişmez): Goal Lore = bm_fable (aksiyonlu, 1.06-1.2 hız), Lorebyte = bm_lewis (26 Aralık Berat kesin karar: yankısız, hızlı).
 - Senaryo json: speeds / pitches / gaps / voices listeleri cümle bazında çalışır.
 - Bozuk sahne: tüm video yerine sadece kare aralığını render et (seg_a.mp4), ffmpeg trim+concat ile tak.
 - Karakter düşürme: ts2_kaiser.py pivot()/fallover(). Güvercin: ts2_pigeon.py class Pig.
@@ -60,3 +60,4 @@
 - HIZ (Berat 26 Aralık): Lewis yankısız, yavaş değil. Hedef 210-225 kelime/dk, 35-40 sn (rakipler 200-243). speeds ~1.12-1.28, tempo 1.1, gaps en fazla .06.
 - Ses değişince yeniden render yok: tools/ts2_warp.py cümle cümle zaman oturtur.
 - YouTube transkripti kredi yemeden: /watch?v=ID sayfasında "Transkripti göster" (her videoda düğme çıkmıyor).
+- 30 Aralıktan itibaren her Shorta bir komik/saçma an ("arkadaşına atar mısın?" testi). 5 video denenecek, hiçbiri 3.000 geçmezse tarz/konu değişir.
