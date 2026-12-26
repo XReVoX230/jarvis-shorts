@@ -1,0 +1,58 @@
+{
+ "id": "ts2-soda",
+ "voice": "bm_lewis",
+ "speed": 1.0,
+ "tempo": 1.1,
+ "speeds": [
+  1.2,
+  1.2,
+  1.2,
+  1.2,
+  1.2,
+  1.2,
+  1.2,
+  1.2,
+  1.2,
+  1.2,
+  1.2
+ ],
+ "pitches": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "gaps": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "beats": [
+  "A soda ad just offered you a fighter jet. For 7 million points. Everyone laughs. But you read the small print. What did they forget?",
+  "It's 1996. Drink a Pepsi, get a point. A t-shirt, 75 points. A jet, 7 million.",
+  "To drink your way there, you'd need 190 cans a day. For a hundred years.",
+  "But the small print says you can just buy points. Ten cents each.",
+  "So a 33 million dollar jet costs you 700 thousand.",
+  "You find investors. You mail the check. And you wait for your jet.",
+  "Pepsi says it was a joke. You say, where's my jet?",
+  "You go to court. The judge says no. No jet.",
+  "Then they change the ad. Now it's 700 million points.",
+  "And in 2026, thirty years later, an airline swaps your 7 million points for 7 million miles. You fly for free.",
+  "So tell me. Who really won?"
+ ]
+}
