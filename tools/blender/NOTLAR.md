@@ -69,3 +69,4 @@
 - Instagram araştırması: küçük hesaplarda 3D tuhaf tarih hikâyeleri patlıyor (domuzlu tuvalet 11,9M, kafasız tavuk 4,3M, yarasa bombası 647K).
 - Rakip kare incelemesi (domuz 27 sn, tavuk 43 sn, yarasa 29 sn, dede 56 sn, palamut 69 sn): ilk karede olay; baş rol tuhaf nesne, yüz geri planda; 1-3 sn'de bir görüntü değişimi; çok yakın çekim ve kesit; yığın hissi; küçük beyaz altyazı.
 - ts3_soda_hook.py: 6,4 sn'de 5 çekim. Kesmelerde cutfix() şart (hareket bulanıklığı sızar). Toz küresi kullanma, debris() kullan. Alevin rengi AgX'te pembeleşiyor, emisyonu düşük tut.
+- Blok karakter: ts3_karakter.py blok(). Berat'ın örneği @worldsfromrusty (Roblox hikâyesi, 177 sn, sinema ışığı, bölümlü kurgu). Kendi blok tasarımımız kullanılır, Roblox avatarı/logosu değil.

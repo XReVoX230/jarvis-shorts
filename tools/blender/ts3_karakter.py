@@ -53,3 +53,32 @@ def variant(k, name):
         for i, (x, ry) in enumerate(((-.2, 40), (-.08, 25), (.06, -20), (.19, -40))): loft(g.n+"_fg2", [(-.13, .008, .008), (-.08, .035, .025), (0, .06, .04), (.05, .05, .04)], mat("#a8461d", .55), g.head, (x, -.335+abs(x)*.3, .5), sub=1).rotation_euler = (R(8), R(ry), 0)
     if k == 'D': g = Guy(name, hair="#5b3219", top="#8a5630", pants="#6d6a4a", shoe="#5a3a25", hood=False, grip=(1, 1)); rm(g, "_tf"); swoop(g); scarf(g); straps(g, "#3f5a3a"); g.head.scale = (.93,)*3; lids(g, -36)
     return g
+# ---------- blok karakter (kendi tasarımımız: yuvarlatılmış küp kafa, 3D göz, parmaklı el) ----------
+_loft0 = loft
+def blok(name, top="#f2762e", skin="#e9a77c", hair="#3a2013", pants="#2f4a78", shoe="#f4f1ea", style="tuft"):
+    global loft
+    KP = ("_body", "_hem", "_pel", "_skull", "_ua", "_la", "_ul", "_ll", "_cuff", "_hr", "_sho", "_sole")
+    def sq(nm, rings, m, par=None, loc=(0, 0, 0), n=28, axis='z', p=2.0, sub=0):
+        if any(nm == name+k for k in KP): p = 5.0; n = 40
+        return _loft0(nm, rings, m, par, loc, n, axis, p, sub)
+    loft = sq
+    try: g = Guy(name, skin=skin, hair=hair, top=top, pants=pants, shoe=shoe, grip=(1, 1))
+    finally: loft = _loft0
+    rm(g, "_nose", "_ear", "_ear2", "_neck", "_hood", "_tf"); H = g.head; tp = mat(top, .8, bump=.35)
+    rm(g, "_skull"); _loft0(name+"_skull", [(-.035, .2, .19), (-.03, .27, .255), (.0, .335, .32), (.06, .37, .352), (.14, .38, .362), (.36, .38, .362), (.52, .378, .36), (.6, .355, .335), (.645, .28, .265), (.655, .1, .1)], g.sk, H, p=4.2, n=48, sub=1)
+    for o in H.children:
+        b = o.name.split('.')[0]
+        if b in (name+"_E", name+"_LD"): o.location.y -= .05; o.rotation_euler.z *= .3
+        if b == name+"_chk": o.location.y = -.362; o.location.x *= 1.0; o.rotation_euler.z = 0
+    _loft0(name+"_hood2", [(.5, .2, .15, 0, .02), (.53, .255, .2, 0, .02), (.6, .26, .21, 0, .02), (.64, .2, .16, 0, .02)], tp, g.tor, p=4, n=36, sub=1)
+    if style == "tuft":
+        m = mat(hair, .55, bump=.25); rn = random.Random(5)
+        for i in range(44):
+            a = i*2.39996; q = math.sqrt((i+.5)/44); X, Y = .36*q*math.cos(a), .34*q*math.sin(a)+.03; out = math.degrees(q)*1.35
+            if Y < -.16 and q > .72: continue
+            d = V((math.cos(a)*math.sin(R(out)), math.sin(a)*math.sin(R(out)), math.cos(R(out)))); r = rn.uniform(.085, .12); L = rn.uniform(.2, .3)
+            o = _loft0(name+"_tf2", [(-.06, .02, .02), (0, r*.8, r*.6), (L*.4, r*.85, r*.6), (L*.75, r*.45, r*.32, .02, .01), (L, .006, .006, .04, .02)], m, H, (X, Y, .64-.1*q*q), sub=1); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = V((0, 0, 1)).rotation_difference(d)
+    else: rm(g, "_hr"); curls(g, hair, 120, .1, .45); glasses(g); straps(g)
+    for o in H.children:
+        if o.name.split('.')[0] == name+"_M" or o.name.split('.')[0] == name+"_sm": o.location.y -= .03
+    lids(g, -34); H.scale = (.98, .98, .95); return g
