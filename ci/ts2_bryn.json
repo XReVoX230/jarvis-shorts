@@ -16,5 +16,47 @@
   "And in those extra minutes, Torquay score! Two two!",
   "The club is saved. And the chairman buys Bryn a steak.",
   "He never touched the ball. He just bit the right player."
+ ],
+ "speeds": [
+  1.2,
+  1.24,
+  1.2,
+  1.24,
+  1.24,
+  1.18,
+  1.2,
+  1.24,
+  1.24,
+  1.22,
+  1.22,
+  1.12
+ ],
+ "pitches": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "gaps": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
  ]
 }
