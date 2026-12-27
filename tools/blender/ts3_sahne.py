@@ -59,7 +59,7 @@ def optimize(reg, f0, f1):
             m = o.matrix_local.copy(); p = o.parent
             while p and p is not a: m = p.matrix_local @ m; p = p.parent
             me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg); me.transform(m)
-            q = bpy.data.objects.new("J", me); S.collection.objects.link(q); new.append(q)
+            q = bpy.data.objects.new("J", me); q.visible_shadow = o.visible_shadow; S.collection.objects.link(q); new.append(q)
         with bpy.context.temp_override(active_object=new[0], object=new[0], selected_objects=new, selected_editable_objects=new): bpy.ops.object.join()
         if a: new[0].parent = a
     bpy.data.batch_remove([o for L in grp.values() if len(L) > 1 for o in L])
