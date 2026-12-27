@@ -15,7 +15,7 @@ def reset(end=200):
     for l in ('AgX - Punchy', 'AgX - Medium High Contrast', 'None'):
         try: s.view_settings.look = l; break
         except Exception: pass
-    s.view_settings.exposure = 0.7
+    s.view_settings.exposure = 0.6
     bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
     return s
 def hexc(h):
@@ -206,7 +206,7 @@ def talk(words, end, amp=.8):
     for f in words: ks += [(f, (.95, .1)), (f+2, (.85+.25*random.random(), amp*(.55+.45*random.random()))), (f+6, (.95, .12))]
     ks.append((end, (1, 0))); return [k for i, k in enumerate(ks) if i == 0 or k[0] > ks[i-1][0]]
 # ---------- ışık, kamera ----------
-def lights(sun=(46, 0, -34), power=5.2, sky="#2f9bff", warm="#ffedcc", fill=1.0):
+def lights(sun=(46, 0, -34), power=6.8, sky="#2f9bff", warm="#ffedcc", fill=.7):
     w = bpy.context.scene.world or bpy.data.worlds.new("w"); bpy.context.scene.world = w; w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
     o = nt.nodes.new("ShaderNodeOutputWorld"); b = nt.nodes.new("ShaderNodeBackground"); r = nt.nodes.new("ShaderNodeValToRGB"); g = nt.nodes.new("ShaderNodeSeparateXYZ"); c = nt.nodes.new("ShaderNodeTexCoord")
     nt.links.new(c.outputs["Generated"], g.inputs[0]); nt.links.new(g.outputs["Z"], r.inputs[0]); nt.links.new(r.outputs[0], b.inputs[0]); nt.links.new(b.outputs[0], o.inputs[0]); b.inputs[1].default_value = fill
