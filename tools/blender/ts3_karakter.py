@@ -78,7 +78,7 @@ def blok(name, top="#f2762e", skin="#e9a77c", hair="#3a2013", pants="#2f4a78", s
             if Y < -.16 and q > .72: continue
             d = V((math.cos(a)*math.sin(R(out)), math.sin(a)*math.sin(R(out)), math.cos(R(out)))); r = rn.uniform(.085, .12); L = rn.uniform(.2, .3)
             o = _loft0(name+"_tf2", [(-.06, .02, .02), (0, r*.8, r*.6), (L*.4, r*.85, r*.6), (L*.75, r*.45, r*.32, .02, .01), (L, .006, .006, .04, .02)], m, H, (X, Y, .64-.1*q*q), sub=1); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = V((0, 0, 1)).rotation_difference(d)
-    else: rm(g, "_hr"); curls(g, hair, 120, .1, .45); glasses(g); straps(g)
+    elif style == "curl": rm(g, "_hr"); curls(g, hair, 120, .1, .45); glasses(g); straps(g)
     for o in H.children:
         if o.name.split('.')[0] == name+"_M" or o.name.split('.')[0] == name+"_sm": o.location.y -= .03
     lids(g, -34); H.scale = (.98, .98, .95); return g
