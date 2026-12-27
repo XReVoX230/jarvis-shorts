@@ -4,17 +4,17 @@
  "speed": 1.0,
  "tempo": 1.1,
  "speeds": [
+  1.24,
   1.2,
+  1.26,
+  1.24,
+  1.22,
+  1.18,
   1.2,
-  1.2,
-  1.2,
-  1.2,
-  1.2,
-  1.2,
-  1.2,
-  1.2,
-  1.2,
-  1.2
+  1.16,
+  1.18,
+  1.18,
+  1.16
  ],
  "pitches": [
   1,
@@ -43,16 +43,16 @@
   0
  ],
  "beats": [
-  "You're a stray dog. And you just ran into a World Cup quarter-final. 22 players are chasing you. Get caught, and it's over. So who's fast enough?",
-  "Chile, 1962. England against Brazil.",
-  "The goalkeeper dives. Missed.",
-  "Now the best dribbler on Earth comes for you. Garrincha. You dribble past him.",
-  "The whole stadium is laughing. Nobody can stop you.",
-  "Then one England striker does something strange. He gets down on his hands and knees. Like a dog.",
-  "You stop. You stare. He grabs you!",
-  "So you do the only thing a dog can do. You pee all over him.",
+  "You're a dog, and 22 footballers are chasing you at the World Cup. Stop once, and you lose everything. Why can't anyone catch you?",
+  "Chile, 1962. England against Brazil. And you just ran onto the pitch.",
+  "The goalkeeper dives. Missed!",
+  "Then comes the best dribbler on Earth. Garrincha. You dribble past him!",
+  "The whole stadium is laughing.",
+  "But one England striker has a plan. He gets down on his hands and knees. Now he's a dog too.",
+  "You stop. You stare. And he grabs you!",
+  "So you do the only thing you can. You pee all over him.",
   "England lose, three one.",
-  "But Garrincha never forgets you. After the World Cup, Brazil raffle you off. And he wins.",
-  "He names you Bi. And takes you home. So tell me, who was the real star?"
+  "But Brazil can't forget you. They raffle you off to the players. And guess who wins? Garrincha.",
+  "He takes you home. So tell me. Who was the real star?"
  ]
 }

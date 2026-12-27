@@ -4,17 +4,17 @@
  "speed": 1.0,
  "tempo": 1.1,
  "speeds": [
+  1.22,
   1.2,
   1.2,
   1.2,
   1.2,
   1.2,
+  1.22,
+  1.16,
   1.2,
-  1.2,
-  1.2,
-  1.2,
-  1.2,
-  1.2
+  1.16,
+  1.18
  ],
  "pitches": [
   1,
@@ -43,16 +43,16 @@
   0
  ],
  "beats": [
-  "A soda ad just offered you a fighter jet. For 7 million points. Everyone laughs. But you read the small print. What did they forget?",
-  "It's 1996. Drink a Pepsi, get a point. A t-shirt, 75 points. A jet, 7 million.",
-  "To drink your way there, you'd need 190 cans a day. For a hundred years.",
-  "But the small print says you can just buy points. Ten cents each.",
-  "So a 33 million dollar jet costs you 700 thousand.",
+  "You just found a mistake in a soda ad worth 33 million dollars. Move now, or you lose a fighter jet. So what did they forget?",
+  "1996. Drink a Pepsi, get points. A t-shirt? 75. A real fighter jet? 7 million.",
+  "It's a joke. To drink that much, you need 190 cans a day. For a hundred years.",
+  "But you read the small print. You can just buy the points. Ten cents each.",
+  "So the jet costs you 700 thousand dollars.",
   "You find investors. You mail the check. And you wait for your jet.",
-  "Pepsi says it was a joke. You say, where's my jet?",
-  "You go to court. The judge says no. No jet.",
-  "Then they change the ad. Now it's 700 million points.",
-  "And in 2026, thirty years later, an airline swaps your 7 million points for 7 million miles. You fly for free.",
-  "So tell me. Who really won?"
+  "Pepsi says, we were joking. You say, see you in court.",
+  "The judge laughs too. No jet.",
+  "And Pepsi changes the ad. Now it's 700 million.",
+  "But thirty years later, an airline turns your 7 million points into 7 million miles.",
+  "So tell me. Did you lose, or win?"
  ]
 }
