@@ -61,3 +61,9 @@
 - Ses değişince yeniden render yok: tools/ts2_warp.py cümle cümle zaman oturtur.
 - YouTube transkripti kredi yemeden: /watch?v=ID sayfasında "Transkripti göster" (her videoda düğme çıkmıyor).
 - 30 Aralıktan itibaren her Shorta bir komik/saçma an ("arkadaşına atar mısın?" testi). 5 video denenecek, hiçbiri 3.000 geçmezse tarz/konu değişir.
+
+## 3D tarz (ts3_kit.py, 27 Aralık)
+- Guy sınıfı: IK kollu/bacaklı 3D karakter; hareketler `set(hl=..., mouth=...)` izleriyle, `bake()` ile işlenir. grip=(1,1) yumruk.
+- 1080p kare yaklaşık 1 sn; 45 sn'lik video 20-25 dk. Raytracing açık kalsın.
+- $33M yazısı kamera uzaklaşmadan önce kenardan taşıyor: tam videoda kamera önce açılacak.
+- Instagram araştırması: küçük hesaplarda 3D tuhaf tarih hikâyeleri patlıyor (domuzlu tuvalet 11,9M, kafasız tavuk 4,3M, yarasa bombası 647K).
