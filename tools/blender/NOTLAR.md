@@ -70,3 +70,8 @@
 - Rakip kare incelemesi (domuz 27 sn, tavuk 43 sn, yarasa 29 sn, dede 56 sn, palamut 69 sn): ilk karede olay; baş rol tuhaf nesne, yüz geri planda; 1-3 sn'de bir görüntü değişimi; çok yakın çekim ve kesit; yığın hissi; küçük beyaz altyazı.
 - ts3_soda_hook.py: 6,4 sn'de 5 çekim. Kesmelerde cutfix() şart (hareket bulanıklığı sızar). Toz küresi kullanma, debris() kullan. Alevin rengi AgX'te pembeleşiyor, emisyonu düşük tut.
 - Blok karakter: ts3_karakter.py blok(). Berat'ın örneği @worldsfromrusty (Roblox hikâyesi, 177 sn, sinema ışığı, bölümlü kurgu). Kendi blok tasarımımız kullanılır, Roblox avatarı/logosu değil.
+
+## "In this town..." serisi (Instagram, 27 Aralık)
+- Uydurma kasaba + kendi blok kadromuz: ts3_kasaba.py cast('kid','mom','dad','sis','gary','mayor'), tower()/grow() ile kat ekleme, street().
+- 1. bölüm: ci/ts3_lie.json (her yalanda ev bir kat uzar). Karakter başına ayrı ses: çocuk/anlatıcı am_puck, baba am_michael, abla af_nova, anne af_heart.
+- YouTube Lorebyte gerçek hikâyede kalır (sırada 3D Pepsi jeti).
