@@ -14,6 +14,7 @@ V = stext
 
 OUTFITS["lab"] = dict(shirt=(.95, .96, .98), hat=None, hatc=None, belt=None); OUTFITS["gen"] = dict(shirt=(.42, .46, .3), hat=None, hatc=None, belt=(.3, .22, .12))
 GR = [((.62, .66, .76), (.45, .5, .62), (.35, .68, .58)), ((.86, .84, .82), (.66, .63, .62), (.72, .5, .75)), ((.6, .47, .42), (.46, .34, .31), (.85, .62, .4))]
+FAT0 = {}
 class Pig:      # güvercin; root > sallanma > kafa; d=+1 sağa bakar
     def __init__(self, n, loc, k=0, s=1.0, d=1, cap=(.9, .25, .22), parent=None, body=True):
         a, b, c = GR[k % 3]; self.n = n; self.d = d; self.root = EM(n, loc, parent); self.root.scale = (s,) * 3; B = self.bb = EM(n + "_bb", (0, 0, 0), self.root); q = lambda pts: [(x * d, z) for x, z in (pts if d > 0 else pts[::-1])]
@@ -73,9 +74,12 @@ V("B_t1", "WORLD WAR TWO", 200, 230, .4, y=.47); V("B_t2", "MISSED!", 234, 250, 
 X = 120
 lab("C_", X); table("C_tb", X, -.2, .8, 2.4); sC = sci("C_s", (X + 1.0, .6, 0), 0, "smug", 306); sC.arms("hips", 308); hops(sC, 316, 344, 11, .12); sC.arm("L", "up", 345); hops(sC, 350, 458, 13, .1); ex(sC, "happy", 384); sC.arms("up", 385)
 pC = Pig("C_p", (X - .85, -.4, .86), 0, 1.05, 1, None); pC.ex("ok", 306); pC.hops(314, 344, 10, .08); pC.ex("shock", 346); pC.hops(350, 364, 8, .1); pC.ex("ok", 366); [pC.peck(f, .5) for f in (374, 390, 420, 430, 442, 450)]; pC.ex("sly", 398)
+for f, k in ((400, 1.12), (425, 1.32), (433, 1.5), (446, 1.8), (454, 2.05)):      # yedikçe şişer
+    bd = [o for o in bpy.data.objects if o.name == "C_p_b"]
+    for o in bd: keys(o, "scale", [(f - 4, tuple(getattr(pC, "_s", {}).get(o.name, tuple(o.scale)))), (f, tuple(v * q for v, q in zip(FAT0.setdefault(o.name, tuple(o.scale)), (k, 1, 1 + (k - 1) * .75)))), (f + 3, tuple(v * q for v, q in zip(FAT0[o.name], (k * .95, 1, (1 + (k - 1) * .75) * .97))))]); pC.__dict__.setdefault("_s", {})[o.name] = tuple(v * q for v, q in zip(FAT0[o.name], (k * .95, 1, (1 + (k - 1) * .75) * .97)))
 cd = EM("C_cd", (X + .15, -.35, 1.62)); R("C_c1", 1.0, .82, (.98, .97, .92), (0, 0, 0), .05, cd); ship("C_c2", (0, -.03, -.05), .34, cd); show(cd, 338); _wave_mod(cd, "rotation_euler", 1, .06, 12)
 for k in range(12): g_ = C(f"C_g{k}", .055, (1, .82, .25), (0, 0, 0), 1, 1, .015); f = (394, 397, 400, 403, 422, 425, 428, 431, 444, 447, 450, 453)[k]; show(g_, f, None, 1, 2); keys(g_, "location", [(f, (X + .3, -.5, 2.3)), (f + 9, (X - .1 + .09 * (k % 5) - .3, -.6, .9 + .02 * (k // 5)))])
-V("C_t1", "SEE THE SHIP?", 338, 366, .4, y=.47); V("C_t2", "PECK!", 370, 386, .56, (1, .85, .2), y=.47); V("C_t3", "FOOD!", 394, 414, .56, (.5, 1, .55), y=.47); V("C_t4", "AGAIN!", 418, 436, .54, y=.47); V("C_t5", "AGAIN!!", 440, 458, .64, (1, .85, .2), y=.47)
+V("C_t1", "SEE THE SHIP?", 338, 366, .4, y=.47); V("C_t2", "PECK!", 370, 386, .56, (1, .85, .2), y=.47); V("C_t3", "FOOD!", 394, 414, .56, (.5, 1, .55), y=.47); V("C_t4", "AGAIN!", 418, 436, .54, y=.47); V("C_t5", "TOO FAT?!", 444, 458, .56, (1, .85, .2), y=.47)
 
 # ===== D: burundaki kokpit (X=180) =====
 X = 180
@@ -96,7 +100,7 @@ V("F_t1", "WRONG?!", 594, 616, .5, (1, .35, .28), y=.47); V("F_t2", "2 VOTES WIN
 
 # ===== G: Amerika 1944 (X=360) =====
 X = 360
-R("G_bg", 40, 30, (.95, .5, .2), (X, 5, 5)); rays("G_ry", (X, 4.9, 1.9), 16, 18, (1, .62, .28), 1, None, .03); floor("G_fl", X - 12, X + 12, -9, 5, 12, 7, (.86, .62, .36), (.8, .56, .32)); R("G_pd", 1.1, .7, (.95, .93, .88), (X, 0, .35), .05); pG = Pig("G_p", (X - .05, -.1, .7), 0, 1.2, 1, (.9, .25, .22)); pG.ex("sly", 666); pG.hops(674, 790, 11, .16); pG.ex("ok", 754)
+R("G_bg", 40, 30, (.95, .5, .2), (X, 5, 5)); rays("G_ry", (X, 4.9, 1.9), 16, 18, (1, .62, .28), 1, None, .03); floor("G_fl", X - 12, X + 12, -9, 5, 12, 7, (.86, .62, .36), (.8, .56, .32)); R("G_pd", 1.1, .7, (.95, .93, .88), (X, 0, .35), .05); T("G_ts", "TOP", (X, -.06, .5), .2, (.85, .15, .15), None, False); T("G_tt", "SECRET", (X, -.06, .24), .2, (.85, .15, .15), None, False); pG = Pig("G_p", (X - .05, -.1, .7), 0, 1.2, 1, (.9, .25, .22)); pG.ex("sly", 666); pG.hops(674, 790, 11, .16); pG.ex("ok", 754)
 g1 = sci("G_s", (X + 1.25, .3, 0), 0, "smug", 666); g1.arms("hips", 667); hops(g1, 678, 790, 13, .13); ex(g1, "happy", 755); g1.arms("up", 756); g2 = sci("G_g", (X - 1.3, .3, 0), 1, "neutral", 666, "gen"); g2.arms("hips", 667); hops(g2, 682, 790, 14, .1); ex(g2, "shock", 756); g2.arms("shrug", 757)
 V("G_t1", "AMERICA 1944", 676, 745, .42, y=.47); V("G_t2", "TRUE STORY", 755, 792, .46, (1, 1, 1), y=.47)
 
