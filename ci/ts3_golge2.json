@@ -1,0 +1,41 @@
+{
+ "id": "ts3-golge2",
+ "voice": "am_puck",
+ "speed": 1.0,
+ "tempo": 1.08,
+ "voices": [
+  "am_puck",
+  "am_puck",
+  "am_puck",
+  "am_puck",
+  "am_puck"
+ ],
+ "speeds": [
+  0.98,
+  0.94,
+  0.98,
+  0.98,
+  0.98
+ ],
+ "pitches": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "gaps": [
+  0,
+  0.2,
+  0.2,
+  0.15,
+  0.3
+ ],
+ "beats": [
+  "It was tall. And it was wearing a hat. Grandpa's hat.",
+  "We lost Grandpa last winter.",
+  "It reached down, and took my shadow's hand.",
+  "Then it started walking. So I walked too.",
+  "In this town, your shadow does whatever you really want. I guess Grandpa just wanted to walk me home."
+ ]
+}
