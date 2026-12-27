@@ -19,3 +19,9 @@ But last night, Max smiled at me, and his shadow took a step back.
 So I turned around. My shadow wasn't copying me. It was pointing behind me.
 There's only one streetlight on this road. So why do I have two shadows?
 In this town, your shadow does whatever you really want. I just don't know what the second one wants.
+
+## Kurallar (Berat, 27 Aralık)
+- Her video sorduğu sorunun cevabıyla biter; son cümle ilk cümledeki kurala bağlanır, sürpriz yaklaşık %70'te.
+- Yazmadan önce viral örneklerin hikâye yapısı incelenir (kural, 2-3 şaka, birinin tehlikesi/fedakârlığı, sürpriz, geri bağlanan son).
+- Örnek: @kyreblx 1,9M (oyuncaklar güç verir, 103 sn, çocuk herkesin acısını kendisi çeker).
+- Gölgeler finali: ikinci gölge ölen dede, çocuğu eve bırakıyor. Sıradaki: geri al tuşu öne alındı.
