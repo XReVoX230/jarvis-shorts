@@ -5,6 +5,7 @@ def act(g, f0, **k):
     if any(k): g.sg.append(f0)
     for n, d in DEF.items():
         v = k.get(n, d); v = v if isinstance(v, list) else [(f0, v)]; g.T[n].append((f0, v[0][1], 'c')); g.T[n] += v[1:]
+def off(g, f0): act(g, f0)
 def say(ws, end, a=.8, w=1.0):
     o = []
     for f in ws: o += [(f-1, (w*.95, .12)), (f+2, (w*(.85+.25*random.random()), a*(.6+.4*random.random()))), (f+5, (w*.95, .14))]
@@ -24,3 +25,42 @@ def counter(R_, w, states, y=-1.55, z=1.75, s=1):
 def night_cloud(c, m):
     for o in c.children: o.data.materials.clear(); o.data.materials.append(m)
     return c
+
+def optimize(reg, f0, f1):
+    """bölge dışını sil, aynı hareketli ataya bağlı parçaları tek ağda birleştir (çizim çok hızlanır)"""
+    S = bpy.context.scene; GT_ = {'MESH', 'CURVE', 'FONT'}
+    anim = lambda o: bool(o.animation_data and o.animation_data.action)
+    def cx(o):
+        b = [o.matrix_world @ V(c) for c in o.bound_box]; return min(p.x for p in b), max(p.x for p in b)
+    chars = {g.root for g in CHR}
+    def isch(o):
+        while o: 
+            if o in chars: return True
+            o = o.parent
+        return False
+    keep = set(); obs = [o for o in S.objects if o.type in GT_ or o.type == 'LIGHT']
+    for f in (f0, (f0+f1)//2, f1):
+        S.frame_set(f)
+        for o in obs:
+            a, b = cx(o) if o.type != 'LIGHT' else (o.matrix_world.translation.x,)*2
+            if b > reg[0] and a < reg[1] or o.type == 'LIGHT' and o.data.type == 'SUN': keep.add(o)
+    bpy.data.batch_remove([o for o in obs if o not in keep and not isch(o)])
+    S.frame_set(f0); dg = bpy.context.evaluated_depsgraph_get(); grp = {}
+    for o in list(S.objects):
+        if o.type not in GT_ or anim(o) or o.children: continue
+        a = o.parent
+        while a and not anim(a): a = a.parent
+        grp.setdefault(a, []).append(o)
+    n0 = len(S.objects)
+    for a, L in grp.items():
+        if len(L) < 2: continue
+        new = []
+        for o in L:
+            m = o.matrix_local.copy(); p = o.parent
+            while p and p is not a: m = p.matrix_local @ m; p = p.parent
+            me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), depsgraph=dg); me.transform(m)
+            q = bpy.data.objects.new("J", me); S.collection.objects.link(q); new.append(q)
+        with bpy.context.temp_override(active_object=new[0], object=new[0], selected_objects=new, selected_editable_objects=new): bpy.ops.object.join()
+        if a: new[0].parent = a
+    bpy.data.batch_remove([o for L in grp.values() if len(L) > 1 for o in L])
+    S["opt"] = "%d->%d" % (n0, len(S.objects))

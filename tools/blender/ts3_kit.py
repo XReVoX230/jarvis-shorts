@@ -2,11 +2,12 @@
 import bpy, math, random
 from mathutils import Vector, Euler, Quaternion, Matrix
 V = Vector; R = math.radians
+_cnt = [0]
+def uq(n): _cnt[0] += 1; return "%s.%06d" % (n, _cnt[0])
 def reset(end=200):
-    for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
-    for c in (bpy.data.meshes, bpy.data.materials, bpy.data.curves, bpy.data.lights, bpy.data.cameras, bpy.data.actions):
-        for x in list(c):
-            if x.users == 0 or c is not bpy.data.actions: c.remove(x)
+    bpy.data.batch_remove(list(bpy.data.objects))
+    for c in (bpy.data.meshes, bpy.data.materials, bpy.data.curves, bpy.data.lights, bpy.data.cameras, bpy.data.actions): bpy.data.batch_remove(list(c))
+    _m.clear()
     s = bpy.context.scene; s.timeline_markers.clear(); s.frame_start = 0; s.frame_end = end; s.render.fps = 30
     s.use_nodes = False if hasattr(s, "use_nodes") else None
     s.render.engine = 'BLENDER_EEVEE'; s.render.resolution_x = 1080; s.render.resolution_y = 1920; s.render.film_transparent = False
@@ -38,7 +39,7 @@ def mat(h, rough=.55, sss=0, coat=0, metal=0, emit=0, bump=0, alpha=1, trans=0):
     if alpha < 1: m.surface_render_method = 'BLENDED'
     _m[k] = m; return m
 def obj(name, vs, fs, m, par=None, loc=(0, 0, 0), smooth=True, sub=0, bev=0):
-    me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in vs], [], fs); me.validate(); me.update()
+    name = uq(name); me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in vs], [], fs); me.update()
     if smooth: me.polygons.foreach_set("use_smooth", [True]*len(me.polygons))
     if m: me.materials.append(m)
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); o.location = loc
@@ -47,7 +48,7 @@ def obj(name, vs, fs, m, par=None, loc=(0, 0, 0), smooth=True, sub=0, bev=0):
     if sub: x = o.modifiers.new("s", 'SUBSURF'); x.levels = sub; x.render_levels = sub
     return o
 def empty(name, par=None, loc=(0, 0, 0), rot=(0, 0, 0)):
-    o = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(o); o.location = loc; o.rotation_euler = rot; o.parent = par; o.empty_display_size = .1; return o
+    o = bpy.data.objects.new(uq(name), None); bpy.context.scene.collection.objects.link(o); o.location = loc; o.rotation_euler = rot; o.parent = par; o.empty_display_size = .1; return o
 def loft(name, rings, m, par=None, loc=(0, 0, 0), n=28, axis='z', p=2.0, sub=0):
     """rings: (t, rx, ry, cx, cy); p>2 köşeli kesit"""
     vs = []; fs = []
@@ -80,13 +81,13 @@ def prism(name, pts, th, m, par=None, loc=(0, 0, 0), rot=(0, 0, 0), bev=.02):
     fs = [tuple(range(n))[::-1], tuple(range(n, 2*n))]+[(i, (i+1) % n, n+(i+1) % n, n+i) for i in range(n)]
     o = obj(name, vs, fs, m, par, loc, smooth=False, bev=bev); o.rotation_euler = rot; return o
 def tube(name, pts, r, m, par=None, loc=(0, 0, 0), cyc=False):
-    c = bpy.data.curves.new(name, 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r; c.bevel_resolution = 5; c.use_fill_caps = True
+    name = uq(name); c = bpy.data.curves.new(name, 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r; c.bevel_resolution = 5; c.use_fill_caps = True
     s = c.splines.new('NURBS'); s.points.add(len(pts)-1)
     for q, p in zip(s.points, pts): q.co = (*p, 1)
     s.use_endpoint_u = not cyc; s.use_cyclic_u = cyc; s.order_u = 3; c.materials.append(m)
     o = bpy.data.objects.new(name, c); bpy.context.scene.collection.objects.link(o); o.location = loc; o.parent = par; return o
 def text3(name, t, size, m, par=None, loc=(0, 0, 0), rot=(R(90), 0, 0), ext=.05, bev=.012, wrap=0):
-    c = bpy.data.curves.new(name, 'FONT'); c.body = t; c.size = size; c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.extrude = ext*size; c.bevel_depth = bev*size; c.bevel_resolution = 2; c.materials.append(m)
+    name = uq(name); c = bpy.data.curves.new(name, 'FONT'); c.body = t; c.size = size; c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.extrude = ext*size; c.bevel_depth = bev*size; c.bevel_resolution = 2; c.materials.append(m)
     for f in (r"C:\Windows\Fonts\ariblk.ttf", r"C:\Windows\Fonts\arialbd.ttf"):
         try: c.font = bpy.data.fonts.load(f, check_existing=True); break
         except Exception: pass
