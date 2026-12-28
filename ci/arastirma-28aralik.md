@@ -33,3 +33,7 @@ Even the winning manager said he didn't know the rule.
 2009. The next week, the referee is sent down a division.
 And the beach ball? A Liverpool fan threw it. It was Liverpool's own.
 Dikkat: topu atan çocuk yaşta, adı ve alay YOK. Logo yok, düz kırmızı top.
+
+## 1 Ocak (doğrulandı)
+Samoa: 30 Aralık 2011 Cuma atlandı; çalışanlara ödendi (Al Jazeera, NZ Herald); 775 doğum günü (NZ Herald); 1892'de ters yöne geçmişti (Smithsonian, Daily Sabah). 2011-1892=119.
+Pelé: para miktarı kaynaklarda 25 bin + 100 bin / 120 bin, maç Peru çeyrek finali ya da final diye geçiyor -> ikisi de SÖYLENMEDİ. 1970'te şirketleri kurucuların oğulları yönetiyordu, "kardeşler anlaştı" DEMİYORUZ. Kameramana para iddiası tek kaynaklı, yok. Henningsen'in onaysız anlaşması: legendsrevealed.

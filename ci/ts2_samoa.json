@@ -1,0 +1,54 @@
+{
+ "id": "ts2-samoa",
+ "voice": "bm_lewis",
+ "speed": 1.0,
+ "tempo": 1.1,
+ "beats": [
+  "This country went to sleep on Thursday. And woke up on Saturday.",
+  "Nobody overslept. Friday just never happened. And the weird part? They owed it.",
+  "This is Samoa. And it's always a day behind its best customers.",
+  "When it's Friday here, it's already Saturday in New Zealand. So every week, they lose two days of business.",
+  "So the government switches sides of the date line. And deletes a Friday.",
+  "775 people lose their birthday.",
+  "But workers still get paid. For a day that didn't exist.",
+  "2011. The clock hits midnight on Thursday. Everybody cheers. It's Saturday.",
+  "So why did they owe it? Because back in 1892, they switched the other way. And lived the same day twice.",
+  "It took them 119 years to give it back."
+ ],
+ "speeds": [
+  1.18,
+  1.22,
+  1.24,
+  1.24,
+  1.22,
+  1.2,
+  1.22,
+  1.22,
+  1.24,
+  1.12
+ ],
+ "pitches": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "gaps": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0.05
+ ]
+}
