@@ -75,3 +75,9 @@
 - Uydurma kasaba + kendi blok kadromuz: ts3_kasaba.py cast('kid','mom','dad','sis','gary','mayor'), tower()/grow() ile kat ekleme, street().
 - 1. bölüm: ci/ts3_lie.json (her yalanda ev bir kat uzar). Karakter başına ayrı ses: çocuk/anlatıcı am_puck, baba am_michael, abla af_nova, anne af_heart.
 - YouTube Lorebyte gerçek hikâyede kalır (sırada 3D Pepsi jeti).
+
+## 28 Aralık: Shorts eğri analizi (Studio, 8 video)
+- Ortak hata: 5-13. sn'de 24-44 puan kayıp. En az kaybeden Barbados (24) ve 149 gol (30): olayın içinde kalıyor. En çok: ayı, tünel (44): kancadan sonra geçmişe dönüyor.
+- KURAL: 2. cümle tarih/geçmiş ile başlamaz, olay devam eder. Tarih sona yakın tek kelime. "Sen şusun, kaybedersin, neden?" kalıbı her videoda kullanılmaz. Son: soru yerine ilk cümleye bağlanan cevap/vuruş.
+- İzlemeye devam: 149 gol %70, tünel 66, puding 64, Barbados 63, prens 62, Bartram 57, kutu 55, ayı 50.
+- Eğri okuma: /video/ID/analytics/hub_engagement, line-series path'i yüzdeye çevrilir.
