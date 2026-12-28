@@ -96,3 +96,23 @@ def confetti(c, w, f0, f1, n=70, h=5, cols=("#ffd21f", "#2f5fc4", "#ffffff", "#e
         o = box("cf", (.09, .012, .06), mat(random.choice(cols), .6, emit=.15), None, (0, 0, 0), 0); x, y, z = c[0]+random.uniform(-w, w), c[1]+random.uniform(-w*.6, w*.6), random.uniform(.5, h); v = random.uniform(.025, .05)
         for f in range(f0, f1+1, 2): o.location = (x+.12*math.sin(f*.12+i), y, z0+(z-v*(f-f0)) % h); o.rotation_euler = (f*.2+i, f*.15, i); o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
         show(o, f0, f1)
+
+def kit(g, shorts, sock, boot="#1c1e24", trim="#ffffff", band=None, short=True, gloves=None):
+    """gerçek forma: şort, çıplak diz, tozluk, krampon, kısa kol, kaleci eldiveni. person(..., pants=skin, shoe=boot) ile"""
+    n = g.n; sh = cloth(shorts); tr = mat(trim, .7); sk_ = mat(sock, .95, bump=.5); bd = mat(band or trim, .9); bt = mat(boot, .35, coat=.5)
+    rbox(n+"_shp", (.522, .297, .19), sh, g.tor, (0, 0, .0), .04); rbox(n+"_shw", (.528, .303, .035), tr, g.tor, (0, 0, .082), .01)
+    for u, l, f, x in g.lg:
+        rbox(n+"_shl", (.268, .295, .23), sh, u, (0, 0, .065), .035); rbox(n+"_she", (.274, .301, .026), tr, u, (0, 0, .168), .008); rbox(n+"_shs", (.012, .1, .2), tr, u, (x*.134, 0, .07), .004)
+        rbox(n+"_sk1", (.262, .28, .235), sk_, l, (0, 0, .135), .03); rbox(n+"_sk2", (.274, .292, .05), bd, l, (0, 0, .035), .015)
+        rbox(n+"_bt1", (.258, .19, .1), bt, f, (0, .05, .075), .03); rbox(n+"_bt2", (.13, .13, .03), tr, f, (0, -.075, .088), .01); [box(n+"_lc", (.12, .014, .012), bt, f, (0, -.04-.035*i, .106), 0) for i in range(3)]; rbox(n+"_bt3", (.266, .05, .075), tr, f, (0, -.02, .02), .008).rotation_euler = (R(28), 0, 0)
+        [capsule(n+"_std", .022, .016, .03, tr, f, (sx*.075, y, -.1)) for sx in (-1, 1) for y in (-.15, -.03, .09)]
+    if short:
+        for u, l, h, x in g.ar:
+            for o in list(l.children)+list(h.children):
+                if o.type == 'MESH': o.data.materials.clear(); o.data.materials.append(g.sk)
+            rbox(n+"_sc", (.222, .222, .035), tr, u, (0, 0, .285), .01)
+    if gloves:
+        gm = mat(gloves, .6, bump=.2); gd = mat("#1c1e24", .7)
+        for u, l, h, x in g.ar:
+            rbox(n+"_g1", (.24, .215, .2), gm, h, (0, 0, .015), .05); rbox(n+"_g2", (.235, .21, .06), gd, h, (0, 0, -.1), .02); [rbox(n+"_g3", (.05, .15, .1), gm, h, (-.084+.056*i, 0, .14), .022) for i in range(4)]; rbox(n+"_g4", (.06, .08, .13), gm, h, (-x*.13, -.03, .04), .025); rbox(n+"_g5", (.15, .012, .1), gd, h, (0, .108, .02), .004)
+    return g

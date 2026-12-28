@@ -3,17 +3,18 @@ B = r"C:\Users\burak\Desktop\Claude\ts2" + "\\"
 for q in ("ts3_kit.py", "ts3_parts.py", "ts3_karakter.py", "ts3_kasaba.py", "ts3_blok2.py", "ts3_sahne.py", "ts3_saha.py"): exec(open(B+q, encoding="utf-8").read())
 SET = globals().get('SET', 'A'); SPAN = dict(A=(0, 121), B=(122, 215), C=(216, 350), D=(351, 482), E=(483, 658), F=(659, 785), G=(786, 933))[SET]; F0, F1 = SPAN; SEG = globals().get('SEG', SPAN); sc = reset(933); random.seed(9); CHR = []
 RD, WH = "#c81e2b", "#f6f3ee"; RC = (RD, RD, WH, "#d8433b", "#7a1a22"); SC = (RD, WH, WH, "#22252e", RD)
+BT = {"4": "#ffc93a", "8": "#f4f6fa", "9": "#2f7fe0", "2": "#1c1e24", "11": "#3fd07a", "7": "#ff7a2a", "5": "#f4f6fa"}
 def ply(n, num, hairf=h_messy, skin="#f0b98f", hair="#4a2a1b", team="L", s=1.08, st=False):
-    S = team == "S"; top = WH if S else RD; g = person(n, s, hairf, skin=skin, hair=hair, top=top, sleeve=RD, pants="#22252e" if S else "#b01824", shoe="#1c1e24"); w = mat("#22252e" if S else WH, .7)
+    S = team == "S"; top = WH if S else RD; g = person(n, s, hairf, skin=skin, hair=hair, top=top, sleeve=RD, pants=skin, shoe=BT.get(num, "#1c1e24")); w = mat("#22252e" if S else WH, .7)
     if S: [rbox(n+"_sr", (.085, .312, .57), cloth(RD), g.tor, (x, 0, .32), .02) for x in (-.18, 0, .18)]
     text3(n+"_nb", num, .34, w, g.tor, (0, .163, .34), (R(90), 0, R(180)), ext=.02, bev=0); rbox(n+"_co", (.3, .28, .06), w, g.tor, (0, 0, .62), .02)
-    for u, l, f, x in g.lg: rbox(n+"_sk", (.245, .26, .2), mat(WH if S else RD, .9, bump=.3), l, (0, 0, .13), .03)
+    kit(g, "#22252e" if S else "#c01a28", "#22252e" if S else RD, BT.get(num, "#1c1e24"), trim=WH, band=RD if S else WH)
     st and b_stache(g); return g
 def keeper(n="gk"):
-    g = person(n, 1.1, h_messy, skin="#e8b088", hair="#1d1410", top="#3fae5a", pants="#22252e", shoe="#1c1e24"); text3(n+"_nb", "1", .34, mat(WH, .7), g.tor, (0, .155, .34), (R(90), 0, R(180)), ext=.02, bev=0)
+    g = person(n, 1.1, h_messy, skin="#e8b088", hair="#1d1410", top="#3fae5a", pants="#e8b088", shoe="#ff7a2a"); kit(g, "#1d4f2e", "#3fae5a", "#ff7a2a", trim="#f4f6fa", band="#1d4f2e", short=False, gloves="#ffe04a"); [rbox(n+"_ys", (.5, .305, .05), cloth("#1d4f2e"), g.tor, (0, 0, .47+.07*i), .015) for i in range(2)]; rbox(n+"_co", (.3, .28, .06), mat("#1d4f2e", .7), g.tor, (0, 0, .62), .02); text3(n+"_nf", "1", .15, mat(WH, .7), g.tor, (-.14, -.156, .36), ext=.02, bev=0); text3(n+"_nb", "1", .34, mat(WH, .7), g.tor, (0, .155, .34), (R(90), 0, R(180)), ext=.02, bev=0)
     return g
 def refer(n="rf"):
-    g = person(n, 1.12, h_slick, skin="#c98d62", top="#1c1e26", pants="#1c1e26", hair="#1d1410", eye="#3b2a20"); rbox(n+'_c', (.32, .29, .06), mat("#ffffff", .7), g.tor, (0, 0, .62), .02); return g
+    g = person(n, 1.12, h_slick, skin="#c98d62", top="#1c1e26", pants="#c98d62", shoe="#14161c", hair="#1d1410", eye="#3b2a20"); kit(g, "#1c1e26", "#1c1e26", "#14161c", trim="#e9edf3"); rbox(n+'_c', (.32, .29, .06), mat("#ffffff", .7), g.tor, (0, 0, .62), .02); return g
 def beach(r=.4, name=False):
     """plaj topu: 6 dilim; yüzü -y"""
     e = empty("bb"); n = 10; m = 12
