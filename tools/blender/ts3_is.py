@@ -4,7 +4,7 @@ D = r"C:\Users\burak\Desktop\Claude\ts2" + "\\"; OUT = D+"golge\\"; os.makedirs(
 def log(s): open(OUT+"log.txt", "a").write("%d %s\n" % (time.time()-T0, s))
 open(OUT+"log.txt", "w").write("")
 def build(S, seg):
-    g = {'__name__': 'x', 'SET': S, 'SEG': seg}; exec(open(D+"ts3_golge.py", encoding="utf-8").read(), g); log("kuruldu %s %s" % (S, bpy.context.scene.get("opt")))
+    g = {'__name__': 'x', 'SET': S, 'SEG': seg}; exec(open(D+globals().get('FILE', 'ts3_golge.py'), encoding="utf-8").read(), g); log("kuruldu %s %s" % (S, bpy.context.scene.get("opt")))
 def still(f, w, tag):
     s = bpy.context.scene; s.render.resolution_x = w; s.render.resolution_y = w*16//9; s.eevee.taa_render_samples = 16; s.render.image_settings.media_type = 'IMAGE'; s.render.image_settings.file_format = 'JPEG'; s.frame_set(f)
     cs = [m for m in s.timeline_markers if m.frame <= f]; s.camera = max(cs, key=lambda m: m.frame).camera; s.render.filepath = OUT+"%s%04d.jpg" % (tag, f); bpy.ops.render.render(write_still=True); log("k %d" % f)
