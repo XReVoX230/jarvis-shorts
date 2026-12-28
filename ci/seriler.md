@@ -32,3 +32,7 @@ Piyango/bahis konusu YOK. Puding videosu da bu seriye uyuyor (oynatma listesine 
 
 ## Bırakma ölçütü
 5 bölüm sonunda serinin kalma oranı ve video başına abonesi eski videolardan kötüyse seri değişir.
+
+## Tempo (Berat, 28 Aralık: "yavaş yavaş gelsin, beklesinler")
+Seri bölümleri her gün değil, haftada 2: Çarşamba + Cumartesi. 1. bölüm 30 Ara Çar, 2. bölüm 2 Oca Cmt, 3. bölüm 6 Oca Çar. Aradaki günler seri dışı tek videolar.
+Goal Lore 2. bölüm: plaj topu (üst üste iki köpek olmasın), sahaya dalan köpek 3. ya da 4. bölüm. Lorebyte 2. bölüm: postalanan çocuklar.
