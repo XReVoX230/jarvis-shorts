@@ -1,7 +1,7 @@
 # Odd Hollow (@oddhollowtown) hikâye listesi
 Kural: aynı kasaba + aynı karakterler, değişen tür. Kan, flört yok. Paylaşım TR 20:00-22:00.
 - [x] 1. bölüm: her yalan evi uzatır (yayın 27 Ara 18:39)
-- [ ] ŞİMDİ: Gölgeler (senaryo aşağıda)
+- [x] 2. bölüm: Gölgeler (yayın 28 Ara ~19:51)
 - [ ] Nüfus tabelası: 412 -> 413; sofrada 5 tabak, kimse garip bulmuyor (sıradaki korku)
 - [ ] Geri al tuşu: annenin tuşu kullanılmış; gazetedeki kayıp çocuk benim (duygusal)
 - [ ] 1. bölümün devamı: annem 13. kattan çağırdı ama yanımdaydı; "kapıyı açar mıydın?" (video tutarsa, 2-3 gün bekle)
