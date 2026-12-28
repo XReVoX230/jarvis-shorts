@@ -1,0 +1,34 @@
+# Seriler (28 Aralık 2026) — "devam ettirebileceğimiz" şartı: her seride en az 10 bölüm
+Kural: her bölüm tek başına anlaşılır. Aynı isim, aynı rozet, aynı kapanış. Yazmadan önce olay 2 kaynaktan DOĞRULANIR (aşağıdakiler aday, henüz doğrulanmadı).
+
+## Lorebyte: THE LOOPHOLE (kuralın açığını bulan gerçek insanlar)
+1. Pepsi jeti (hazır, 30 Ara 03:00)
+2. Mektup gibi postalanan çocuklar (ABD, 1913)
+3. Hoover'ın bedava uçak bileti kampanyası (1992)
+4. Sınırsız uçuş kartını sonuna kadar kullanan adam (AAirpass)
+5. Bir ataşı takas ede ede eve çeviren adam (2005-06)
+6. Ay'dan arsa satan adam (1980)
+7. Denizdeki kuleyi ülke ilan eden aile (Sealand, 1967)
+8. Yarışmanın ışık düzenini ezberleyen adam (Press Your Luck, 1984)
+9. Var olmayan restoranı Londra'nın 1 numarası yapan adam (2017)
+10. Pikselini 1 dolara satan öğrenci (Million Dollar Homepage, 2005)
+11. Sandalyesine balon bağlayıp uçan adam (1982)
+Piyango/bahis konusu YOK. Puding videosu da bu seriye uyuyor (oynatma listesine eklenebilir).
+
+## Goal Lore: FOOTBALL'S STRANGEST HEROES (futbolu değiştiren en beklenmedik kahramanlar)
+1. Polis köpeği Bryn (hazır, 30 Ara 02:00)
+2. Dünya Kupası'nda sahaya giren köpek (Garrincha, 1962; senaryosu var: ts2_dog)
+3. Tribünden sahaya giren taraftar (West Ham, 1994)
+4. Kulübü son saniyede kurtaran kaleci (Jimmy Glass, 1999)
+5. Yalan bir telefonla Premier Lig'e çıkan adam (Ali Dia, 1996)
+6. Gol atan plaj topu (Sunderland-Liverpool, 2009)
+7. Maç bilen ahtapot (Paul, 2010; bahis dili yok)
+8. Finalde dört penaltı kurtaran kaleci (Duckadam, 1986)
+9. Uçakta doğan efsane / tek maçlık kahramanlar (araştırılacak)
+10. Kupayı bulan köpek Pickles (daha önce yapıldıysa sadece listeye ekle)
+
+## Odd Hollow: ODD HOLLOW RULES (her bölüm yeni bir kasaba kuralı; sınırsız)
+1. yalan = kat  2. gölgeler  3. geri al tuşu  4. nüfus 412 -> 413  5. yasak güç  6. 13. kat (1. bölümün devamı)
+
+## Bırakma ölçütü
+5 bölüm sonunda serinin kalma oranı ve video başına abonesi eski videolardan kötüyse seri değişir.
