@@ -1,0 +1,54 @@
+{
+ "id": "ts2-mail",
+ "voice": "bm_lewis",
+ "speed": 1.0,
+ "tempo": 1.1,
+ "beats": [
+  "These parents mailed their baby. And the post office delivered him. But everyone leaves out one detail.",
+  "He weighs just under 11 pounds. That's the limit. The postage is 15 cents.",
+  "They even insure him. For 50 dollars.",
+  "The mailman carries him to Grandma. The newspapers love it. So other parents try it too.",
+  "Then comes little May. Her grandma lives 73 miles away.",
+  "So they put stamps on her coat. And she rides the mail train.",
+  "Would you hand your kid to a stranger? Well, they didn't. That's the detail.",
+  "The man on that train was family.",
+  "1914. The post office makes a new rule. No more humans.",
+  "And people still tried it."
+ ],
+ "speeds": [
+  1.18,
+  1.24,
+  1.18,
+  1.24,
+  1.22,
+  1.22,
+  1.2,
+  1.12,
+  1.2,
+  1.1
+ ],
+ "pitches": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "gaps": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0.05
+ ]
+}

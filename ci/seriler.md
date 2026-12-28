@@ -1,7 +1,7 @@
 # Seriler (28 Aralık 2026) — "devam ettirebileceğimiz" şartı: her seride en az 10 bölüm
 Kural: her bölüm tek başına anlaşılır. Aynı isim, aynı rozet, aynı kapanış. Yazmadan önce olay 2 kaynaktan DOĞRULANIR (aşağıdakiler aday, henüz doğrulanmadı).
 
-## Lorebyte: THE LOOPHOLE (kuralın açığını bulan gerçek insanlar)
+## Lorebyte: NOBODY CHECKED THE RULES (eski ad: The Loophole; @AskLoopholeLou ile karışmasın) (kuralın açığını bulan gerçek insanlar)
 1. Pepsi jeti (hazır, 30 Ara 03:00)
 2. Mektup gibi postalanan çocuklar (ABD, 1913)
 3. Hoover'ın bedava uçak bileti kampanyası (1992)

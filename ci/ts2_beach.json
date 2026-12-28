@@ -1,0 +1,50 @@
+{
+ "id": "ts2-beach",
+ "voice": "bm_fable",
+ "speed": 1.0,
+ "tempo": 1.1,
+ "beats": [
+  "This beach ball beat Liverpool. And the worst part is who it belonged to.",
+  "Five minutes in, it rolls into the box. Nobody picks it up.",
+  "Sunderland shoot. The football hits the beach ball. And the keeper loses the real one. Goal!",
+  "But wait. There's a rule for this. If something from outside touches the ball, you stop the game.",
+  "The referee doesn't stop. The goal counts.",
+  "It ends one nil. Even the winning manager says he didn't know the rule.",
+  "This really happened. 2009. And the referee gets sent down a division.",
+  "So who brought the beach ball?",
+  "A Liverpool fan. It was Liverpool's own ball."
+ ],
+ "speeds": [
+  1.18,
+  1.24,
+  1.24,
+  1.24,
+  1.2,
+  1.24,
+  1.22,
+  1.14,
+  1.12
+ ],
+ "pitches": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "gaps": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0.05
+ ]
+}
