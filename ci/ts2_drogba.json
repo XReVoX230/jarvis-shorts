@@ -1,0 +1,54 @@
+{
+ "id": "ts2-drogba",
+ "voice": "bm_fable",
+ "speed": 1.05,
+ "tempo": 1.1,
+ "beats": [
+  "You just reached your first World Cup. So why are you on your knees, begging? Because your country is at war! Can one team stop it?",
+  "Ivory Coast, 2005. The government holds the south. Rebels hold the north.",
+  "But your team has both. North and south, in one orange shirt!",
+  "Tonight, you beat Sudan, three one! But if Cameroon win, you're out.",
+  "One one. Final seconds. Penalty to Cameroon!",
+  "He hits the post! You're going to the World Cup!",
+  "The dressing room explodes. Then, a TV camera comes in. And Didier Drogba takes the microphone.",
+  "The whole team drops to its knees. Please, he says. Lay down your weapons!",
+  "It didn't end the war that night. But it helped bring a ceasefire.",
+  "So tell me. Can football stop a war?"
+ ],
+ "speeds": [
+  1.2,
+  1.18,
+  1.2,
+  1.2,
+  1.24,
+  1.26,
+  1.2,
+  1.14,
+  1.14,
+  1.14
+ ],
+ "pitches": [
+  1,
+  1,
+  1,
+  1.02,
+  1.03,
+  1.04,
+  1.02,
+  1,
+  1,
+  1
+ ],
+ "gaps": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}
