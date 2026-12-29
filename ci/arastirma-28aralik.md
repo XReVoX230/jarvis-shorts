@@ -42,3 +42,9 @@ Pelé: para miktarı kaynaklarda 25 bin + 100 bin / 120 bin, maç Peru çeyrek f
 Kale 65,8 -> 1287 | Serbest vuruş 60,8 -> 1142 | Ayı 50,1 -> 821 | Kaiser 51,4 -> 164 (6 sa) | Göl 34,8 -> 143 | Güvercin 26,5 -> 46 (5 sa, az örnek)
 Instagram: Gölgeler 2215 (12 sa), Yalan=kat 2649, takipçi 0.
 Çıkarım (yorum): ilk karede yapılan bir eylem + anlaşılır tuhaflık şart; şaşkın bakan yüz yetmiyor.
+
+## Kalite kontrol listesi (29 Aralık, 5 video incelendi)
+- Üzgün/öfkeli karakter ağzı açıkken gülmesin: smile<0 verilirse artık aşağı dönük ağız kullanılır (ts3_blok2).
+- İlk karede eylem olsun; ayakta duran karakterle başlama.
+- Etekli karakterde diz etekten çıkmasın (b_skirt otomatik).
+- Yazı/damga/eşya hiçbir yüzü kapatmasın.

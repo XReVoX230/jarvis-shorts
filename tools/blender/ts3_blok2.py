@@ -44,6 +44,7 @@ class Bx(Guy):
             B = empty(name+"_B", H, (x*.118, fy-.012, .4)); tube(name+"_br", [(-.062, 0, -.008), (-.02, -.004, .01), (.025, -.004, .01), (.062, 0, -.008)], .0135 if not girl else .009, s.hm, B)
             flat(name+"_ck", oval(.04, .024), mat("#f08a78" if skin != "#f0b98f" else "#f59a86", .8), H, (x*.19, fy+.002, .16), .006); s.eyes.append((E, P, None, B, x))
         s.mo = empty(name+"_M", H, (0, fy-.004, .125)); flat(name+"_mi", oval(.06, .044), mat("#4b111b", .7), s.mo, (0, 0, 0), .01); flat(name+"_tn", oval(.036, .017), mat("#e7606a", .6), s.mo, (0, -.004, -.022), .008); s.teeth = flat(name+"_te", [(-.042, -.009), (.042, -.009), (.045, .01), (-.045, .01)], mat("#ffffff", .4), s.mo, (0, -.004, .027), .008)
+        s.mu = empty(name+"_MU", H, (0, fy-.004, .122)); flat(name+"_mi", [(.056*math.cos(math.pi*i/14), -.022+.062*math.sin(math.pi*i/14)) for i in range(15)]+[(-.034, -.012), (0, -.007), (.034, -.012)], mat("#4b111b", .7), s.mu, (0, 0, 0), .01); flat(name+"_tn", oval(.03, .013), mat("#e7606a", .6), s.mu, (0, -.004, .004), .008)
         s.sm = tube(name+"_sm", [(-.055, 0, .012), (-.025, -.003, -.004), (.025, -.003, -.004), (.055, 0, .012)], .008, mat("#5b2420", .7), H, (0, fy-.006, .125))
         s.ar = []; s.lg = []; L = s.L; W = .205
         for x in (-1, 1):
@@ -64,7 +65,7 @@ class Bx(Guy):
             for (u, l, ha, x), n in zip(s.ar, ('hl', 'hr')):
                 a = M @ V((x*.365, 0, .53)); b = V(g(n)); e, b = s.ik(a, b, s.L['ua'], s.L['la'], V((x*.5, .7, -.4))); tw = V((0, -1, 0)); s.put(u, a, e, f, tw); s.put(l, e, b, f, tw); s.put(ha, b, b+(b-e), f, tw)
             for (u, l, ft, x), n in zip(s.lg, ('fl', 'fr')):
-                a = M @ V((x*.13, 0, -.02)); b = V(g(n)); e, b2 = s.ik(a, b+V((0, .0, .05)), s.L['ul'], s.L['ll'], V((x*.05, -1, 0))); s.put(u, a, e, f, V((0, -1, 0))); s.put(l, e, b2, f, V((0, -1, 0))); k(ft, "location", b, f)
+                a = M @ V((x*.13, 0, -.02)); b = V(g(n)); sk_ = getattr(s, 'skirt', 0) and abs(b.y) < .34; b = V((b.x, b.y*.4, .075+(b.z-.075)*.45)) if sk_ else b; e, b2 = s.ik(a, b+V((0, .0, .05)), s.L['ul'], s.L['ll'], V((x, .15, 0)) if sk_ else V((x*.05, -1, 0))); s.put(u, a, e, f, V((0, -1, 0))); s.put(l, e, b2, f, V((0, -1, 0))); k(ft, "location", b, f)
             bl = max([0]+[1-abs(f-q)/2.5 for q in s.blinks]); ld = max(g('lid'), bl); ga = g('gaze'); bw = g('brow'); ey = g('eye')
             for E, P, lid, B, x in s.eyes:
                 q = ey*g('eyer' if x > 0 else 'eyel'); k(E, "scale", (q*(1+.1*ld), 1, max(.07, q*(1-ld))), f); k(P, "location", (ga[0]*.02, -.008, ga[1]*.022), f)
@@ -74,7 +75,7 @@ class Bx(Guy):
             else: vy, vz = yaw-pv[0], px.z-pv[1].z; vl = R(ln[1]+h[1])-pv[2]
             s._vy = (s._vy-.22*s._hy)*.8-vy*.42; s._hy += s._vy; s._vp = (s._vp-.25*s._hp)*.78+vz*.55; s._hp += s._vp; s._pv = (yaw, px, R(ln[1]+h[1]))
             if s.hp: k(s.hp, "rotation_euler", (max(-.2, min(.2, s._hp)), max(-.16, min(.16, -vl*.5)), max(-.3, min(.3, s._hy))), f)
-            mw, mh = g('mouth'); k(s.mo, "scale", (mw*max(.02, min(1, mh*3)), 1, max(.02, mh)), f); k(s.sm, "scale", (mw if mh < .12 else .001, 1, g('smile')), f)
+            mw, mh = g('mouth'); sd = g('smile') < 0; ms = (mw*max(.02, min(1, mh*3)), 1, max(.02, mh)); k(s.mo, "scale", (.001,)*3 if sd else ms, f); k(s.mu, "scale", ms if sd else (.001,)*3, f); k(s.sm, "scale", (mw if mh < .12 else .001, 1, g('smile')), f)
 # ---- saçlar ----
 def cap(g, h=.27, back=.36, fr=.0): rbox(g.n+"_cap", (.6, .5, h), g.hm, g.head, (0, .035, .53-h/2+.03), .13, 6); rbox(g.n+"_capb", (.59, .2, back), g.hm, g.head, (0, .19, .53-back/2), .09, 5)
 def h_messy(g):
@@ -117,7 +118,8 @@ def openjk(g, h, inner="#ffffff", col=None, long=.62):
     rbox(n+"_jc", (.4, .3, .07), mat(col or h, .8, bump=.3), t, (0, .02, .63), .03)
 def b_tie(g, h="#c8322b"): flat(g.n+"_ti", [(-.028, 0), (.028, 0), (.048, -.3), (0, -.36), (-.048, -.3)], mat(h, .6), g.tor, (0, -.158, .55), .02); rbox(g.n+"_tk", (.07, .04, .055), mat(h, .6), g.tor, (0, -.16, .565), .015); [prism(g.n+"_co", [(0, 0), (s*.15, .04), (s*.13, -.07), (s*.03, -.1)][::s], .025, mat("#ffffff", .7), g.tor, (0, -.163, .6), (R(86), 0, 0), .006) for s in (-1, 1)]
 def b_skirt(g, h):
-    loft(g.n+"_skr", [(-.27, .4, .34), (-.26, .415, .355), (-.1, .36, .27), (.06, .275, .16), (.07, .22, .12)], cloth(h), g.tor, p=6, n=44, sub=1)
+    g.skirt = 1
+    loft(g.n+"_skr", [(-.3, .42, .39), (-.29, .435, .405), (-.1, .37, .31), (.06, .275, .16), (.07, .22, .12)], cloth(h), g.tor, p=6, n=44, sub=1)
 def b_glasses(g, h="#22262e", dark=False):
     m = mat(h, .25, coat=.7)
     for s in (-1, 1):
