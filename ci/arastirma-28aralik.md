@@ -37,3 +37,8 @@ Dikkat: topu atan çocuk yaşta, adı ve alay YOK. Logo yok, düz kırmızı top
 ## 1 Ocak (doğrulandı)
 Samoa: 30 Aralık 2011 Cuma atlandı; çalışanlara ödendi (Al Jazeera, NZ Herald); 775 doğum günü (NZ Herald); 1892'de ters yöne geçmişti (Smithsonian, Daily Sabah). 2011-1892=119.
 Pelé: para miktarı kaynaklarda 25 bin + 100 bin / 120 bin, maç Peru çeyrek finali ya da final diye geçiyor -> ikisi de SÖYLENMEDİ. 1970'te şirketleri kurucuların oğulları yönetiyordu, "kardeşler anlaştı" DEMİYORUZ. Kameramana para iddiası tek kaynaklı, yok. Henningsen'in onaysız anlaşması: legendsrevealed.
+
+## 29 Aralık 08:05 ölçümü (izlemede kalan % -> izlenme)
+Kale 65,8 -> 1287 | Serbest vuruş 60,8 -> 1142 | Ayı 50,1 -> 821 | Kaiser 51,4 -> 164 (6 sa) | Göl 34,8 -> 143 | Güvercin 26,5 -> 46 (5 sa, az örnek)
+Instagram: Gölgeler 2215 (12 sa), Yalan=kat 2649, takipçi 0.
+Çıkarım (yorum): ilk karede yapılan bir eylem + anlaşılır tuhaflık şart; şaşkın bakan yüz yetmiyor.
