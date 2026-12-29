@@ -3,7 +3,7 @@ Kural: aynı kasaba + aynı karakterler, değişen tür. Kan, flört yok. Payla�
 - [x] 1. bölüm: her yalan evi uzatır (yayın 27 Ara 18:39)
 - [x] 2. bölüm: Gölgeler (yayın 28 Ara ~19:51)
 - [ ] Nüfus tabelası: 412 -> 413; sofrada 5 tabak, kimse garip bulmuyor (sıradaki korku)
-- [ ] Geri al tuşu: annenin tuşu kullanılmış; gazetedeki kayıp çocuk benim (duygusal)
+- [x] 3. bölüm: Geri al düğmesi (video hazır, 30 Ara akşam)
 - [ ] 1. bölümün devamı: annem 13. kattan çağırdı ama yanımdaydı; "kapıyı açar mıydın?" (video tutarsa, 2-3 gün bekle)
 - [ ] Yasak güç: herkes 16 yaşında güç alır, benimki yasaktı
 ## Gölgeler (yaklaşık 50 sn)
