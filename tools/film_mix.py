@@ -1,16 +1,17 @@
 """Film anlatimi: beat sesleri + duraklar + kisik sentez yayli zemin (telifsiz). film_mix.py <dir> <cfg> <out.wav>"""
 import sys,json,wave,numpy as np
 from scipy.signal import fftconvolve,butter,sosfilt
-d,cfg,out=sys.argv[1:]; g=json.load(open(cfg))['gaps']; X=[np.zeros(0)]; st=[]; t=1.2; P=[]
+d,cfg,out=sys.argv[1:]; cf=json.load(open(cfg)); g=cf['gaps']; vol=cf.get('vol',[1]*len(g)); X=[np.zeros(0)]; st=[]; t=1.2; P=[]
 for i in range(len(g)):
     w=wave.open(f'{d}/b{i}.wav'); sr=w.getframerate(); a=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.
     if w.getnchannels()==2: a=a[::2]
+    q=a[np.abs(a)>.02]; a=a*(.11/np.sqrt((q**2).mean()))*vol[i]; k=int(.012*sr); a[:k]*=np.linspace(0,1,k); a[-k:]*=np.linspace(1,0,k)
     P.append((t,a)); st.append(round(t,2)); t+=len(a)/sr+g[i]
 n=int((t+2)*sr); v=np.zeros(n)
 for s,a in P: k=int(s*sr); v[k:k+len(a)]+=a
 rng=np.random.default_rng(3); T=np.arange(n)/sr
 ir=rng.normal(size=int(1.8*sr))*np.exp(-np.arange(int(1.8*sr))/sr*3.6); ir=sosfilt(butter(2,[250,3500],'band',fs=sr,output='sos'),ir); ir/=np.sqrt((ir**2).sum())
-wet=fftconvolve(v,ir)[:n]; v2=v+.13*wet
+wet=fftconvolve(v,ir)[:n]; v2=v+.17*wet
 f=lambda m:440*2**((m-69)/12)
 CH=[(38,57,62,65),(34,53,58,65),(41,53,60,65),(36,55,60,64)]; L=6.0; m=np.zeros(n)
 for c in range(int(n/sr/L)+1):
