@@ -23,5 +23,5 @@ for c in range(int(n/sr/L)+1):
 m=sosfilt(butter(2,1500,fs=sr,output='sos'),m); m=m+.5*fftconvolve(m,ir)[:n]; m/=np.sqrt((m**2).mean())
 env=np.sqrt(fftconvolve(v**2,np.ones(int(.35*sr))/int(.35*sr),'same').clip(0)); duck=1-.45*np.clip(env/.05,0,1)
 arc=np.interp(T/T[-1],[0,.1,.45,.62,.8,.93,1],[.5,.8,.8,1.25,.8,1.15,0])
-rms=np.sqrt((v[np.abs(v)>.01]**2).mean()); y=v2+m*rms*.17*duck*arc
+rms=np.sqrt((v[np.abs(v)>.01]**2).mean()); y=v2+m*rms*.13*duck*arc
 y*=.89/np.abs(y).max(); w=wave.open(out,'w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((y*32767).astype(np.int16).tobytes()); print(round(n/sr,1),st)
