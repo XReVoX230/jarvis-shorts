@@ -9,7 +9,7 @@ jobs:
   ses:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, matrix: { v: [a, b] } }
+    strategy: { fail-fast: false, matrix: { v: [a, b], p: [0, 1, 2, 3, 4] } }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
@@ -18,8 +18,8 @@ jobs:
         with: { path: ~/.cache/huggingface, key: chatterbox-v1 }
       - run: |
           pip install --quiet "setuptools<81" chatterbox-tts faster-whisper librosa
-          mkdir -p out && python3 tools/oyuncu_ses.py ci/oyuncu_key.json out ${{ matrix.v }}
+          mkdir -p out && python3 tools/oyuncu_ses.py ci/oyuncu_key.json out ${{ matrix.v }} ${{ matrix.p }}/5
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          T=oyuncu-key-${{ matrix.v }}; gh release delete "$T" -y --cleanup-tag || true
+          T=oyuncu-key2-${{ matrix.v }}${{ matrix.p }}; gh release delete "$T" -y --cleanup-tag || true
           gh release create "$T" out/* -t "$T" -n ses --prerelease
