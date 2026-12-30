@@ -31,7 +31,7 @@ ry = empty('ry', None, (0, 29, 13.5)); [prism('rp', [(3*math.cos(a), 3*math.sin(
 spot((0, 24, 12), (0, 4, 0), 9000, 62, "#ffb35a", .7, .6)
 # kadro: 0-9 gümüş, 10-19 kız, 20-29 utangaç, 30-39 üçü birlikte
 X_ = dict(a=0, b=30, c=60)
-a = kisi("ka", 'B', sac2(), olcek=1.0); mont2(a); cargo(a, "#241f3a", "#ffc04a"); sneak(a, "#15111f", "#ffc04a", "#e8e2f4"); gloves(a, "#ece6f7")
+a = kisi("ka", 'G', sac3(), olcek=1.0); mont2(a); cargo(a, "#241f3a", "#ffc04a"); sneak(a, "#ece6f7", "#2a2244", "#ffc04a"); gloves(a, "#ece6f7")
 b = kisi("kb", 'D', sac_bob(), ir="iris2_yesil", kas="#7a1f16", olcek=.93, pants="#3b2a6a", kiz=True, ust="#ffc629"); yagmurluk(b); sneak(b, "#e2452f", "#ffc629", "#fff3e0")
 c = kisi("kc", 'A', sac_dagin(), ten="yuz_esmer", ir="iris2_guc", kas="#14141f", olcek=.98, pants="#33405e", ust="#2f6b57"); kapson(c); cargo(c, "#33405e", "#f0b64a"); sneak(c, "#f0ece2", "#2f6b57", "#ffffff")
 for g, i, xs, tr, hl, hr, hd, gz, br, ag in ((a, 0, -.0, -8, (-.4, -.12, .75), (.4, -.12, .75), (0, 4, 0), (.2, 0), (-.15, 8), "yan"), (b, 1, 0, 8, (-.2, -.42, 1.25), (.42, -.12, .74), (-3, -5, 0), (-.1, -.1), (.5, -4), "dis"), (c, 2, 0, -4, (-.17, -.36, .92), (.17, -.36, .92), (10, 5, 14), (-.95, -.3), (.15, -12), "notr")):
