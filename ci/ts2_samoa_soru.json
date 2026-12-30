@@ -1,0 +1,18 @@
+{
+ "id": "ts2-samoa-soru",
+ "voice": "bm_lewis",
+ "speed": 1.0,
+ "tempo": 1.1,
+ "beats": [
+  "Would you rather lose your birthday? Or live Monday twice?"
+ ],
+ "speeds": [
+  1.16
+ ],
+ "pitches": [
+  1
+ ],
+ "gaps": [
+  0
+ ]
+}
