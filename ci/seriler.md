@@ -36,3 +36,9 @@ Piyango/bahis konusu YOK. Puding videosu da bu seriye uyuyor (oynatma listesine 
 ## Tempo (Berat, 28 Aralık: "yavaş yavaş gelsin, beklesinler")
 Seri bölümleri her gün değil, haftada 2: Çarşamba + Cumartesi. 1. bölüm 30 Ara Çar, 2. bölüm 2 Oca Cmt, 3. bölüm 6 Oca Çar. Aradaki günler seri dışı tek videolar.
 Goal Lore 2. bölüm: plaj topu (üst üste iki köpek olmasın), sahaya dalan köpek 3. ya da 4. bölüm. Lorebyte 2. bölüm: postalanan çocuklar.
+
+## 30 Aralık kararları
+- Odd Hollow yeni adı: Strangewick (@strangewicktown). YouTube'da aynı isimli/konseptli kanal vardı (@oddhollowtown).
+- ts3_undo.py gazetesindeki "ODD HOLLOW NEWS" YouTube'a atılmadan önce "STRANGEWICK NEWS" olacak.
+- Kaybeden Kart sesi: am_michael (ts3-lose-michael).
+- Odd Powers 3. video fikri: "The Last Promise" (demirci + kraliçe, dostluk/ihanet, romantizm yok). Kullanıcı ilham videosunu bulup atacak.
