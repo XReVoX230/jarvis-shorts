@@ -30,7 +30,7 @@ def yuz(name,skin,sh,blush):
     # dudak altı, çene ışığı
     lay(sh,[(-.03,.072),(.03,.072),(.018,.060),(-.018,.060)],.42,9); lay('#fff4ea',[(-.05,.045),(.05,.045),(.03,.02),(-.03,.02)],.35,20); lay('#fff4ea',[(-.12,.2),(-.06,.19),(-.08,.15),(-.14,.165)],.25,26)
     im.save(f'{O}/{name}.png')
-yuz('yuz_acik','#ffdcc6','#b86f73','#f28a86'); yuz('yuz_esmer','#c98a5e','#7a4040','#c8605a')
+yuz('yuz_acik','#ffdcc6','#b86f73','#f28a86'); yuz('yuz_esmer','#b9805a','#6a3440','#b8574e')
 # --- ağızlar 1024
 S=1024; K=hx('#4a1a24')+(255,); IC=hx('#5a1220')+(255,); DL=hx('#e0626e')+(255,); DS=(255,255,255,255)
 def yeni(): im=Image.new('RGBA',(S,S),hx('#4a1a24')+(0,)); return im,ImageDraw.Draw(im)

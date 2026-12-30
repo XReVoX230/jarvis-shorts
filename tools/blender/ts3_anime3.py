@@ -14,7 +14,7 @@ def yuz3(g, ten="yuz_acik", ir="iris2_mor", kas="#4b4a66"):
         if o.name.split('.')[0] in (n+"_skull", n+"_bn"): bpy.data.objects.remove(o)
     s = kabuk(n+"_skull", dokumat(ten, .06, False, .62), H); u = s.data.uv_layers.new(name="UVMap")
     for lp in s.data.loops: v = s.data.vertices[lp.vertex_index].co; u.data[lp.index].uv = ((v.x+.34)/.68, v.z/.55)
-    nb = ball(n+"_nb", (.0135, .013, .019), mat({"yuz_acik": "#ffdcc6"}.get(ten, "#c98a5e"), .6), H, (0, yuz_y(0, .168)+.001, .168), 20); nb.visible_shadow = False
+    nb = ball(n+"_nb", (.0135, .013, .019), mat({"yuz_acik": "#ffdcc6"}.get(ten, "#b9805a"), .6), H, (0, yuz_y(0, .168)+.001, .168), 20); nb.visible_shadow = False
     g.acik = []; g.kapali = []; kp = dokumat("kapali", 0, True, .9, 0)
     for E, P, _, Br, x in g.eyes:
         f = x < 0; g.acik += [o for o in E.children if o.name.split('.')[0] == n+"_ey"]; c = yama(n+"_kp", kp, H, x*.128, .225, 0, .098, .098, .0045, f); c.location = (x*.128, 0, .225); g.kapali.append(c)
