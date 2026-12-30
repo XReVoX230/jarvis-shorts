@@ -1,0 +1,50 @@
+{
+ "id": "ts2-drogba3",
+ "voice": "bm_fable",
+ "speed": 1.05,
+ "tempo": 1.1,
+ "beats": [
+  "Why is Didier Drogba on his knees, begging a TV camera?",
+  "Because his country is at war. The government holds the south. Rebels hold the north.",
+  "But his team has both. In one orange shirt!",
+  "They beat Sudan, three one! But if Cameroon win, they're out.",
+  "Final seconds. Penalty to Cameroon! He hits the post!",
+  "They're going to the World Cup! Then a camera comes in. And Drogba takes the microphone.",
+  "The whole team drops to its knees. Please. Lay down your weapons!",
+  "It didn't end the war that night. But it helped bring a ceasefire.",
+  "So what's bigger? This? Or his Champions League trophy?"
+ ],
+ "speeds": [
+  1.16,
+  1.18,
+  1.18,
+  1.2,
+  1.22,
+  1.2,
+  1.12,
+  1.14,
+  1.12
+ ],
+ "pitches": [
+  1,
+  1,
+  1,
+  1.02,
+  1.04,
+  1.02,
+  1,
+  1,
+  1.01
+ ],
+ "gaps": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}
