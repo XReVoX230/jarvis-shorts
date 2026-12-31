@@ -60,3 +60,5 @@ Goal Lore 2. bölüm: plaj topu (üst üste iki köpek olmasın), sahaya dalan k
 | Kaiser | - | %60,8 | %92 | |
 Hepsinde paylaşım 0. Hedef: devam oranı %60+ VE tamamlama %100+ aynı videoda; 4-10. sn arasına ikinci kanca; sona paylaşma sebebi.
 Hesap değiştirme: Studio avatar > Hesap değiştir > kanal (şifre istemiyor).
+Lorebyte karşılaştırma (izlenme | devam % | ort. izleme %): Kale 1287|66|67 · Samoa 1089|62|76 · Kutu 1312|55|78 · Pepsi 1303|50|69 · Ayı 818|50|63 · Güvercin 166|35|53 · Göl 177|34|54.
+Örüntü: devam %35 + izleme ~%54 -> ~170'te öldü; devam %48+ ya da izleme %100+ -> 1000-1300. Hiçbiri 1300'ü aşmadı. Samoa izlenme süresinin %41,5'i TV, %37 telefon.
