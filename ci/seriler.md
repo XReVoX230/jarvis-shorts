@@ -62,3 +62,11 @@ Hepsinde paylaşım 0. Hedef: devam oranı %60+ VE tamamlama %100+ aynı videoda
 Hesap değiştirme: Studio avatar > Hesap değiştir > kanal (şifre istemiyor).
 Lorebyte karşılaştırma (izlenme | devam % | ort. izleme %): Kale 1287|66|67 · Samoa 1089|62|76 · Kutu 1312|55|78 · Pepsi 1303|50|69 · Ayı 818|50|63 · Güvercin 166|35|53 · Göl 177|34|54.
 Örüntü: devam %35 + izleme ~%54 -> ~170'te öldü; devam %48+ ya da izleme %100+ -> 1000-1300. Hiçbiri 1300'ü aşmadı. Samoa izlenme süresinin %41,5'i TV, %37 telefon.
+
+## HER VİDEODAN ÖNCE KONTROL (31 Aralık, kullanıcıyla kararlaştırıldı)
+1. İlk kare: yazısız ve sessiz anlaşılan, olay başlamış bir görüntü (karakter durup konuşmasın).
+2. 4-5. saniyede ikinci sürpriz (asıl kayıp 4-10. sn).
+3. Son kare ilk kareye bağlansın (başa sarma).
+4. Sonda paylaşma sebebi: "bunu şu arkadaşına at" ya da iki seçenekli soru.
+5. Yazılar TV'den ve telefondan okunacak boyda.
+6. Yayından 2 gün sonra ölç: hedef devam %60+ ve izlenme %100+.
