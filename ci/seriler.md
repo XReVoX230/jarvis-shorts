@@ -43,3 +43,5 @@ Goal Lore 2. bölüm: plaj topu (üst üste iki köpek olmasın), sahaya dalan k
 - Kaybeden Kart sesi: am_michael (ts3-lose-michael).
 - Odd Powers 3. video fikri: "The Last Promise" (demirci + kraliçe, dostluk/ihanet, romantizm yok). Kullanıcı ilham videosunu bulup atacak.
 - Eğri Anahtar: anlatan demirci kalıyor; FİNALDE kraliçe onu şövalye yapar (zırh + eğri anahtar arması + çekiç), son soru bu görüntüde. Açılış sahnesi iki sesle (duygulu 1 ve 2) hazırlanacak. Kraliçe = kralice2().
+- Eğri Anahtar 1. bölüm (82 sn): ejderha + eğrilen kilit + 99 anahtar kancası. 2. BÖLÜM: hain kim? (son anahtarı saklayan). Gizli ipucu: ejderhanın boynunda KİLİTLİ TASMA var; ejderha kötü değil, birine bağlı. Eğri anahtar tasmayı açar. Kral/ihanet fikri kullanıcıdan. Romantizm yok.
+- Strangewick YouTube takvimi: 1 Ocak 03:00 Gölgeler, 3 Ocak Yalan=kat, 5 Ocak Geri al.
