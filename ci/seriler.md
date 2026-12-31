@@ -81,3 +81,6 @@ Kural ilk cümlede; 3. sn korkmuş yakın yüz; tekrar eden nesne; hep loş; ark
 ## Strangewick yüzü (31 Aralık, kullanıcı kararı)
 Turuncu ceketli gözlüklü çocuk ('kid') YALNIZ korku bölümlerinde anlatıcı: görünce "yeni korku çıkmış" densin. Komik/normal bölümlerde başka anlatıcı. Simsiyah beyaz gözlü figür (tall) = 414, tekrar kullanılabilir.
 Örnek hesaplar: @marshlestripo (aynı karakter, 150+ sn, 54 videonun 9'u 1M+, medyan ~24B), @trz_ftb (seçim sorusu, bölümlü), @kyreblx.
+
+## Sese duygu (31 Aralık, kullanıcı isteği): tools/ses_duygu.py
+Her yeni videoda ses üretiminden sonra gerekli cümlelere: fısıltı, titreme, ince/kalın, çift ses, oda, yankı. Süre değişmez, altyazı kaymaz. Örnek plan: ci/ts3_nufus_duygu.json. Abartma: sahne başına tek duygu.

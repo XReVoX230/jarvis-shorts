@@ -2,12 +2,13 @@
 import sys,json,wave; import numpy as np
 sys.path.insert(0,'/home/claude/jarvis-shorts/server/tools'); import mix3d as M
 from arcade import SR, read_wav
+VD=sys.argv[1] if len(sys.argv)>1 else "."
 T=json.load(open('timing.json')); n=int(SR*(T['end']+.2)); t=np.arange(n)/SR; F=lambda f:f/30
 def put(b,a,f,g=1.):
     i=max(0,int(F(f)*SR)); j=min(n,i+len(a)); b[i:j]+=a[:j-i]*g
 def env(a,b,fi=.5,fo=.5): return np.clip((t-F(a))/fi,0,1)*np.clip((F(b)-t)/fo,0,1)
 V=np.zeros(n,np.float32)
-for i,s in enumerate(T['starts']): put(V,read_wav(f'b{i}.wav'),s*30)
+for i,s in enumerate(T['starts']): put(V,read_wav(f"{VD}/b{i}.wav"),s*30)
 hm=M.horror_music(n/SR+.1)[:n]; sm=M.story_music(n/SR+.1)[:n]; nrm=lambda x:x/np.sqrt((x**2).mean()+1e-9)
 hm=nrm(hm); sm=nrm(sm); dr=nrm(np.sin(2*np.pi*46*t)+.6*np.sin(2*np.pi*69.3*t+np.sin(t*2))+.3*np.sin(2*np.pi*92.7*t))
 mus=hm*.050*(env(0,160,.1,.3)+env(459,570,.3,.4)+.75*env(673,860,.6,.4)+env(861,1110,.4,.6)+.7*env(1111,1240,.8,.3)+.55*env(1303,1455,.8,.05)+1.1*env(1486,1660,.05,.1))
