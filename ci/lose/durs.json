@@ -1,0 +1,41 @@
+{
+ "beats": [
+  "My power card had one word on it. Lose.",
+  "So they put me in the tournament. As a joke.",
+  "Round one. Fire. I lost in four seconds.",
+  "That night, my hands caught fire.",
+  "Round two. A girl who can fly. I lost again. And I never came back down.",
+  "That's when I got it. I don't lose. I collect.",
+  "So I lost to everyone. Ninety-eight times. On purpose.",
+  "Then came the champion. She looked at my card. And she got it too.",
+  "If she beat me, I'd take her power. So she smiled. And she gave up.",
+  "I won. And every power I had was gone.",
+  "Would you take the win? Or keep the powers?"
+ ],
+ "durs": [
+  2.387,
+  2.067,
+  2.32,
+  1.504,
+  3.964,
+  2.304,
+  2.96,
+  3.069,
+  3.315,
+  2.061,
+  2.029
+ ],
+ "gaps": [
+  0.1,
+  0.05,
+  0.05,
+  0.12,
+  0.1,
+  0.12,
+  0.08,
+  0.08,
+  0.12,
+  0.2,
+  0.1
+ ]
+}
