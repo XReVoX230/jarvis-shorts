@@ -74,3 +74,6 @@ Lorebyte karşılaştırma (izlenme | devam % | ort. izleme %): Kale 1287|66|67 
 ## Korku sahnesi tarifi (reel DhcEuiUORcD, 12 terim; Strangewick)
 1 az ışık 2 siluet (ışık arkada, yüz yok) 3 yer sisi 4 boşluk (özne kenarda) 5 alttan ışık 6 uzun gölge, gölge önce gelir 7 eğik kamera ~9° 8 çerçeve içinde çerçeve (pencere/kapı) 9 titreyen lamba 10 soğuk renk, tek sıcak renk 11 çok yavaş yaklaşma 12 tek yanan pencere.
 Kural: hepsi aynı sahnede olmaz, sahne başına 2-3. Gündüz neşeli, gece bu tarif: zıtlık korkutur.
+
+## Reel Dfe8B5Hs3G6 (@kyreblx, "every clock skips one minute", 132 sn, 332B beğeni, 50.2B gönderme): dersler
+Kural ilk cümlede; 3. sn korkmuş yakın yüz; tekrar eden nesne; hep loş; arkada duran biri; sır sonda. Korku 60-130 sn olabilir. Kopya yok.
