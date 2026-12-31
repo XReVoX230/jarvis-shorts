@@ -1,0 +1,21 @@
+name: Key hiza
+on:
+  push:
+    branches: [drogba-ses]
+    paths: ['.github/workflows/key-hiza.yml']
+permissions:
+  contents: write
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          gh release download key-tam -D out
+          pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install --quiet whisperx num2words
+          python3 tools/ts2_align.py out && gh release upload key-tam out/words.json --clobber
