@@ -1,7 +1,7 @@
 # The Losing Card. SET: Y = 5 sn konuşma denemesi
 B = r"C:\Users\burak\Desktop\Claude\ts2" + "\\"
 _s = open(B+"ts3_blank5.py", encoding="utf-8").read(); _S = globals().get('SET', 'Y'); SET = 'A'; exec(_s[:_s.index("# ---------- A: dev makine")])
-for q_ in ("ts3_anime.py", "ts3_anime2.py", "ts3_anime3.py", "ts3_kadro.py", "ts3_ekip.py"): exec(open(B+q_, encoding="utf-8").read())
+for q_ in ("ts3_anime.py", "ts3_anime2.py", "ts3_anime3.py", "ts3_kadro.py", "ts3_ekip.py")+(("ts3_guc.py",) if globals().get("GUC") else ()): exec(open(B+q_, encoding="utf-8").read())
 SET = _S; import json, os; W_ = json.load(open(B+"lose_words.json"))["words"]; HIZ = globals().get('HIZ', False)
 _m2 = mont2
 def kahraman(n="ka"):
