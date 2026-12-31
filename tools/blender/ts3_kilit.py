@@ -63,3 +63,89 @@ def anahtar(par=None, s=1, loc=(0, 0, 0), rot=(0, 0, 0), egri=True):
     tube("an", [(q*.0, 0, .17), (q*.7, 0, .02), (q*1.1, 0, -.14), (q*.2, 0, -.3), (-q*.7, 0, -.44)], .034, m, e); x = -q*.55; r = (-14, 9) if egri else (0, 0)
     for i, (z, L) in enumerate(((-.4, .15), (-.29, .11))): rbox("an", (L, .05, .055), m, e, (x+L/2+(.05 if egri and i else 0), 0, z), .014).rotation_euler = (0, R(r[i]), 0)
     [ball("an", .05, m, e, (q*.2, 0, .14), 14)]; return e
+# ---------- kraliçe v2 (asil) + şövalye final hâli
+YT['Q'] = dict(ya=[(-.026, .034), (-.016, .068), (.012, .11), (.05, .156), (.1, .205), (.15, .243), (.21, .268), (.3, .28), (.4, .278), (.47, .25), (.515, .182), (.542, .05)], w=.104, ex=.122, sc=(1.0, 1.02, 1.07), az=.076)
+def telw(name, p, d, L, w, m, par, bend=(0, 0, 0), A=.03, tur=1.6, ph=0, t=.42, side=(0, -1, 0), K=26):
+    """dalgalı uzun saç tutamı"""
+    d = V(d).normalized(); p = V(p); bend = V(bend); n = 10; vs = []; tp = []; S = V(side).normalized(); X = d.cross(S).normalized()
+    cl = [p+d*(L*q)+bend*(q*q)+X*(A*q**.6*math.sin(6.283*tur*q+ph)) for q in [j/(K-1) for j in range(K)]]
+    for j in range(K):
+        q = j/(K-1); T = (cl[min(K-1, j+1)]-cl[max(0, j-1)]).normalized(); up = (S-T*S.dot(T)).normalized(); sd = T.cross(up).normalized(); W = max(.002, w*(.7+.9*q-.25*q*q)*(1 if q < .72 else max(0, 1-((q-.72)/.28)**2.2)))
+        for i in range(n): a = 2*math.pi*i/n; ca, sa = math.cos(a), math.sin(a); vs.append(tuple(cl[j]+sd*(W*ca)+up*(W*t*(sa if sa > 0 else sa*.4)))); tp.append(q)
+    fs = [(j*n+i, j*n+(i+1) % n, (j+1)*n+(i+1) % n, (j+1)*n+i) for j in range(K-1) for i in range(n)]+[tuple(range(n))[::-1], tuple(range((K-1)*n, K*n))]; o = obj(name, vs, fs, m, par); at_ = o.data.attributes.new("tip", 'FLOAT', 'POINT')
+    if len(o.data.vertices) == len(tp): at_.data.foreach_set("value", tp)
+    return o
+def sac_kralice(root="#8a4a1c", tip="#f6c878"):
+    """ortadan ayrık, alnı açık, bele kadar dalgalı"""
+    def f(g):
+        H = g.head; n = g.n; m = sacmat(root, tip); m0 = sacmat(root, "#b87434"); rn = random.Random(12); g.hm = m; u = lambda a, b: rn.uniform(a, b); K = lambda *a, **q: tel(n+"_lk", *a, **q); D = lambda *a, **q: telw(n+"_lk", *a, **q); sx = lambda z, y=0: yuz_ab(z)[0]*max(.3, 1-min(1, abs(y)/.27)**2.7)**(1/2.7)
+        kabuk(n+"_lk", m0, H, 1.045, front=lambda x, y: .46-.5*max(0, abs(x)-.1) if y < -.05 else (.44-(y+.05)*2.2 if y < .13 else .05))
+        for s in (-1, 1):
+            for i, (x, dx, L, bz) in enumerate(((.012, .62, .36, -.2), (.03, .78, .37, -.23), (.06, .95, .37, -.27), (.1, 1.15, .36, -.3))): K((s*x, -.1+.02*i, .556-.004*i), (s*dx, -.62+.1*i, .02), L, .056, m, H, (s*.03, .13, bz), t=.36)
+            for dx, bx, bz, L, w in ((.1, .1, -.2, .3, .042), (.2, .14, -.25, .33, .05), (.32, .17, -.3, .36, .056), (.46, .18, -.36, .39, .06), (.62, .17, -.42, .41, .056)): K((s*.008, -.13, .556), (s*dx, -.74, -.04), L, w, m, H, (s*bx, .115, bz), t=.36)
+            for i, (y, L, w) in enumerate(((-.2, .62, .034), (-.17, 1.0, .056), (-.1, 1.14, .07), (-.02, 1.2, .08), (.07, 1.24, .085), (.16, 1.26, .085))): D((s*(sx(.44, y)-.006), y, .47-.01*i), (s*(.12+.02*i), -.02+.03*i, -1), L, w, m, H, (s*(.05 if i < 2 else .1), -.05 if i < 3 else .06, 0), A=.034, tur=1.5, ph=s*(i*.9), side=(s, y*1.6-.35*(i < 3), .1))
+        for i in range(11): x = -.23+.046*i; D((x, .235, .48), (x*.5, .2, -1), 1.3+u(-.05, .05), .075, m, H, (x*.2, .1, 0), A=.035, tur=1.6, ph=i*1.1, side=(x*.8, 1, 0))
+        for i in range(20): a = R(-30+240*i/19); c, s_ = math.cos(a), math.sin(a); K((c*.02, s_*.03+.03, .572), (c, s_, .16), u(.31, .34), .07, m, H, (0, s_*.02, -.33), t=.3)
+    return f
+def tac_buyuk(g):
+    H = g.head; c = g.n+"_tc"; go = altin("#f0c04a"); N = 13; r = .232; e = empty(c, H, (0, .035, .5), (R(-7), 0, 0)); P = lambda b, z, k=1: (r*k*math.cos(b), r*.98*k*math.sin(b), z); ye = mat("#19c47e", .08, coat=1, emit=.55); be = mat("#ffffff", .12, coat=1, emit=.35)
+    for z, th, k in ((0, .018, 1), (.05, .014, 1.02)): tube(c, [P(2*math.pi*i/44, z, k) for i in range(44)], th, go, e, cyc=True)
+    for i in range(N*2): a = 2*math.pi*(i+.5)/(N*2); ball(c, .013, be, e, P(a, .026, 1.06), 12)
+    for i in range(N):
+        a = R(-90+360*i/N); q = min(i, N-i); h = (.25, .2, .16, .125, .11, .1, .1)[q]; d = .235
+        for s in (-1, 1): tube(c, [P(a+s*d, .05, 1.02), P(a+s*.2, h*.42, 1.06), P(a+s*.06, h*.62, 1.07), P(a, h, 1.1)], .0105, go, e)
+        tube(c, [P(a, .05, 1.02), P(a, h*.6, 1.07)], .008, go, e); ball(c, .021 if q else .028, go, e, P(a, h+.014, 1.1), 16)
+        ball(c, (.03, .03, .042) if q == 0 else (.019, .019, .027), ye if i % 2 == 0 else be, e, P(a, h*.45+.02, 1.09), 18)
+def kralice2(n="kr"):
+    g = kisi(n, 'Q', sac_kralice(), ir="iris2_yesil", kas="#7a4a22", olcek=1.13, pants="#0f3d2e", kiz=True, ust="#0f4a37")
+    t = g.tor; c = g.n+"_cl"; H = g.head; go = altin("#f0c04a"); ye = mat("#19c47e", .08, coat=1, emit=.55); m = mat("#0c4a38", .7, bump=.1); m2 = mat("#083327", .8, bump=.1); kr = mat("#f5eddc", .75, bump=.08); kur = mat("#fbf7f0", 1, bump=.6); P = lambda pts, r=.008, cyc=False: tube(c, pts, r, go, t, cyc=cyc); Z = -.6
+    loft(c, [(.09, .205, .145), (.2, .212, .15), (.36, .25, .165), (.52, .268, .165), (.6, .24, .15), (.64, .17, .12)], m, t, n=48, p=2.8, sub=1)                                        # ince belli korse
+    for u, l, f, x in g.lg: [setattr(q, 'hide_render', True) for z in (u, l) for q in z.children if q.type == 'MESH']
+    N = 96; K = 18; zz = lambda k: .14+(Z-.14)*k; rr = lambda k: .205+.42*k**.92; fl = lambda k, a: 1+.055*k*math.cos(13*a)
+    def E_(k, a, s=1): return (rr(k)*fl(k, a)*s*math.cos(a), rr(k)*.88*fl(k, a)*s*math.sin(a)+.03*k, zz(k))
+    vs = [E_(j/(K-1), 2*math.pi*i/N) for j in range(K) for i in range(N)]; FR = lambda i: abs((i+.5)/N*360-270) < 24
+    for q, mm in ((False, m), (True, kr)): o = obj(c, vs, [(j*N+i, (j+1)*N+i, (j+1)*N+(i+1) % N, j*N+(i+1) % N) for j in range(K-1) for i in range(N) if FR(i) == q], mm, t); x = o.modifiers.new("s", 'SOLIDIFY'); x.thickness = .012
+    for s in (-1, 1): P([E_(j/(K-1), R(270+s*24), 1.02) for j in range(K)], .013)
+    P([E_(1, 2*math.pi*i/N, 1.01) for i in range(N)], .02, True); P([E_(.93, 2*math.pi*i/N, 1.015) for i in range(N)], .007, True)
+    for j, k in enumerate((.3, .48, .66, .84)): w = 17; P([E_(k-.05*(1-abs(q)/w), R(270+q), 1.03) for q in range(-w, w+1, 2)][::1], .006); ball(c, .017, ye if j % 2 == 0 else go, t, E_(k-.05, R(270), 1.05), 14)
+    flat(c, [(-.095, .2), (.095, .2), (.05, -.2), (0, -.27), (-.05, -.2)], kr, t, (0, -.158, .4), .014)
+    for s in (-1, 1): P([(s*.1, -.165, .605), (s*.095, -.173, .5), (s*.052, -.17, .21), (0, -.168, .13)], .009)
+    for i in range(4): z = .53-.09*i; w = .075-.011*i; P([(-w, -.176, z), (0, -.18, z-.035), (w, -.176, z)], .005)
+    P([(.212*math.cos(a), .152*math.sin(a)-.0, .125-.035*max(0, -math.sin(a))**3) for a in [2*math.pi*i/40 for i in range(40)]], .016, True); ball(c, (.036, .02, .046), ye, t, (0, -.168, .09), 20)
+    for u_, l_, h_, x in g.ar:
+        s = x/abs(x); ball(c, (.135, .13, .14), m, u_, (0, 0, .04), 28); [tube(c, [(.135*math.cos(b)*math.cos(a), .13*math.sin(b), .04+.14*math.cos(b)*math.sin(a)) for b in [math.pi*q/10-math.pi/2 for q in range(11)]], .006, go, u_) for a in (0, R(90), R(180))]
+        rbox(c, (.165, .165, .28), m, u_, (0, 0, .17), .07, 6); loft(c, [(-.04, .086, .086), (.1, .095, .095), (.2, .12, .12), (.25, .145, .135)], m, l_, n=32); tube(c, [(.145*math.cos(a), .135*math.sin(a), .25) for a in [2*math.pi*i/30 for i in range(30)]], .012, go, l_, cyc=True); loft(c, [(.1, .08, .08), (.262, .1, .095)], kr, l_, n=24)
+    N2 = 40; K2 = 20; pv = []                                                                                                        # uzun pelerin, yerde kuyruk
+    for j in range(K2):
+        k = j/(K2-1)
+        for i in range(N2):
+            a = R(-20+220*i/(N2-1)); w = .27+.52*k**1.1+.02*k*math.cos(11*a); y = .05+(.16+.62*k**1.2+(1.0*max(0, k-.72)/.28 if k > .72 else 0)*max(0, math.sin(a))**.7)*math.sin(a) if math.sin(a) > 0 else .05+.16*math.sin(a); pv.append((w*math.cos(a), y, max(Z+.02, .64-1.42*k)))
+    o = obj(c, pv, [(j*N2+i, j*N2+i+1, (j+1)*N2+i+1, (j+1)*N2+i) for j in range(K2-1) for i in range(N2-1)], m2, t); x = o.modifiers.new("s", 'SOLIDIFY'); x.thickness = .018
+    tube(c, pv[-N2:], .045, kur, t); [tube(c, pv[i::N2], .04, kur, t) for i in (0, N2-1)]
+    for i in (0, N2-1): [ball(c, (.012, .012, .02), mat("#1c1712", .9), t, V(pv[i+N2*j])+V((0, -.042, 0)), 8) for j in range(2, K2-1, 3)]
+    rn = random.Random(2); tube(c, [(.27*math.sin(a), .02-.175*math.cos(a), .63+.035*(1-math.cos(a))) for a in [2*math.pi*i/30 for i in range(30)]], .062, kur, t, cyc=True); [ball(c, (.011, .011, .018), mat("#1c1712", .9), t, (.27*math.sin(a), .02-.238*math.cos(a), .635+.035*(1-math.cos(a))), 8) for a in [R(q) for q in range(-80, 81, 20) if q]]
+    bx = [(.23*math.cos(a), .1+.12*math.sin(a), .66) for a in [R(q) for q in range(-5, 186, 10)]]; tp = [(.4*math.cos(a), .13+.2*math.sin(a), .8+.24*max(0, math.sin(a))**.8) for a in [R(q) for q in range(-5, 186, 10)]]; q = len(bx)   # dik yaka
+    o = obj(c, bx+tp, [(i, i+1, q+i+1, q+i) for i in range(q-1)], m, t); x = o.modifiers.new("s", 'SOLIDIFY'); x.thickness = .014; P(tp, .013); P([bx[0], tp[0]], .011); P([bx[-1], tp[-1]], .011)
+    ball(c, (.04, .02, .05), ye, t, (0, -.245, .6), 20); tube(c, [(.046*math.cos(a), -.24, .6+.056*math.sin(a)) for a in [2*math.pi*i/20 for i in range(20)]], .008, go, t, cyc=True)
+    tac_buyuk(g); [(ball(c, .014, go, H, (s*.262, -.09, .19), 12), ball(c, (.018, .018, .034), ye, H, (s*.264, -.092, .14), 16)) for s in (-1, 1)]
+    sneak(g, "#f3ecda", "#e8b23c"); return g
+def sovalye(n="dm"):
+    """final: demirci zırhlı, göğsünde eğri anahtar arması"""
+    g = kisi(n, 'E', sac_dagin("#241008", "#9a4f28", seed=5), ir="iris2_yesil", kas="#32170c", olcek=1.12, pants="#2b2f3a", ust="#2b2f3a")
+    t = g.tor; c = g.n+"_cl"; ce = mat("#c3cad6", .2, metal=.92, coat=.3); ko = mat("#7d8696", .32, metal=.9); go = altin("#f0c04a"); ye = mat("#0c4a38", .8, bump=.12); P = lambda pts, r=.008, cyc=False: tube(c, pts, r, go, t, cyc=cyc)
+    loft(c, [(.1, .27, .18), (.2, .28, .195), (.38, .305, .215), (.52, .295, .2), (.61, .24, .17), (.65, .17, .14)], ce, t, n=56, p=2.9, sub=1); P([(.17*math.cos(a), .14*math.sin(a), .65) for a in [2*math.pi*i/30 for i in range(30)]], .016, True)
+    loft(c, [(.62, .19, .16), (.7, .2, .175)], ko, t, n=36); anahtar(t, .4, (0, -.228, .385)); P([(.13*math.cos(a), -.222, .37+.17*math.sin(a)) for a in [2*math.pi*i/36 for i in range(36)]], .009, True)
+    for i in range(3): loft(c, [(.11-.085*i, .282+.018*i, .2+.014*i), (.02-.085*i, .305+.018*i, .222+.014*i)], ce if i % 2 == 0 else ko, t, n=48, p=2.8); P([((.306+.018*i)*math.copysign(abs(math.cos(a))**.72, math.cos(a)), (.223+.014*i)*math.copysign(abs(math.sin(a))**.72, math.sin(a)), .02-.085*i) for a in [2*math.pi*q/44 for q in range(44)]], .007, True)
+    rbox(c, (.6, .43, .06), mat("#4a2815", .6, bump=.2), t, (0, -.0, .13), .02); rbox(c, (.12, .03, .1), go, t, (0, -.22, .13), .015)
+    for u_, l_, h_, x in g.ar:
+        for i in range(3): ball(c, (.2-.018*i, .19-.016*i, .13), (ce, ko, ce)[i], u_, (0, 0, .0+.075*i), 32); tube(c, [((.2-.018*i)*math.cos(a), (.19-.016*i)*math.sin(a), .0+.075*i) for a in [2*math.pi*q/32 for q in range(32)]], .008, go, u_, cyc=True)
+        rbox(c, (.2, .2, .2), ko, u_, (0, 0, .22), .05, 5); ball(c, (.135, .135, .12), ce, l_, (0, 0, -.01), 24); loft(c, [(.04, .105, .105), (.2, .118, .118), (.28, .15, .145)], ce, l_, n=32); tube(c, [(.15*math.cos(a), .145*math.sin(a), .28) for a in [2*math.pi*q/28 for q in range(28)]], .01, go, l_, cyc=True)
+    cizme(g, "#5a6170", "#f0c04a")
+    for u, l, f, x in g.lg:
+        rbox(c, (.26, .26, .26), ko, u, (0, 0, .15), .05, 5); ball(c, (.12, .09, .1), ce, l, (0, -.1, .0), 24); rbox(c, (.272, .285, .24), ce, l, (0, -.005, .17), .055, 6); rbox(c, (.25, .3, .12), ce, f, (0, -.07, .045), .05, 5)
+    N2 = 34; K2 = 14; pv = []
+    for j in range(K2):
+        k = j/(K2-1)
+        for i in range(N2): a = R(-8+196*i/(N2-1)); w = .27+.3*k**.9+.02*k*math.cos(9*a); pv.append((w*math.cos(a), .08+(.15+.42*k**.9)*math.sin(a), .64-1.14*k))
+    o = obj(c, pv, [(j*N2+i, j*N2+i+1, (j+1)*N2+i+1, (j+1)*N2+i) for j in range(K2-1) for i in range(N2-1)], ye, t); q = o.modifiers.new("s", 'SOLIDIFY'); q.thickness = .015; tube(c, pv[-N2:], .016, go, t); [ball(c, .04, go, t, (s*.21, -.13, .62), 18) for s in (-1, 1)]; P([(-.21, -.15, .62), (0, -.215, .575), (.21, -.15, .62)], .01)
+    return g

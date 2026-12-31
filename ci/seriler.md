@@ -42,3 +42,4 @@ Goal Lore 2. bölüm: plaj topu (üst üste iki köpek olmasın), sahaya dalan k
 - ts3_undo.py gazetesindeki "ODD HOLLOW NEWS" YouTube'a atılmadan önce "STRANGEWICK NEWS" olacak.
 - Kaybeden Kart sesi: am_michael (ts3-lose-michael).
 - Odd Powers 3. video fikri: "The Last Promise" (demirci + kraliçe, dostluk/ihanet, romantizm yok). Kullanıcı ilham videosunu bulup atacak.
+- Eğri Anahtar: anlatan demirci kalıyor; FİNALDE kraliçe onu şövalye yapar (zırh + eğri anahtar arması + çekiç), son soru bu görüntüde. Açılış sahnesi iki sesle (duygulu 1 ve 2) hazırlanacak. Kraliçe = kralice2().
