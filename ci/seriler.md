@@ -84,3 +84,4 @@ Turuncu ceketli gözlüklü çocuk ('kid') YALNIZ korku bölümlerinde anlatıc�
 
 ## Sese duygu (31 Aralık, kullanıcı isteği): tools/ses_duygu.py
 Her yeni videoda ses üretiminden sonra gerekli cümlelere: fısıltı, titreme, ince/kalın, çift ses, oda, yankı. Süre değişmez, altyazı kaymaz. Örnek plan: ci/ts3_nufus_duygu.json. Abartma: sahne başına tek duygu.
+- Strangewick takvimi (31 Aralık onay): 3 Ocak 03:00 Nüfus 412, 5 Ocak Yalan=kat, 7 Ocak Geri al (gazete düzeltilince). Duygulu ses onaylandı, bundan sonra standart.
