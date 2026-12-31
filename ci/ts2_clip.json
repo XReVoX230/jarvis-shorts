@@ -1,0 +1,54 @@
+{
+ "id": "ts2-clip",
+ "voice": "bm_lewis",
+ "speed": 1.0,
+ "tempo": 1.1,
+ "beats": [
+  "This man turned one paperclip into a house. In fourteen trades.",
+  "The paperclip gets him a pen shaped like a fish.",
+  "The pen gets him a doorknob. The doorknob, a camping stove.",
+  "He keeps going. A generator. A snowmobile. A truck.",
+  "Then he wins big. A whole afternoon with a rock star.",
+  "And he swaps it. For a snow globe. The internet thinks he's lost it.",
+  "But he knows one thing they don't. A Hollywood actor collects snow globes. He has over six thousand.",
+  "The actor wants it. He pays with a role in his movie.",
+  "And one tiny town wants that role. So they hand him a house.",
+  "So. What's on your desk right now?"
+ ],
+ "speeds": [
+  1.18,
+  1.22,
+  1.24,
+  1.22,
+  1.2,
+  1.16,
+  1.22,
+  1.2,
+  1.2,
+  1.12
+ ],
+ "pitches": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "gaps": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0.05
+ ]
+}
