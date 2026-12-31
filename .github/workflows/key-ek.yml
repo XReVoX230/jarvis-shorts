@@ -16,22 +16,19 @@ jobs:
       - uses: actions/cache@v4
         with: { path: ~/.cache/huggingface, key: chatterbox-v1 }
       - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           python3 -m venv v1 && v1/bin/pip install --quiet "setuptools<81" chatterbox-tts faster-whisper librosa
-          mkdir -p ek out && v1/bin/python tools/oyuncu_ses.py ci/keyek.json ek b 0/1
-      - env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          mkdir dl; for p in 0 1 2 3 4; do gh release download oyuncu-key2-b$p -p 'b*.wav' -D dl; done
-          for i in 0 1 2 3 4 5 6 7; do cp dl/b$i.wav out/b$i.wav; done; cp ek/b0.wav out/b8.wav; for i in 8 9 10 11 12 13 14; do cp dl/b$i.wav out/b$((i+1)).wav; done; cp ek/rapor* out/
+          mkdir -p out && v1/bin/python tools/oyuncu_ses.py ci/keyek.json out b 0/1
           python3 - <<'P'
           import json,wave
-          B=json.load(open('ci/key_tam_beats.json'))['beats']; D=[]
-          for i in range(16):
+          B=json.load(open('ci/keyek.json'))['beats']; D=[]
+          for i in range(len(B)):
               w=wave.open(f'out/b{i}.wav'); D.append(w.getnframes()/w.getframerate())
-          json.dump(dict(beats=B,durs=D,gaps=[.3]*16),open('out/durs.json','w'))
+          json.dump(dict(beats=B,durs=D,gaps=[.3]*len(B)),open('out/durs.json','w'))
           P
       - continue-on-error: true
         run: |
           python3 -m venv v2 && v2/bin/pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu && v2/bin/pip install --quiet whisperx num2words
           v2/bin/python tools/ts2_align.py out
       - env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release create key-tam out/* -t key-tam -n ses --prerelease
+        run: gh release create key-ek2 out/* -t key-ek2 -n ses --prerelease
