@@ -85,3 +85,12 @@ Turuncu ceketli gözlüklü çocuk ('kid') YALNIZ korku bölümlerinde anlatıc�
 ## Sese duygu (31 Aralık, kullanıcı isteği): tools/ses_duygu.py
 Her yeni videoda ses üretiminden sonra gerekli cümlelere: fısıltı, titreme, ince/kalın, çift ses, oda, yankı. Süre değişmez, altyazı kaymaz. Örnek plan: ci/ts3_nufus_duygu.json. Abartma: sahne başına tek duygu.
 - Strangewick takvimi (31 Aralık onay): 3 Ocak 03:00 Nüfus 412, 5 Ocak Yalan=kat, 7 Ocak Geri al (gazete düzeltilince). Duygulu ses onaylandı, bundan sonra standart.
+
+## Fikir: Gece Nöbetçisi / The Night Watchman (Strangewick, korku) - 1 Oca 2027
+Kullanıcı videolarda kullanılmasını onayladı; hikâye daha onaylanmadı.
+- Tasarım (tamamen özgün): dev boy, geyik boynuzu, uzun yırtık cüppe, yüz karanlık, iki beyaz göz, elinde eski fener. Arkada çatlak dolunay. Hilal, kuş kafası, sargı bezi YOK.
+- Kural: "In this town, when the lantern goes out, nobody goes outside."
+- Taslak: her gece feneriyle kasabayı gezer, herkes ondan korkar. Bir gece çocuk feneri söndürür. Karanlıkta başka bir şey vardır; nöbetçi kasabayı korkutmuyor, koruyormuş.
+- Son: çocuk feneri yeniden yakar; ışıkta nöbetçinin arkasında ikinci bir gölge.
+- Gözlüklü turuncu ceketli çocuk ('kid') kullanılabilir (korku bölümü).
+- Sıra: Geri al (7 Oca) bittikten ve Nüfus 412 sonucu görüldükten sonra.
