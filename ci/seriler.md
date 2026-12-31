@@ -77,3 +77,7 @@ Kural: hepsi aynı sahnede olmaz, sahne başına 2-3. Gündüz neşeli, gece bu 
 
 ## Reel Dfe8B5Hs3G6 (@kyreblx, "every clock skips one minute", 132 sn, 332B beğeni, 50.2B gönderme): dersler
 Kural ilk cümlede; 3. sn korkmuş yakın yüz; tekrar eden nesne; hep loş; arkada duran biri; sır sonda. Korku 60-130 sn olabilir. Kopya yok.
+
+## Strangewick yüzü (31 Aralık, kullanıcı kararı)
+Turuncu ceketli gözlüklü çocuk ('kid') YALNIZ korku bölümlerinde anlatıcı: görünce "yeni korku çıkmış" densin. Komik/normal bölümlerde başka anlatıcı. Simsiyah beyaz gözlü figür (tall) = 414, tekrar kullanılabilir.
+Örnek hesaplar: @marshlestripo (aynı karakter, 150+ sn, 54 videonun 9'u 1M+, medyan ~24B), @trz_ftb (seçim sorusu, bölümlü), @kyreblx.
