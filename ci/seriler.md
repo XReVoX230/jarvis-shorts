@@ -48,3 +48,15 @@ Goal Lore 2. bölüm: plaj topu (üst üste iki köpek olmasın), sahaya dalan k
 
 ## Güç/ışın sahnesi tarifi (31 Aralık, kullanıcının attığı reel'den; Odd Powers dövüşleri)
 1 düz ışın şekli 2 ortası beyaz çekirdek, renk dışta 3 kenarlar yırtık, düzgün sınır yok 4 ışık zemini ve karakterleri boyar 5 geri tepme: vuran da kayar 6 çarpma noktasında enerji saçılır 7 önce sessizlik, sonra patlama. Karakterler hep bizim.
+
+## 31 Aralık ölçümleri (Studio, ilk ~18 saat)
+| Video | izlenme | izlemeye devam | ort. süre / uzunluk | dağıtım durdu |
+|---|---|---|---|---|
+| Samoa (Lorebyte) | 1.089 | %61,8 | 0:24 / 0:32 | ~07:20 |
+| Drogba (Goal Lore) | ~1.1B | %48,1 | 0:42 / 0:32 | ~06:00 |
+| Boş Kart (Odd Powers) | ~1.0B | %40,1 | 0:44 / 0:40, +4 abone | ~06:25 |
+| Pepsi | 1.303 | %49,6 | %69 | |
+| Köpek Bryn | - | %40,8 | %52 (düşüş 4-10. sn) | |
+| Kaiser | - | %60,8 | %92 | |
+Hepsinde paylaşım 0. Hedef: devam oranı %60+ VE tamamlama %100+ aynı videoda; 4-10. sn arasına ikinci kanca; sona paylaşma sebebi.
+Hesap değiştirme: Studio avatar > Hesap değiştir > kanal (şifre istemiyor).
