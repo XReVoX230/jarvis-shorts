@@ -42,7 +42,7 @@ def kralice(n="kr", kucuk=False):
     rbox(c, (.575, .355, .05), go, t, (0, 0, .13), .018); ball(c, (.045, .02, .05), mat("#1fd08a", .1, coat=1, emit=.6), t, (0, -.187, .13), 20)
     for u_, l_, h_, x in g.ar:
         ball(c, (.17, .165, .16), m, u_, (0, 0, .05), 28); rbox(c, (.215, .215, .3), m, u_, (0, 0, .17), .06, 6); rbox(c, (.218, .218, .3), m, l_, (0, 0, .12), .05, 6); rbox(c, (.238, .238, .035), go, l_, (0, 0, .255), .012); rbox(c, (.228, .228, .018), go, u_, (0, 0, .19), .006)
-    if kucuk: tackral(g, .92)
+    if kucuk: tackral(g, .92); [setattr(q, 'hide_render', True) for u, l, f, x in g.lg for z in (u, l) for q in z.children if q.type == 'MESH']
     else:
         for s in (-1, 1): q = rbox(c, (.12, .2, .15), m, t, (s*.15, -.02, .7), .03, 5); q.rotation_euler = (R(6), R(s*-14), R(s*20)); P([(s*.05, -.14, .755), (s*.13, -.115, .785), (s*.205, .0, .79), (s*.19, .09, .78)], .007)
         cp = mat("#0a3327", .75, bump=.08); vs = []; N = 30; K = 12                                                                                    # pelerin
