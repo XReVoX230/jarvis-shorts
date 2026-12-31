@@ -2,7 +2,7 @@
 B = r"C:\Users\burak\Desktop\Claude\ts2" + "\\"
 _s = open(B+"ts3_blank5.py", encoding="utf-8").read(); _S = globals().get('SET', 'Y'); SET = 'A'; exec(_s[:_s.index("# ---------- A: dev makine")])
 for q_ in ("ts3_anime.py", "ts3_anime2.py", "ts3_anime3.py", "ts3_kadro.py", "ts3_ekip.py"): exec(open(B+q_, encoding="utf-8").read())
-SET = _S; import json; W_ = json.load(open(B+"lose_words.json"))["words"]; HIZ = globals().get('HIZ', False)
+SET = _S; import json, os; W_ = json.load(open(B+"lose_words.json"))["words"]; HIZ = globals().get('HIZ', False)
 _m2 = mont2
 def kahraman(n="ka"):
     a = kisi(n, 'G', sac3(), olcek=1.0, pants="#241f3a"); mont2(a); pantol(a); sneak(a, "#ece6f7", "#2a2244", "#ffc04a"); gloves(a, "#ece6f7"); return a
@@ -27,3 +27,5 @@ if SET == 'Y':
     cam(78, 121, [(78, (0, -2.8, 1.5)), (104, (0, -5.6, 2.5)), (121, (0, -6.1, 2.65))], [(78, (0, 0, 1.4)), (104, (0, 1.5, 1.5)), (121, (0, 1.5, 1.5))], 34, None)
     cam(122, 149, [(122, (0, -2.75, 1.64)), (149, (0, -2.45, 1.64))], [(122, (0, 0, 1.66)), (149, (0, 0, 1.68))], 46, [(122, (0, -.25, 1.6))], 2.2)
     finish()
+
+if SET != "Y": exec(open(B+"ts3_lose2.py", encoding="utf-8").read()); exec(open(B+"ts3_lose3.py", encoding="utf-8").read())
