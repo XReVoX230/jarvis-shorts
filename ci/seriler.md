@@ -70,3 +70,7 @@ Lorebyte karşılaştırma (izlenme | devam % | ort. izleme %): Kale 1287|66|67 
 4. Sonda paylaşma sebebi: "bunu şu arkadaşına at" ya da iki seçenekli soru.
 5. Yazılar TV'den ve telefondan okunacak boyda.
 6. Yayından 2 gün sonra ölç: hedef devam %60+ ve izlenme %100+.
+
+## Korku sahnesi tarifi (reel DhcEuiUORcD, 12 terim; Strangewick)
+1 az ışık 2 siluet (ışık arkada, yüz yok) 3 yer sisi 4 boşluk (özne kenarda) 5 alttan ışık 6 uzun gölge, gölge önce gelir 7 eğik kamera ~9° 8 çerçeve içinde çerçeve (pencere/kapı) 9 titreyen lamba 10 soğuk renk, tek sıcak renk 11 çok yavaş yaklaşma 12 tek yanan pencere.
+Kural: hepsi aynı sahnede olmaz, sahne başına 2-3. Gündüz neşeli, gece bu tarif: zıtlık korkutur.
