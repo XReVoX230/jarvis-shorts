@@ -13,6 +13,7 @@ for i,l in enumerate(L):
         p=i
 open('subs.ass','w',encoding='utf-8').write('\n'.join(L))
 P
+[ -n "$BALON" ] && python3 $J/tools/balon.py subs.ass "$BALON" "$1"
 python3 $J/tools/motion_qa.py full.mp4 | tail -3; python3 $J/tools/ts2_grade.py full.mp4 graded.mp4 | tail -1
 ffmpeg -y -v error -i graded.mp4 -i mix.wav -vf "${5:-eq=gamma=1.1:saturation=1.16},ass=subs.ass" -af "loudnorm=I=-14:TP=-1.0,volume=${VOL:-2}dB,alimiter=limit=0.87:attack=3:release=60:level=false,aresample=48000" -c:v libx264 -crf 18 -maxrate ${4:-5000k} -bufsize 10000k -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart "$2"
 ffprobe -v error -show_entries stream=nb_frames:format=duration,size -of csv=p=0 "$2"; ffmpeg -i "$2" -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:" | tail -2
