@@ -18,10 +18,12 @@ voice = np.zeros(n, np.float32)
 for i, st in enumerate(T['starts']):
     v = read_wav(f"{d}/b{i}.wav"); i0 = int(st * SR); j = min(n, i0 + len(v)); voice[i0:j] += v[:j - i0]
 mus = M.story_music(T['end'] + 0.3) * FX.get("music", 0.5)
+if len(sys.argv) > 5:   # hazır müzik dosyası: sesin `music_db` altında
+    q = read_wav(sys.argv[5])[:n]; q = np.pad(q, (0, n - len(q))); rv = np.sqrt((voice[np.abs(voice) > .02] ** 2).mean()); rq = np.sqrt((q[np.abs(q) > 1e-3] ** 2).mean()); mus = (q / rq * rv * 10 ** (FX.get("music_db", -10) / 20)).astype(np.float32); FX["quiet"] = []
 t = np.arange(n) / SR; g = np.ones(n, np.float32)
 for f0, f1, gg in FX.get("quiet", []): g[(t > f0 / FPS) & (t < f1 / FPS)] = gg
 envv = np.convolve(np.abs(voice), np.ones(int(SR * 0.15)) / int(SR * 0.15), mode='same')
-duck = 1 - 0.55 * np.clip(envv / 0.05, 0, 1)
+duck = 1 - (0.25 if len(sys.argv) > 5 else 0.55) * np.clip(envv / 0.05, 0, 1)
 mix += mus * g * duck + voice
 def siren(dur):
     tt = np.arange(int(SR * dur)) / SR; f = np.where((tt * 2.5) % 1 < 0.5, 880, 660)
