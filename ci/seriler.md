@@ -108,3 +108,9 @@ Kullanıcı videolarda kullanılmasını onayladı; hikâye daha onaylanmadı.
 ## Sen Hakemsin 1 (1 Ocak)
 Bitti: YUKLE/goallore_hakem1.mp4, 29.3 sn, hareket kontrolü geçti. Kullanıcının izleme onayı ve yayın günü bekleniyor. Sahne: tools/blender/ts3_hakem.py. Kural: müzik yok, sadece saha sesi.
 Seri kuralı (kullanıcı fikri): gol atan takım "It is a goal!", yiyen takım "No goal!" diye bağırır; saha.json "bagir" + tools/balon.py (BALON=plan.json son.sh). Hakem 1 v2 böyle teslim edildi, onay bekliyor.
+
+## IG linkleri (1 Ocak)
+- Remotion/Manim/GSAP becerileri: 2D hareketli yazı için, bize gerekmez, kurulmadı.
+- 1 vs 8 prompt (Blender): sıra karakter > dünya > doku > ışık > hareket > güç. Gece Nöbetçisi’nde doku ve ışık katmanına ayrı tur ayır.
+- sxsscripting ücretsiz Blender kiti: DM ile geliyor; dosya gelirse çalıştırmadan önce oku.
+## IG sırası: 1 Ocak Nüfus 412 + Kaybeden Kart, 3 Ocak Eğri Anahtar, 4 Ocak Gece Nöbetçisi (ses provası gönderildi, onay bekliyor)
