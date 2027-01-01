@@ -120,3 +120,10 @@ Hakem 1 ONAYLANDI (1 Ocak 21:20, sert bagirislar). 2 Ocak aksam 22:00 oncesi yuk
 
 ## "In this town" format dersi (IG psyko.automates reel, 2 Ocak; rakamlar kendi iddiasi)
 1) Ilk cumle imkansiz bir seyi normalmis gibi soyler. 2) ~1 sn de bir yeni plan. 3) Once son yazilir, son ilk cumleye baglanip basa sarar. Bizde 1 var, 2 ~1.7 sn (kesme/10sn 5.8; hedef 8+), 3 eksik: Strangewick senaryolari artik sondan yazilacak ve donguye baglanacak. Kiti "ROBLOX" yorumuyla DM; gerekmez.
+
+## SoovWrld kiti (2 Ocak, github.com/Soovier/soovwrld-ultimate-animation-kit, kullanicinin DM ile aldigi)
+- Python dosyalari okundu: zararli/gizli komut yok; internet yalniz kendi ElevenLabs anahtariyla vo.py/sfx.py. set.blend (21 MB) icine bakilmadi, ACILMAYACAK (gerek yok). Depoya kopyalanmadi.
+- Kod MIT (kullanirsak lisans notu dosyanin basina). Karakter/dunya/hikaye CC BY 4.0: kullanmiyoruz.
+- Alinacak yontemler: hareket bulanikligi (shutter .42), velocity'li kivilcim/damla, hacimli alev (kit/fx.py flame_material), sok halkasi (one_tap_aura/fx.py Shock), gokyuzu ruh halleri (look.world gold/storm/doom), sahne basi tek sicak isik, buyuk vuruslardan once tutulan nefes, el kamerasi .05-.12.
+- Format: garip kural > bela > tek minik hareket > dev cevap > dongu. Odd Powers icin birebir.
+- Plan: once Odd Powers'in yeni videosunda dene; agir (Cycles, 12 GB), biz Eevee + 8 GB: efektler uyarlanacak.
