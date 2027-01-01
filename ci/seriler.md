@@ -103,3 +103,4 @@ Kullanıcı videolarda kullanılmasını onayladı; hikâye daha onaylanmadı.
 - Lorebyte yeni format (1 Oca, kullanıcı onayladı): "In this town" ama GERÇEK kasabalar. 1. Whittier hazır (ts3_whittier.py, 22,9 sn, QA geçti). Sıradaki adaylar: Coober Pedy (yer altı), Monowi (nüfus 1). Bilgiler her seferinde kaynaktan doğrulanır.
 - Goal Lore yeni format (onaylandı): "Sen hakemsin" - hakem gözünden son dakika, oyun donar, GOAL or NO GOAL, 3-2-1, gerçek kural/olay. 1. bölüm: top hakeme çarpıp gole gidiyor (2019 kural değişikliği, IFAB Law 9, yapmadan doğrula).
 - Kullanıcı dört kanalı da düzenli beslemek istiyor; 13 Ocak'ta abone/1000 izlenme karşılaştır.
+- Yükleme kuralı (1 Oca, kullanıcı): biten videolar hemen planlanmaz, YUKLE'de bekler; yayından bir önceki akşam son kontrol + yükleme. Bekleyen: Whittier (Lorebyte, 4 Oca 03:00 -> 3 Oca akşam yükle), Geri al v3 (Strangewick, 7 Oca 03:00 -> 6 Oca akşam yükle; eski sesli gizli taslak silinecek).
