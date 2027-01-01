@@ -107,3 +107,4 @@ Kullanıcı videolarda kullanılmasını onayladı; hikâye daha onaylanmadı.
 
 ## Sen Hakemsin 1 (1 Ocak)
 Bitti: YUKLE/goallore_hakem1.mp4, 29.3 sn, hareket kontrolü geçti. Kullanıcının izleme onayı ve yayın günü bekleniyor. Sahne: tools/blender/ts3_hakem.py. Kural: müzik yok, sadece saha sesi.
+Seri kuralı (kullanıcı fikri): gol atan takım "It is a goal!", yiyen takım "No goal!" diye bağırır; saha.json "bagir" + tools/balon.py (BALON=plan.json son.sh). Hakem 1 v2 böyle teslim edildi, onay bekliyor.
