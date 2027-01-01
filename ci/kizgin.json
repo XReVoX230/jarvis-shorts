@@ -1,0 +1,43 @@
+{
+ "kizgin": 1,
+ "takes": 8,
+ "beats": [
+  "Goal! It's a goal! Come on!",
+  "That's a goal, ref! Are you blind?",
+  "Goal! Goal! Give it, ref!",
+  "What? No! Are you serious?",
+  "No way! No goal!",
+  "It hit you, ref! It hit you!",
+  "That's not a goal! No chance!",
+  "It came off you, ref!",
+  "Yes! Thank you, ref!"
+ ],
+ "ex": [
+  1.2,
+  1.25,
+  1.2,
+  1.2,
+  1.25,
+  1.25,
+  1.25,
+  1.25,
+  1.1
+ ],
+ "cfgw": [
+  0.3,
+  0.3,
+  0.3,
+  0.3,
+  0.3,
+  0.3,
+  0.3,
+  0.3,
+  0.3
+ ],
+ "refs": {
+  "mor": "ci/kizgin/mor.wav",
+  "mor2": "ci/kizgin/mor2.wav",
+  "turkuaz": "ci/kizgin/turkuaz.wav",
+  "turkuaz2": "ci/kizgin/turkuaz2.wav"
+ }
+}
