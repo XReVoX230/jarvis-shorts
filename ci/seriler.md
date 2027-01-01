@@ -116,3 +116,4 @@ Seri kuralı (kullanıcı fikri): gol atan takım "It is a goal!", yiyen takım 
 ## IG sırası: 1 Ocak Nüfus 412 + Kaybeden Kart, 3 Ocak Eğri Anahtar, 4 Ocak Gece Nöbetçisi (ses provası gönderildi, onay bekliyor)
 Gece Nöbetçisi bitti: YUKLE/strangewick_nobetci.mp4 (32.9 sn, hareket geçti), kullanıcı onayı bekleniyor; IG 4 Ocak (veya 3). IG 1 Ocak: Nüfus 412 ve Kaybeden Kart YAYINDA.
 Bağırış dersi: inceltme (pitch) ve ağır distorsiyon kızgınlığı düşürüyor; Chatterbox ham denemesi + hafif hız, ses kulağı "ang" puanına göre seç.
+Hakem 1 ONAYLANDI (1 Ocak 21:20, sert bagirislar). 2 Ocak aksam 22:00 oncesi yukle, 3 Ocak 02:00 Goal Lore. Gece Nobetcisi ONAYLANDI; YT onerisi 9 Ocak 03:00, IG 3 Ocak, Egri Anahtar IG 4 Ocak.
