@@ -114,3 +114,4 @@ Seri kuralı (kullanıcı fikri): gol atan takım "It is a goal!", yiyen takım 
 - 1 vs 8 prompt (Blender): sıra karakter > dünya > doku > ışık > hareket > güç. Gece Nöbetçisi’nde doku ve ışık katmanına ayrı tur ayır.
 - sxsscripting ücretsiz Blender kiti: DM ile geliyor; dosya gelirse çalıştırmadan önce oku.
 ## IG sırası: 1 Ocak Nüfus 412 + Kaybeden Kart, 3 Ocak Eğri Anahtar, 4 Ocak Gece Nöbetçisi (ses provası gönderildi, onay bekliyor)
+Gece Nöbetçisi bitti: YUKLE/strangewick_nobetci.mp4 (32.9 sn, hareket geçti), kullanıcı onayı bekleniyor; IG 4 Ocak (veya 3). IG 1 Ocak: Nüfus 412 ve Kaybeden Kart YAYINDA.
