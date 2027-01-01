@@ -117,3 +117,6 @@ Seri kuralı (kullanıcı fikri): gol atan takım "It is a goal!", yiyen takım 
 Gece Nöbetçisi bitti: YUKLE/strangewick_nobetci.mp4 (32.9 sn, hareket geçti), kullanıcı onayı bekleniyor; IG 4 Ocak (veya 3). IG 1 Ocak: Nüfus 412 ve Kaybeden Kart YAYINDA.
 Bağırış dersi: inceltme (pitch) ve ağır distorsiyon kızgınlığı düşürüyor; Chatterbox ham denemesi + hafif hız, ses kulağı "ang" puanına göre seç.
 Hakem 1 ONAYLANDI (1 Ocak 21:20, sert bagirislar). 2 Ocak aksam 22:00 oncesi yukle, 3 Ocak 02:00 Goal Lore. Gece Nobetcisi ONAYLANDI; YT onerisi 9 Ocak 03:00, IG 3 Ocak, Egri Anahtar IG 4 Ocak.
+
+## "In this town" format dersi (IG psyko.automates reel, 2 Ocak; rakamlar kendi iddiasi)
+1) Ilk cumle imkansiz bir seyi normalmis gibi soyler. 2) ~1 sn de bir yeni plan. 3) Once son yazilir, son ilk cumleye baglanip basa sarar. Bizde 1 var, 2 ~1.7 sn (kesme/10sn 5.8; hedef 8+), 3 eksik: Strangewick senaryolari artik sondan yazilacak ve donguye baglanacak. Kiti "ROBLOX" yorumuyla DM; gerekmez.
