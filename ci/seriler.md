@@ -104,3 +104,6 @@ Kullanıcı videolarda kullanılmasını onayladı; hikâye daha onaylanmadı.
 - Goal Lore yeni format (onaylandı): "Sen hakemsin" - hakem gözünden son dakika, oyun donar, GOAL or NO GOAL, 3-2-1, gerçek kural/olay. 1. bölüm: top hakeme çarpıp gole gidiyor (2019 kural değişikliği, IFAB Law 9, yapmadan doğrula).
 - Kullanıcı dört kanalı da düzenli beslemek istiyor; 13 Ocak'ta abone/1000 izlenme karşılaştır.
 - Yükleme kuralı (1 Oca, kullanıcı): biten videolar hemen planlanmaz, YUKLE'de bekler; yayından bir önceki akşam son kontrol + yükleme. Bekleyen: Whittier (Lorebyte, 4 Oca 03:00 -> 3 Oca akşam yükle), Geri al v3 (Strangewick, 7 Oca 03:00 -> 6 Oca akşam yükle; eski sesli gizli taslak silinecek).
+
+## Sen Hakemsin 1 (1 Ocak)
+Bitti: YUKLE/goallore_hakem1.mp4, 29.3 sn, hareket kontrolü geçti. Kullanıcının izleme onayı ve yayın günü bekleniyor. Sahne: tools/blender/ts3_hakem.py. Kural: müzik yok, sadece saha sesi.
