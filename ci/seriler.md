@@ -133,3 +133,6 @@ Merak, zitlik, net sayi, hata itirafi, soru en uygunlari.
 - Odd Powers "Bir Saniye": "I can stop time. But only for one second." Alay > dev tehlike > goz kirpma > dev sonuc. Son: "How many times can you use it?" "As many as I want." (basa sarar; SoovWrld efekt testi)
 - Strangewick "Ucuncu Tik": "In this town, never open the door on the third knock." Cocuk acar; son: komsulari uyarmaya gider: tik, tik... tik (ucuncu tik odur, basa sarar)
 - Lorebyte "1 kisilik kasaba" Monowi: "This town has one resident. She is also the mayor." GUNCEL DURUMU DOGRULA.
+
+- IG jayantcreates.ai reel (2 Ocak): hesap hafizasi > patlayanlari bul (Ootto araci, GEREKMEZ) > konu x format tablosu > ilk 15 gun hepsini dene, sonra en iyi calisana yuklen. 13 Ocak incelemesinde konu x format tablosu yap.
+- Bir Saniye: ses provasi gonderildi (31.9 sn), onay bekliyor.
