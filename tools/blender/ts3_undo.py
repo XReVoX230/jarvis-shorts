@@ -1,4 +1,4 @@
-# Odd Hollow: tek kullanımlık "geri al" düğmesi (0-1009)
+# Strangewick: tek kullanımlık "geri al" düğmesi (0-1009)
 B = r"C:\Users\burak\Desktop\Claude\ts2" + "\\"
 for q in ("ts3_kit.py", "ts3_parts.py", "ts3_karakter.py", "ts3_kasaba.py", "ts3_blok2.py", "ts3_sahne.py", "ts3_saha.py"): exec(open(B+q, encoding="utf-8").read())
 SET = globals().get('SET', 'A'); SPAN = dict(A=(0, 115), B=(116, 164), C=(165, 218), D=(219, 361), E=(362, 437), F=(438, 548), G=(549, 640), H=(641, 734), I=(735, 778), J=(779, 832), K=(833, 943), L=(944, 1009))[SET]; F0, F1 = SPAN; SEG = globals().get('SEG', SPAN); sc = reset(1009); random.seed(6); CHR = []; TL = "#22e6c4"
@@ -36,7 +36,7 @@ def kidface(P, x, z, s=1):
     for sx in (-1, 1): q(.034, .046, "#ffffff", sx*.08, .0, 6); q(.02, .03, "#2a1a12", sx*.08, -.003, 7); tube("kg", [(sx*.08+a, -.036, b) for a, b in oval(.06, .06, 16, 2.6)], .008, mat("#22262e", .5), E, cyc=True)
     tube("kg", [(-.02, -.036, .01), (.02, -.036, .01)], .007, mat("#22262e", .5), E); tube("km", [(-.05, -.03, -.09), (0, -.03, -.112), (.05, -.03, -.09)], .008, mat("#5b2420", .7), E); return E
 def paper(loc=(0, 0, 0), s=1, rot=(0, 0, 0), par=None):
-    P = empty("nw", par, loc, rot); P.scale = (s,)*3; box("n1", (1.62, .02, 2.3), mat("#ead9b0", .92, bump=.3), P, (0, 0, 0), .004); ink(P, "ODD HOLLOW NEWS", .155, 0, .98); [box("nl", (1.46, .004, .014), mat("#2b2b33", .9), P, (0, -.013, z), 0) for z in (1.08, .87)]; ink(P, "BOY LOST IN", .22, 0, .68); ink(P, "SNOWSTORM", .235, 0, .41); kidface(P, 0, -.23, 1.12); [box("nl", (.66, .004, .018), mat("#8d8067", .9), P, (sx*.38, -.013, -.76-.075*i), 0) for sx in (-1, 1) for i in range(5)]; return P
+    P = empty("nw", par, loc, rot); P.scale = (s,)*3; box("n1", (1.62, .02, 2.3), mat("#ead9b0", .92, bump=.3), P, (0, 0, 0), .004); ink(P, "STRANGEWICK NEWS", .145, 0, .98); [box("nl", (1.46, .004, .014), mat("#2b2b33", .9), P, (0, -.013, z), 0) for z in (1.08, .87)]; ink(P, "BOY LOST IN", .22, 0, .68); ink(P, "SNOWSTORM", .235, 0, .41); kidface(P, 0, -.23, 1.12); [box("nl", (.66, .004, .018), mat("#8d8067", .9), P, (sx*.38, -.013, -.76-.075*i), 0) for sx in (-1, 1) for i in range(5)]; return P
 press = lambda z=.97: (.02, -.36, z)
 if SET in 'A':
     lights(sun=(50, 0, -18), power=6, sky="#3f9cff", warm="#ffe0b0", fill=.9); ground(); wall("#ffd27a", "#d9773a", h=4.4); rowhouses()

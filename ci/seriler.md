@@ -94,3 +94,5 @@ Kullanıcı videolarda kullanılmasını onayladı; hikâye daha onaylanmadı.
 - Son: çocuk feneri yeniden yakar; ışıkta nöbetçinin arkasında ikinci bir gölge.
 - Gözlüklü turuncu ceketli çocuk ('kid') kullanılabilir (korku bölümü).
 - Sıra: Geri al (7 Oca) bittikten ve Nüfus 412 sonucu görüldükten sonra.
+- 1 Oca 11:30 sonuç: Gölgeler 8,5 saatte 1,7K, %69,8 kaldı, %71 izlendi, 40 beğeni, +12 abone (kanal toplamı 7 gösteriyor, gecikme). Pelé 1.057, %55. Samoa 1.352, Drogba 1.237, Boş Kart 1.203. Posta 0 gösterim (telif/kısıt yok); 2 Ocak'ta tekrar bak.
+- Geri al yeniden çekildi: gazete STRANGEWICK NEWS, duygulu ses (ci/ts3_undo_duygu.json), YUKLE/strangewick_gerial.mp4. 7 Ocak 03:00.
