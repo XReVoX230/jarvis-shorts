@@ -100,3 +100,6 @@ Kullanıcı videolarda kullanılmasını onayladı; hikâye daha onaylanmadı.
 - Korku müziği (1 Oca, kullanıcı kararı): müzik videoya göre seçilir, tek sabit müzik yok. `tools/gerilim_muzik.py <süre> <bas> <sessizlik> <çıktı> gerilim|karanlik|kutu`. Gece Nöbetçisi: karanlik (2, beğendi). gerilim = genel takip/gerilim, kutu = çocuk/oyuncak hikâyesi. Müzik sesin ~12 dB altında, sürekli; bas hikâyenin döndüğü yerde girer; en korkunç cümleden önce 1 sn tam sessizlik.
 - Kanca müzik (1 Oca, beğendi): `tools/kanca_muzik.py <plan.json> <çıktı>`, örnek `ci/ts3_undo_kanca.json`. Normal hikâyelerde kullan; seviye music_db -14 (-10 fazla geldi, kıstırdı).
 - Kanca müzik temposu: adim .39 (sakin, piyano + yatak); .25 hızlı geldi. Susma/vuruş anları aynı kalır.
+- Lorebyte yeni format (1 Oca, kullanıcı onayladı): "In this town" ama GERÇEK kasabalar. 1. Whittier hazır (ts3_whittier.py, 22,9 sn, QA geçti). Sıradaki adaylar: Coober Pedy (yer altı), Monowi (nüfus 1). Bilgiler her seferinde kaynaktan doğrulanır.
+- Goal Lore yeni format (onaylandı): "Sen hakemsin" - hakem gözünden son dakika, oyun donar, GOAL or NO GOAL, 3-2-1, gerçek kural/olay. 1. bölüm: top hakeme çarpıp gole gidiyor (2019 kural değişikliği, IFAB Law 9, yapmadan doğrula).
+- Kullanıcı dört kanalı da düzenli beslemek istiyor; 13 Ocak'ta abone/1000 izlenme karşılaştır.
