@@ -52,7 +52,7 @@ v = np.sqrt((V[np.abs(V) > .02]**2).mean()); e = np.convolve(np.abs(V), np.ones(
 # oyuncu bağırışları: "bagir": [[no, sn, seviye, yazi, renk]..]  (ses klasörü/oy/b<no>.wav), anlatıcı konuşurken geri çekilir
 Y = np.zeros(n)
 for no, at, g, *_ in P.get('bagir', []):
-    y = read_wav(f'{D}/oy/b{no}.wav'); y = bp(y, 260, 6000); y = np.tanh(y/np.abs(y).max()*4); y = .75*y+.5*bp(y, 1400, 3800); y = np.concatenate([y, np.zeros(int(.5*SR))]); y += .5*fftconvolve(y, ir*np.exp(-q(.9)*6))[:len(y)]; put(Y, y/np.sqrt((y[np.abs(y) > .05]**2).mean()), at, g)
+    y = read_wav(f'{D}/oy/b{no}.wav'); y = bp(y, 260, 6000); y = np.tanh(y/np.abs(y).max()*2.2); y = .85*y+.25*bp(y, 1600, 4200); y = np.concatenate([y, np.zeros(int(.5*SR))]); y += .5*fftconvolve(y, ir*np.exp(-q(.9)*6))[:len(y)]; put(Y, y/np.sqrt((y[np.abs(y) > .05]**2).mean()), at, g)
 x = Y*v*(1-.6*dk)+V+W*v*(1-.5*dk)+S*v*2.2*(1-.25*dk)+H*v*2.6
 x = np.tanh(x/np.abs(x).max()*1.35)*.9; x *= np.clip((t[-1]-t)/.15, 0, 1)
 w = wave.open(out, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype('<i2').tobytes()); w.close(); print('ok', round(n/SR, 2))
