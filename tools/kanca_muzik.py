@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from hikaye_muzi
 from scipy.signal import fftconvolve, butter, sosfilt
 MOT = dict(minor=[62, 69, 65, 70, 69, 65, 64, 69, 62, 69, 65, 72, 70, 65, 64, 61], major=[62, 69, 66, 71, 69, 66, 64, 69, 62, 69, 66, 73, 71, 66, 64, 61])
 def bed(P):
-    T = P["sure"]; n = int(T*SR); t = np.arange(n)/SR; o = np.zeros(n); wet = np.zeros(n); r = np.random.default_rng(4); E = .25
+    T = P["sure"]; n = int(T*SR); t = np.arange(n)/SR; o = np.zeros(n); wet = np.zeros(n); r = np.random.default_rng(4); E = P.get("adim", .25); uz = 1+1.2*(E > .3)
     def put(a, x, g, w=.0):
         j = int(a*SR)
         if 0 <= j < n: x = x[:n-j]; o[j:j+len(x)] += g*x; wet[j:j+len(x)] += g*w*x
@@ -14,7 +14,7 @@ def bed(P):
         K = c["kat"]; G = c.get("g", 1.); M = MOT[c.get("mod", "minor")]; N = int(round((b-a)/E)); sh = c.get("kay", 0)
         for i in range(N):
             x = a+i*E; up = sh+(i//8 if "yuksel" in K else 0); m = M[i % 16]+up; ac = 1.25 if i % 4 == 0 else .8
-            if "motif" in K: put(x, pluck(m+12, .9, 'pizz'), .30*G*ac, .5); put(x, pluck(m, 1.1, 'piyano'), .13*G*ac, .5)
+            if "motif" in K: put(x, pluck(m+12, .9*uz, 'piyano' if uz > 1 else 'pizz'), .30*G*ac, .5); put(x, pluck(m, 1.1*uz, 'piyano'), .13*G*ac, .5)
             if "motif_az" in K and i % 2 == 0: put(x, pluck(m+12, 1.6, 'piyano'), .20*G*ac, .9)
             if "bas" in K and i % 8 in (0, 3, 6): put(x, pluck([38, 38, 34, 33][(i//8) % 4]+up, .7, 'gitar'), .42*G)
             if "vurus" in K and i % 4 == 0: put(x, kick(), .55*G)

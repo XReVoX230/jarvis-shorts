@@ -1,6 +1,1 @@
-{"sure":33.67,"vurus":[11.3,23.9,26.0],"sus":[[11.95,12.3],[23.45,23.9]],
-"bolum":[[0.0,3.75,{"kat":["motif"],"g":1.05}],[3.75,7.25,{"kat":["motif","bas"]}],[7.25,11.25,{"kat":["motif","bas","vurus","tik"]}],
-[12.3,14.55,{"kat":["motif_az","tik"],"g":0.9}],[14.55,18.3,{"kat":["motif","bas","tik"],"g":0.95}],
-[18.3,21.3,{"kat":["motif_az","alt","kalp"],"g":0.9}],[21.3,23.45,{"kat":["motif","alt","kalp","yuksel"],"g":0.9}],
-[24.4,25.9,{"kat":["tel"],"g":0.5}],[26.0,27.7,{"kat":["alt","yatak"],"g":0.6}],
-[27.7,30.7,{"mod":"major","kat":["motif_az","yatak"],"g":1.0}],[30.7,33.2,{"mod":"major","kat":["motif","yatak","bas"],"g":1.0}],[33.2,33.67,{"kat":["motif"],"g":1.0}]]}
+{"sure": 33.67, "vurus": [11.3, 23.9, 26.0], "sus": [[11.95, 12.3], [23.45, 23.9]], "bolum": [[0.0, 3.75, {"kat": ["motif", "yatak"], "g": 1.05}], [3.75, 7.25, {"kat": ["motif", "bas", "yatak"]}], [7.25, 11.25, {"kat": ["motif", "bas", "vurus", "yatak"]}], [12.3, 14.55, {"kat": ["motif_az", "tik"], "g": 0.9}], [14.55, 18.3, {"kat": ["motif", "bas", "tik", "yatak"], "g": 0.95}], [18.3, 21.3, {"kat": ["motif_az", "alt", "kalp"], "g": 0.9}], [21.3, 23.45, {"kat": ["motif", "alt", "kalp", "yuksel"], "g": 0.9}], [24.4, 25.9, {"kat": ["tel"], "g": 0.5}], [26.0, 27.7, {"kat": ["alt", "yatak"], "g": 0.6}], [27.7, 30.7, {"mod": "major", "kat": ["motif_az", "yatak"], "g": 1.0}], [30.7, 33.2, {"mod": "major", "kat": ["motif", "yatak", "bas"], "g": 1.0}], [33.2, 33.67, {"kat": ["motif"], "g": 1.0}]], "adim": 0.39}
