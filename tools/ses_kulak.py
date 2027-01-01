@@ -19,5 +19,8 @@ def say(f, txt):
     if emo is not None: r["duygu"] = {x["label"]: round(x["score"], 2) for x in emo({"raw": a, "sampling_rate": 16000}, top_k=4)}
     return r
 for i, t in enumerate(T): R["beats"].append(dict(i=i, metin=t, duz=say(f"{D}/duz_b{i}.mp3", t), duygulu=say(f"{D}/duygu_b{i}.mp3", t)))
-t, w = asr(D+"/final.mp3"); A = " ".join(T); R["final"] = dict(duyulan=t, benzer=round(difflib.SequenceMatcher(None, nz(A), nz(t)).ratio(), 3), zayif=[x for x in w if x[2] < .5])
+import os; A = " ".join(T)
+for F in ("final", "final2"):
+    if not os.path.exists(f"{D}/{F}.mp3"): continue
+    t, w = asr(f"{D}/{F}.mp3"); R[F] = dict(duyulan=t, benzer=round(difflib.SequenceMatcher(None, nz(A), nz(t)).ratio(), 3), zayif=[x for x in w if x[2] < .5])
 json.dump(R, open(O, "w"), ensure_ascii=False, indent=1); print("RAPOR"+json.dumps(R, ensure_ascii=False))
