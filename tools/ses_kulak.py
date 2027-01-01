@@ -5,7 +5,7 @@ D, O = sys.argv[1:3]; T = json.load(open(D+'/durs.json'))['beats']; R = {"beats"
 from faster_whisper import WhisperModel
 W = WhisperModel("small.en", device="cpu", compute_type="int8"); nz = lambda s: re.sub(r"[^a-z0-9' ]", "", s.lower().replace("-", " ")).split()
 def asr(f):
-    s, _ = W.transcribe(f, beam_size=5, word_timestamps=True, condition_on_previous_text=False); w = [x for g in s for x in (g.words or [])]
+    s, _ = W.transcribe(librosa.load(f, sr=16000)[0], beam_size=5, word_timestamps=True, condition_on_previous_text=False); w = [x for g in s for x in (g.words or [])]
     return " ".join(x.word.strip() for x in w), [(x.word.strip(), round(x.start, 2), round(x.probability, 2)) for x in w]
 mos = emo = None
 try: mos = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True)
@@ -20,4 +20,4 @@ def say(f, txt):
     return r
 for i, t in enumerate(T): R["beats"].append(dict(i=i, metin=t, duz=say(f"{D}/duz_b{i}.mp3", t), duygulu=say(f"{D}/duygu_b{i}.mp3", t)))
 t, w = asr(D+"/final.mp3"); A = " ".join(T); R["final"] = dict(duyulan=t, benzer=round(difflib.SequenceMatcher(None, nz(A), nz(t)).ratio(), 3), zayif=[x for x in w if x[2] < .5])
-json.dump(R, open(O, "w"), ensure_ascii=False, indent=1); print("ok")
+json.dump(R, open(O, "w"), ensure_ascii=False, indent=1); print("RAPOR"+json.dumps(R, ensure_ascii=False))

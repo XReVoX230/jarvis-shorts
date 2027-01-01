@@ -20,8 +20,7 @@ jobs:
           set -o pipefail
           python3 tools/ses_kulak.py ci/kulak rapor.json 2>&1 | tail -40 | tee log.txt
       - name: Release
-        if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh release delete ses-kulak -y --cleanup-tag || true
-          touch rapor.json log.txt; gh release create ses-kulak rapor.json log.txt -t "Ses kulagi" -n "rapor" --prerelease
+          gh release create ses-kulak rapor.json log.txt -t "Ses kulagi" -n "rapor" --prerelease
