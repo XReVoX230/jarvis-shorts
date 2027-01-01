@@ -127,3 +127,9 @@ Hakem 1 ONAYLANDI (1 Ocak 21:20, sert bagirislar). 2 Ocak aksam 22:00 oncesi yuk
 - Alinacak yontemler: hareket bulanikligi (shutter .42), velocity'li kivilcim/damla, hacimli alev (kit/fx.py flame_material), sok halkasi (one_tap_aura/fx.py Shock), gokyuzu ruh halleri (look.world gold/storm/doom), sahne basi tek sicak isik, buyuk vuruslardan once tutulan nefes, el kamerasi .05-.12.
 - Format: garip kural > bela > tek minik hareket > dev cevap > dongu. Odd Powers icin birebir.
 - Plan: once Odd Powers'in yeni videosunda dene; agir (Cycles, 12 GB), biz Eevee + 8 GB: efektler uyarlanacak.
+
+## Kanca kurallari (IG personalbrandlaunchh, 2 Ocak) ve fikirler (kullanici secimi bekleniyor)
+Merak, zitlik, net sayi, hata itirafi, soru en uygunlari.
+- Odd Powers "Bir Saniye": "I can stop time. But only for one second." Alay > dev tehlike > goz kirpma > dev sonuc. Son: "How many times can you use it?" "As many as I want." (basa sarar; SoovWrld efekt testi)
+- Strangewick "Ucuncu Tik": "In this town, never open the door on the third knock." Cocuk acar; son: komsulari uyarmaya gider: tik, tik... tik (ucuncu tik odur, basa sarar)
+- Lorebyte "1 kisilik kasaba" Monowi: "This town has one resident. She is also the mayor." GUNCEL DURUMU DOGRULA.
