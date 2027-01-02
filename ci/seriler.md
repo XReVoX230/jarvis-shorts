@@ -168,3 +168,4 @@ Posta v2 (NOT A KID acilisi, yeni baslik): YUKLE/lorebyte_posta_v2.mp4, oneri 3 
 - `YUKLE/oddpowers_birsaniye.mp4` 31.9 sn, hareket testi geçti (7.9 kesme/10 sn), kulak tüm cümleleri doğru duydu. Metin: `ci/oddpowers-birsaniye-yukleme.txt`. Senaryo: `tools/blender/ts3_birsaniye.py`. Kullanıcı onayı bekleniyor, takvime konmadı.
 - Posta v2 açılışı yeni "1913" kaydıyla (b0) yenilendi.
 - Ders: sondaki sürprizi (40,000) ortadaki yazıda söyleme. Devrilme için `g.root.parent` boş nesne döndür (lean sadece gövdeyi eğer). `ts3_kos6.py` seçili kareleri dener (5. argüman).
+- Bir Saniye v2 (kullanıcı isteği): HERO SCHOOL, herkese kostüm (`kostum()`, `pelerin()`, `amblem()` in ts3_birsaniye3.py), sona kurtarma + bağcık bağlama geri dönüşü eklendi. 45.4 sn, hareket 14.3, durgun %2.6. v1'in yerine geçti (aynı dosya adı). Ders: "nasıl yaptı" kısmını GÖSTER, sadece söyleme.
