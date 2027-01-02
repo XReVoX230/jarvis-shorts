@@ -169,3 +169,4 @@ Posta v2 (NOT A KID acilisi, yeni baslik): YUKLE/lorebyte_posta_v2.mp4, oneri 3 
 - Posta v2 açılışı yeni "1913" kaydıyla (b0) yenilendi.
 - Ders: sondaki sürprizi (40,000) ortadaki yazıda söyleme. Devrilme için `g.root.parent` boş nesne döndür (lean sadece gövdeyi eğer). `ts3_kos6.py` seçili kareleri dener (5. argüman).
 - Bir Saniye v2 (kullanıcı isteği): HERO SCHOOL, herkese kostüm (`kostum()`, `pelerin()`, `amblem()` in ts3_birsaniye3.py), sona kurtarma + bağcık bağlama geri dönüşü eklendi. 45.4 sn, hareket 14.3, durgun %2.6. v1'in yerine geçti (aynı dosya adı). Ders: "nasıl yaptı" kısmını GÖSTER, sadece söyleme.
+- Bir Saniye v3 (özeleştiri turu): donmuş anda dünya soğuk gri, kahraman renkli (`tools/blender/ts3_maske.py` beyaz maske + `tools/don.sh`). Donmuşken pelerin/bayrak/baş sallantısı/göz kırpma da durur (`DON`, `zf()`). Ders: teslimden önce her videoyu 17 karede bir dök, "sessiz izleyen ne anlar" diye bak.
