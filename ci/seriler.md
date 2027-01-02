@@ -136,3 +136,20 @@ Merak, zitlik, net sayi, hata itirafi, soru en uygunlari.
 
 - IG jayantcreates.ai reel (2 Ocak): hesap hafizasi > patlayanlari bul (Ootto araci, GEREKMEZ) > konu x format tablosu > ilk 15 gun hepsini dene, sonra en iyi calisana yuklen. 13 Ocak incelemesinde konu x format tablosu yap.
 - Bir Saniye: ses provasi gonderildi (31.9 sn), onay bekliyor.
+
+## 2 Ocak 11:20 olcum: KALMA ORANI = IZLENME
+| Video | izlenme | izlemeye devam |
+|---|---|---|
+| Golgeler | 4,5B (32 sa) | 70 |
+| 149 gol | 1,8B | 70 |
+| Samoa | 1,38B | 60 |
+| Atas | 1,1B (8 sa, 06:00'da durdu), 0 abone, 0:24 | 55 |
+| Pele | 1,43B | 54 |
+| Pepsi jeti | 1,3B | 50 |
+| Bos Kart | 1,2B, +4 | 41 |
+| Plaj topu | 789 (9 sa) | 41 |
+| Kaybeden Kart | 83 (9 sa) | 30 |
+| Posta | 0 (32 sa) -> yeniden yapilacak |
+Abone: Strangewick 7, Odd 4, Lorebyte 10, Goal Lore 9.
+Ders: ilk karede, sessizken bile, imkansiz sey GORUNMELI. Kaybeden Kart: 2 sn ayakta konusan cocuk. Plaj topu: kaleci/top kucuk, 2. saniyede bos kale. Golgeler: 0. karede golge dans ediyor. Hedef %65+.
+Nufus 412 acilisi riskli: 2 sn sabit tabela. Oneri: aciliş degisikligi (3 Ocak 03:00 planli, kullanici onayi).
