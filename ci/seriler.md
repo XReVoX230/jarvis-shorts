@@ -155,3 +155,6 @@ Ders: ilk karede, sessizken bile, imkansiz sey GORUNMELI. Kaybeden Kart: 2 sn ay
 Nufus 412 acilisi riskli: 2 sn sabit tabela. Oneri: aciliş degisikligi (3 Ocak 03:00 planli, kullanici onayi).
 
 Nufus 412 v2 (yeni acilis, 54.9 sn) hazir: YUKLE/strangewick_nufus412_v2.mp4. 2 Ocak aksam yukle, 3 Ocak 03:00 planla, eskisini (planli) kaldir.
+
+Hakem 1 v2 (1.2 sn sok acilis "ARE YOU BLIND", 30.5 sn): YUKLE/goallore_hakem1_v2.mp4, 3 Oca 02:00.
+Posta v2 (NOT A KID acilisi, yeni baslik): YUKLE/lorebyte_posta_v2.mp4, oneri 3 Oca 03:00 Lorebyte. Eski Posta (A0oCsk-JogQ) yenisi yayinlaninca gizlenebilir.
