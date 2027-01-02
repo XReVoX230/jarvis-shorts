@@ -1,0 +1,51 @@
+{
+ "id": "ts3-birsaniye2",
+ "voice": "am_liam",
+ "speed": 1.0,
+ "tempo": 1.05,
+ "beats": [
+  "At hero school, everyone got fire, lightning, even a dragon. I got a hiccup.",
+  "Stop. Grab a kid. Run!",
+  "And every time I let go, the fist got closer.",
+  "Stop. Grab another one. Run!",
+  "Three hundred kids. One second at a time.",
+  "Then I had one thing left to do.",
+  "Tie his shoelaces. Double knot."
+ ],
+ "voices": [
+  "am_liam",
+  "am_liam",
+  "am_liam",
+  "am_liam",
+  "am_liam",
+  "am_liam",
+  "am_liam"
+ ],
+ "speeds": [
+  1.1,
+  1.1,
+  1.04,
+  1.14,
+  1.0,
+  1.0,
+  0.98
+ ],
+ "pitches": [
+  1.08,
+  1.08,
+  1.08,
+  1.08,
+  1.08,
+  1.08,
+  1.08
+ ],
+ "gaps": [
+  0.25,
+  0.25,
+  0.25,
+  0.25,
+  0.25,
+  0.25,
+  0.25
+ ]
+}
