@@ -153,3 +153,5 @@ Merak, zitlik, net sayi, hata itirafi, soru en uygunlari.
 Abone: Strangewick 7, Odd 4, Lorebyte 10, Goal Lore 9.
 Ders: ilk karede, sessizken bile, imkansiz sey GORUNMELI. Kaybeden Kart: 2 sn ayakta konusan cocuk. Plaj topu: kaleci/top kucuk, 2. saniyede bos kale. Golgeler: 0. karede golge dans ediyor. Hedef %65+.
 Nufus 412 acilisi riskli: 2 sn sabit tabela. Oneri: aciliş degisikligi (3 Ocak 03:00 planli, kullanici onayi).
+
+Nufus 412 v2 (yeni acilis, 54.9 sn) hazir: YUKLE/strangewick_nufus412_v2.mp4. 2 Ocak aksam yukle, 3 Ocak 03:00 planla, eskisini (planli) kaldir.
