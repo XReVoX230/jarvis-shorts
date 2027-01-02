@@ -158,3 +158,8 @@ Nufus 412 v2 (yeni acilis, 54.9 sn) hazir: YUKLE/strangewick_nufus412_v2.mp4. 2 
 
 Hakem 1 v2 (1.2 sn sok acilis "ARE YOU BLIND", 30.5 sn): YUKLE/goallore_hakem1_v2.mp4, 3 Oca 02:00.
 Posta v2 (NOT A KID acilisi, yeni baslik): YUKLE/lorebyte_posta_v2.mp4, oneri 3 Oca 03:00 Lorebyte. Eski Posta (A0oCsk-JogQ) yenisi yayinlaninca gizlenebilir.
+
+## RAKIP DERSI: IG inthistown.ys (2 Ocak): 30 gonderi, 6,4B takipci, "never say yes" 12 saatte 6M (137 sn), "I'm home" 2,8M, "I love you" P1 1,3M / P2 300B. Zayiflar: 25-116B (kural yok: "Who is at the door", "no ordinary dog").
+- Kural = herkesin her gun soyledigi siradan LAF/hareket. Ilk karede DEV olcek farki. Kapakta kocaman kural yazisi. Part 1/2. Uzun hikaye (2 dk+) IG'de tutuyor.
+- Kopya yok. Strangewick'e: kural basligi, kapak gorseli, 60-90 sn dene, Part 2.
+- IG ayari: Upload at highest quality acik olmali (kullaniciya soylendi).
