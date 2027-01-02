@@ -163,3 +163,8 @@ Posta v2 (NOT A KID acilisi, yeni baslik): YUKLE/lorebyte_posta_v2.mp4, oneri 3 
 - Kural = herkesin her gun soyledigi siradan LAF/hareket. Ilk karede DEV olcek farki. Kapakta kocaman kural yazisi. Part 1/2. Uzun hikaye (2 dk+) IG'de tutuyor.
 - Kopya yok. Strangewick'e: kural basligi, kapak gorseli, 60-90 sn dene, Part 2.
 - IG ayari: Upload at highest quality acik olmali (kullaniciya soylendi).
+
+### 2 Ocak 2027: Bir Saniye (Odd Powers) ve Posta v2 bitti
+- `YUKLE/oddpowers_birsaniye.mp4` 31.9 sn, hareket testi geçti (7.9 kesme/10 sn), kulak tüm cümleleri doğru duydu. Metin: `ci/oddpowers-birsaniye-yukleme.txt`. Senaryo: `tools/blender/ts3_birsaniye.py`. Kullanıcı onayı bekleniyor, takvime konmadı.
+- Posta v2 açılışı yeni "1913" kaydıyla (b0) yenilendi.
+- Ders: sondaki sürprizi (40,000) ortadaki yazıda söyleme. Devrilme için `g.root.parent` boş nesne döndür (lean sadece gövdeyi eğer). `ts3_kos6.py` seçili kareleri dener (5. argüman).
